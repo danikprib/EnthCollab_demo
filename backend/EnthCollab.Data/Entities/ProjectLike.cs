@@ -1,6 +1,6 @@
-﻿namespace EnthCollab.Data.Entities;
+namespace EnthCollab.Data.Entities;
 
-public class ProjectLike
+public sealed class ProjectLike
 {
     public int UserId { get; set; }
     public User User { get; set; } = null!;

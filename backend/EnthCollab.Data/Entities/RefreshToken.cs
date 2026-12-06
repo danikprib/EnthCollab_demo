@@ -1,5 +1,5 @@
-﻿namespace EnthCollab.Data.Entities;
-public class RefreshToken
+namespace EnthCollab.Data.Entities;
+public sealed class RefreshToken
 {
     public int Id { get; set; }
     public int UserId { get; set; }

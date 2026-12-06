@@ -1,6 +1,5 @@
 appsettings*.json
-appsettings.json
-appsettings.Development.json
+!appsettings.json
 .vs/
 **/[Bb]in/
 **/[Oo]bj/

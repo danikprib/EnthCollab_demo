@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EnthCollab.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ca15620d79b1bce2e90ff4a54bfa7738246ff64f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9290807f3aab691a200cd3afcdc71ac94478e57c")]
 [assembly: System.Reflection.AssemblyProductAttribute("EnthCollab.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EnthCollab.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

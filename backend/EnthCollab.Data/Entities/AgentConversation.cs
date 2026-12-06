@@ -1,8 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace EnthCollab.Data.Entities;
 
-public class AgentConversation
+public sealed class AgentConversation
 {
     public int Id { get; set; }
 

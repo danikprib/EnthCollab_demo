@@ -1,4 +1,4 @@
-﻿using EnthCollab.Data.Constants;
+using EnthCollab.Data.Constants;
 using EnthCollab.Data.Entities;
 using System.ComponentModel.DataAnnotations;
 
@@ -14,6 +14,9 @@ public class CreateProjectDto
 
     [MaxLength(ProjectConstants.MaxDescriptionLength, ErrorMessage = "Project description must not be greater than 5000 characters")]
     public string Description { get; set; } = string.Empty;
+
+    [MaxLength(ProjectConstants.StatusNoteMaxLength, ErrorMessage = "Status note must not be greater than 5000 characters")]
+    public string? StatusNote { get; set; }
 
     [MaxLength(ProjectConstants.MaxHazardLength, ErrorMessage = "Hazard section must not be greater than 5000 characters")]
     public string Hazard { get; set; } = string.Empty;

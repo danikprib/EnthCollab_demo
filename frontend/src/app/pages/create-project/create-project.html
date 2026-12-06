@@ -74,6 +74,19 @@
     </div>
   </div>
 
+  <!-- Status Note -->
+  <div class="flex flex-col gap-2">
+    <label class="text-sm text-[var(--text-secondary)]" for="status-note">Status Note</label>
+
+    <textarea
+      [(ngModel)]="statusNote"
+      rows="4"
+      class="w-full min-h-[100px] resize-y rounded-md border border-[var(--border)] bg-[var(--surface)] p-2 text-sm"
+      id="status-note"
+      placeholder="Add context for the current status (e.g. why a project is frozen, availability window, or lessons learned)..."
+    ></textarea>
+  </div>
+
   <!-- Tags Section -->
   <div class="mb-4">
     <div class="flex items-center justify-between mb-1">

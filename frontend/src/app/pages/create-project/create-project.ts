@@ -39,6 +39,7 @@ export class CreateProject implements OnInit {
   projectVisibility = ProjectVisibility.Public;
   description = '';
   hazard = '';
+  statusNote = '';
 
   readonly statusOptions = [
     { label: 'Work In Progress', value: ProjectStatus.WIP },
@@ -105,6 +106,7 @@ export class CreateProject implements OnInit {
       status: this.projectStatus,
       visibility: this.projectVisibility,
       description: this.description,
+      statusNote: this.statusNote,
       hazard: this.hazard,
       tagIds: this.selectedTagIds
     };

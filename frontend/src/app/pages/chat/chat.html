@@ -1,41 +1,92 @@
-<div class="flex h-full flex-col justify-between p-4">
-  
-  <!-- CHAT HEADER -->
-  <div class="flex items-center gap-3 border-b border-[var(--border)] pb-3">
-    
-    <!-- Telegram Back Button (Only visible on Mobile screens) -->
-    <a 
-      routerLink="/chats" 
-      class="rounded-md p-1 hover:bg-[var(--border)]/30 md:hidden"
-      title="Back to chats"
-    >
-      <svg lucideArrowLeft class="size-5"></svg>
-    </a>
+<div class="mx-auto flex h-[calc(100vh-5rem)] max-w-3xl flex-col p-4 md:p-6">
+  <!-- Header -->
+  <div class="flex items-center justify-between gap-3 rounded-t-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+    <div class="flex items-center gap-3">
+      <a
+        [routerLink]="['/chats']"
+        class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--blue)] hover:text-[var(--blue)]"
+      >
+        <svg lucideArrowLeft class="size-3.5"></svg>
+        <span>Chats</span>
+      </a>
 
-    <div class="font-bold text-sm">
-      Conversation #{{ id() }}
-    </div>
-  </div>
-
-  <!-- MESSAGES SCROLL AREA -->
-  <div class="flex-1 overflow-y-auto space-y-3 py-4">
-    <div class="flex justify-start">
-      <div class="max-w-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs">
-        Hey! This is a real-time message in chat #{{ id() }}.
+      <div>
+        <h1 class="text-base font-bold">
+          {{ otherUser()?.username ?? ('Chat #' + chatId()) }}
+        </h1>
+        <p class="text-xs text-[var(--text-secondary)]">
+          Max 500 messages &middot; Up to 1,000 chars per message
+        </p>
       </div>
     </div>
   </div>
 
-  <!-- INPUT FIELD -->
-  <div class="flex gap-2 border-t border-[var(--border)] pt-3">
-    <input 
-      type="text" 
-      placeholder="Type a message..." 
-      class="flex-1 rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs focus:outline-none"
-    />
-    <button class="rounded-md bg-[var(--blue)] px-4 py-2 text-xs font-bold text-white hover:opacity-90">
-      Send
-    </button>
-  </div>
+  <!-- Messages Area -->
+  @if (isLoading()) {
+    <div class="flex flex-1 items-center justify-center border-x border-[var(--border)] bg-[var(--background)] text-sm text-[var(--text-secondary)]">
+      Loading messages...
+    </div>
+  } @else if (errorMessage() && messages().length === 0) {
+    <div class="flex flex-1 items-center justify-center border-x border-[var(--border)] bg-[var(--background)] p-4">
+      <div class="rounded-md border border-[var(--red)] bg-[var(--surface)] p-4 text-sm text-[var(--red)]">
+        {{ errorMessage() }}
+      </div>
+    </div>
+  } @else {
+    <div class="flex flex-1 flex-col gap-2.5 overflow-y-auto border-x border-[var(--border)] bg-[var(--background)] p-4">
+      @for (msg of messages(); track msg.id) {
+        <div
+          class="max-w-[80%] rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm"
+          [class.self-end]="msg.senderUserId === currentUserId()"
+          [class.bg-[var(--blue)]]="msg.senderUserId === currentUserId()"
+          [class.text-white]="msg.senderUserId === currentUserId()"
+          [class.self-start]="msg.senderUserId !== currentUserId()"
+          [class.bg-[var(--surface)]]="msg.senderUserId !== currentUserId()"
+        >
+          <div class="flex items-center justify-between gap-3 text-[11px] opacity-80">
+            <span class="font-semibold">{{ msg.senderUsername }}</span>
+            <span>{{ msg.sentAt | date: 'HH:mm' }}</span>
+          </div>
+          <p class="mt-1 whitespace-pre-wrap break-words">{{ msg.content }}</p>
+        </div>
+      } @empty {
+        <div class="my-auto text-center text-sm text-[var(--text-secondary)]">
+          No messages yet. Say hello!
+        </div>
+      }
+    </div>
+  }
 
+  <!-- Composer -->
+  <div class="rounded-b-lg border border-[var(--border)] bg-[var(--surface)] p-3">
+    @if (errorMessage() && messages().length > 0) {
+      <p class="mb-2 text-xs font-medium text-[var(--red)]">{{ errorMessage() }}</p>
+    }
+
+    <div class="flex items-end gap-2">
+      <textarea
+        [ngModel]="draftMessage()"
+        (ngModelChange)="draftMessage.set($event)"
+        rows="2"
+        [maxlength]="maxMessageLength"
+        (keydown.enter)="$event.preventDefault(); sendMessage()"
+        placeholder="Type a message (up to 1,000 chars)..."
+        class="flex-1 resize-none rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--blue)]"
+      ></textarea>
+
+      <button
+        type="button"
+        (click)="sendMessage()"
+        [disabled]="isSending() || !draftMessage().trim()"
+        class="inline-flex items-center gap-1.5 rounded-md bg-[var(--blue)] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer disabled:opacity-50"
+      >
+        <svg lucideSend class="size-4"></svg>
+        <span>Send</span>
+      </button>
+    </div>
+
+    <div class="mt-1 text-right text-[11px] text-[var(--text-secondary)]">
+      {{ remainingChars() }} / {{ maxMessageLength }} remaining
+    </div>
+  </div>
 </div>

@@ -1,4 +1,5 @@
 import { Tag } from './tag';
+import { Ticket } from './ticket';
 
 export enum ProjectStatus {
   WIP = 'WIP',
@@ -18,6 +19,7 @@ export interface Project {
   id: number;
   name: string;
   description: string;
+  statusNote?: string | null;
   status: ProjectStatus;
   visibility?: ProjectVisibility;
   hazard?: string;
@@ -26,4 +28,5 @@ export interface Project {
   likesCount?: number;
   likedByMe?: boolean;
   tags: ProjectTag[];
+  tickets?: Ticket[];
 }

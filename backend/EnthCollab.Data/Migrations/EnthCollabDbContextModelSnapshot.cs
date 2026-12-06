@@ -83,6 +83,74 @@ namespace EnthCollab.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("EnthCollab.Data.Entities.Chat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeletedByUser1")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDeletedByUser2")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LastMessageAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("User1Id")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("User2Id")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LastMessageAt");
+
+                    b.HasIndex("User2Id");
+
+                    b.HasIndex("User1Id", "User2Id");
+
+                    b.ToTable("Chats");
+                });
+
+            modelBuilder.Entity("EnthCollab.Data.Entities.ChatMessage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ChatId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<int>("SenderUserId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("SentAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SenderUserId");
+
+                    b.HasIndex("ChatId", "SentAt");
+
+                    b.ToTable("ChatMessages");
+                });
+
             modelBuilder.Entity("EnthCollab.Data.Entities.Project", b =>
                 {
                     b.Property<int>("Id")
@@ -116,6 +184,10 @@ namespace EnthCollab.Data.Migrations
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<string>("StatusNote")
+                        .HasMaxLength(5000)
+                        .HasColumnType("character varying(5000)");
 
                     b.Property<string>("Visibility")
                         .IsRequired()
@@ -214,6 +286,17 @@ namespace EnthCollab.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AssignedUserId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("DeliverableNote")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("DeliverableUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(1000)
@@ -228,6 +311,10 @@ namespace EnthCollab.Data.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)");
 
+                    b.Property<string>("OwnerFeedback")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
                     b.Property<int>("ProjectId")
                         .HasColumnType("integer");
 
@@ -237,6 +324,8 @@ namespace EnthCollab.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AssignedUserId");
+
                     b.HasIndex("ProjectId");
 
                     b.ToTable("Tickets", t =>
@@ -244,6 +333,54 @@ namespace EnthCollab.Data.Migrations
                             t.HasCheckConstraint("CK_Ticket_Difficulty", "\"Difficulty\" IN ('Easy','Medium','Hard','Advanced')");
 
                             t.HasCheckConstraint("CK_Ticket_Status", "\"Status\" IN ('Open','Taken','Done')");
+                        });
+                });
+
+            modelBuilder.Entity("EnthCollab.Data.Entities.TicketApplication", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ApplicantUserId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DecisionNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTime?>("ReviewedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("TicketId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicantUserId");
+
+                    b.HasIndex("TicketId");
+
+                    b.HasIndex("TicketId", "ApplicantUserId")
+                        .IsUnique();
+
+                    b.ToTable("TicketApplications", t =>
+                        {
+                            t.HasCheckConstraint("CK_TicketApplication_Status", "\"Status\" IN ('Pending','Accepted','Rejected')");
                         });
                 });
 
@@ -372,6 +509,44 @@ namespace EnthCollab.Data.Migrations
                     b.Navigation("Conversation");
                 });
 
+            modelBuilder.Entity("EnthCollab.Data.Entities.Chat", b =>
+                {
+                    b.HasOne("EnthCollab.Data.Entities.User", "User1")
+                        .WithMany()
+                        .HasForeignKey("User1Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EnthCollab.Data.Entities.User", "User2")
+                        .WithMany()
+                        .HasForeignKey("User2Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User1");
+
+                    b.Navigation("User2");
+                });
+
+            modelBuilder.Entity("EnthCollab.Data.Entities.ChatMessage", b =>
+                {
+                    b.HasOne("EnthCollab.Data.Entities.Chat", "Chat")
+                        .WithMany("Messages")
+                        .HasForeignKey("ChatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EnthCollab.Data.Entities.User", "SenderUser")
+                        .WithMany()
+                        .HasForeignKey("SenderUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Chat");
+
+                    b.Navigation("SenderUser");
+                });
+
             modelBuilder.Entity("EnthCollab.Data.Entities.Project", b =>
                 {
                     b.HasOne("EnthCollab.Data.Entities.User", "CreatedByUser")
@@ -415,13 +590,39 @@ namespace EnthCollab.Data.Migrations
 
             modelBuilder.Entity("EnthCollab.Data.Entities.Ticket", b =>
                 {
+                    b.HasOne("EnthCollab.Data.Entities.User", "AssignedUser")
+                        .WithMany()
+                        .HasForeignKey("AssignedUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("EnthCollab.Data.Entities.Project", "Project")
                         .WithMany("Tickets")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.Navigation("AssignedUser");
+
                     b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("EnthCollab.Data.Entities.TicketApplication", b =>
+                {
+                    b.HasOne("EnthCollab.Data.Entities.User", "ApplicantUser")
+                        .WithMany()
+                        .HasForeignKey("ApplicantUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EnthCollab.Data.Entities.Ticket", "Ticket")
+                        .WithMany("Applications")
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ApplicantUser");
+
+                    b.Navigation("Ticket");
                 });
 
             modelBuilder.Entity("ProjectTag", b =>
@@ -474,11 +675,21 @@ namespace EnthCollab.Data.Migrations
                     b.Navigation("Messages");
                 });
 
+            modelBuilder.Entity("EnthCollab.Data.Entities.Chat", b =>
+                {
+                    b.Navigation("Messages");
+                });
+
             modelBuilder.Entity("EnthCollab.Data.Entities.Project", b =>
                 {
                     b.Navigation("Likes");
 
                     b.Navigation("Tickets");
+                });
+
+            modelBuilder.Entity("EnthCollab.Data.Entities.Ticket", b =>
+                {
+                    b.Navigation("Applications");
                 });
 
             modelBuilder.Entity("EnthCollab.Data.Entities.User", b =>

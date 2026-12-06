@@ -17,7 +17,9 @@ import {
   LucideDoorClosed,
   LucideTrash,
   LucideCopy,
-  LucideCheck
+  LucideCheck,
+  LucideCirclePlus,
+  LucideLink
 } from '@lucide/angular';
 import {
   Project as ProjectModel,
@@ -26,11 +28,11 @@ import {
   ProjectVisibility
 } from '../../shared/models/project';
 import { Tag } from '../../shared/models/tag';
-import { Ticket, TicketDifficulty, TicketStatus } from '../../shared/models/ticket';
+import { Ticket, TicketDifficulty, TicketStatus, TicketTag } from '../../shared/models/ticket';
 import { ProjectService } from '../../core/services/project.service';
 import { AuthService } from '../../core/services/auth.service';
 
-type CopyKey = 'identity' | 'name' | 'description' | 'hazard';
+type CopyKey = 'identity' | 'name' | 'description' | 'statusNote' | 'hazard';
 
 @Component({
   selector: 'app-project',
@@ -51,7 +53,9 @@ type CopyKey = 'identity' | 'name' | 'description' | 'hazard';
     LucideTrash,
     LucideCopy,
     LucideCheck,
-    LucideAlertTriangle
+    LucideAlertTriangle,
+    LucideCirclePlus,
+    LucideLink
   ],
   templateUrl: './project.html',
   styleUrl: './project.css',
@@ -68,7 +72,7 @@ export class Project implements OnInit {
   readonly TicketStatus = TicketStatus;
   readonly TicketDifficulty = TicketDifficulty;
 
-  readonly project = signal<ProjectModel | null>(null);
+  readonly project = signal<(ProjectModel & { tickets?: Ticket[] }) | null>(null);
   readonly isLoading = signal<boolean>(true);
   readonly errorMessage = signal<string | null>(null);
 
@@ -83,6 +87,7 @@ export class Project implements OnInit {
   readonly nameInput = signal<string>('');
   readonly descriptionInput = signal<string>('');
   readonly statusInput = signal<ProjectStatus>(ProjectStatus.WIP);
+  readonly statusNoteInput = signal<string>('');
   readonly hazardInput = signal<string>('');
   readonly allTags = signal<Tag[]>([]);
   selectedTagIds: number[] = [];
@@ -105,7 +110,118 @@ export class Project implements OnInit {
     { label: 'Cancelled', value: ProjectStatus.Cancelled }
   ];
 
+  // Tickets & Ticket Filters (reusing profile.ts filter + collapsible tag logic)
   readonly tickets = signal<Ticket[]>([]);
+  readonly ticketSearchQuery = signal<string>('');
+  readonly ticketSortOrder = signal<'newest' | 'oldest'>('newest');
+  readonly selectedTicketStatus = signal<string>('ALL');
+  readonly selectedTicketDifficulty = signal<string>('ALL');
+  readonly selectedTicketTagNames = signal<Set<string>>(new Set());
+  readonly showAllTicketTags = signal<boolean>(false);
+  readonly ticketTagsPreviewLimit = 12;
+
+  readonly ticketStatusOptions = [
+    { label: 'All Statuses', value: 'ALL' },
+    { label: 'Open', value: TicketStatus.Open },
+    { label: 'Taken', value: TicketStatus.Taken },
+    { label: 'Done', value: TicketStatus.Done }
+  ];
+
+  readonly ticketDifficultyOptions = [
+    { label: 'All Difficulties', value: 'ALL' },
+    { label: 'Easy', value: TicketDifficulty.Easy },
+    { label: 'Medium', value: TicketDifficulty.Medium },
+    { label: 'Hard', value: TicketDifficulty.Hard },
+    { label: 'Advanced', value: TicketDifficulty.Advanced }
+  ];
+
+  getTicketTagName(tag: TicketTag): string {
+    return typeof tag === 'string' ? tag : tag.name;
+  }
+
+  readonly availableTicketTags = computed<string[]>(() => {
+    const names = new Set<string>();
+    for (const tag of this.allTags()) {
+      if (tag?.name) names.add(tag.name);
+    }
+    for (const ticket of this.tickets()) {
+      for (const rawTag of ticket.tags ?? []) {
+        const tagName = this.getTicketTagName(rawTag);
+        if (tagName) names.add(tagName);
+      }
+    }
+    return Array.from(names).sort((a, b) => a.localeCompare(b));
+  });
+
+  readonly visibleTicketTags = computed<string[]>(() => {
+    const all = this.availableTicketTags();
+    if (this.showAllTicketTags() || all.length <= this.ticketTagsPreviewLimit) {
+      return all;
+    }
+    return all.slice(0, this.ticketTagsPreviewLimit);
+  });
+
+  readonly filteredTickets = computed<Ticket[]>(() => {
+    const query = this.ticketSearchQuery().trim().toLowerCase();
+    const statusFilter = this.selectedTicketStatus();
+    const difficultyFilter = this.selectedTicketDifficulty();
+    const activeTags = this.selectedTicketTagNames();
+    const sortOrder = this.ticketSortOrder();
+
+    const matches = this.tickets().filter((ticket) => {
+      const nameMatch =
+        !query ||
+        (ticket.name ?? '').toLowerCase().includes(query) ||
+        (ticket.description ?? '').toLowerCase().includes(query);
+
+      const statusMatch =
+        statusFilter === 'ALL' ||
+        String(ticket.status ?? '').toLowerCase() === String(statusFilter).toLowerCase();
+
+      const difficultyMatch =
+        difficultyFilter === 'ALL' ||
+        String(ticket.difficulty ?? '').toLowerCase() === String(difficultyFilter).toLowerCase();
+
+      const ticketTagNames = (ticket.tags ?? [])
+        .map((t) => this.getTicketTagName(t))
+        .filter(Boolean);
+
+      const tagMatch =
+        activeTags.size === 0 ||
+        ticketTagNames.some((tagName) => activeTags.has(tagName));
+
+      return nameMatch && statusMatch && difficultyMatch && tagMatch;
+    });
+
+    return [...matches].sort((a, b) => {
+      const aId = a.id || 0;
+      const bId = b.id || 0;
+      return sortOrder === 'newest' ? bId - aId : aId - bId;
+    });
+  });
+
+  toggleShowAllTicketTags(): void {
+    this.showAllTicketTags.update((prev) => !prev);
+  }
+
+  toggleTicketTag(tagName: string): void {
+    const next = new Set(this.selectedTicketTagNames());
+    if (next.has(tagName)) {
+      next.delete(tagName);
+    } else {
+      next.add(tagName);
+    }
+    this.selectedTicketTagNames.set(next);
+  }
+
+  clearTicketFilters(): void {
+    this.ticketSearchQuery.set('');
+    this.ticketSortOrder.set('newest');
+    this.selectedTicketStatus.set('ALL');
+    this.selectedTicketDifficulty.set('ALL');
+    this.selectedTicketTagNames.set(new Set());
+    this.showAllTicketTags.set(false);
+  }
 
   ngOnInit(): void {
     this.fetchTags();
@@ -124,10 +240,12 @@ export class Project implements OnInit {
       this.errorMessage.set(null);
       this.saveSuccess.set(null);
       this.saveError.set(null);
+      this.clearTicketFilters();
 
       this.projectService.getProjectById(projectId).subscribe({
-        next: (data) => {
+        next: (data: ProjectModel & { tickets?: Ticket[] }) => {
           this.project.set(data);
+          this.tickets.set(data.tickets ?? []);
           this.populateFormFromProject(data);
 
           if (!this.isOwner() && this.activeTab === 'settings') {
@@ -164,6 +282,7 @@ export class Project implements OnInit {
     this.nameInput.set(proj.name ?? '');
     this.descriptionInput.set(proj.description ?? '');
     this.statusInput.set(proj.status ?? ProjectStatus.WIP);
+    this.statusNoteInput.set(proj.statusNote ?? '');
     this.hazardInput.set(proj.hazard ?? '');
     this.syncSelectedTagIds(proj);
   }
@@ -221,6 +340,13 @@ export class Project implements OnInit {
     this.writeToClipboard('description', value);
   }
 
+  copyStatusNote(): void {
+    const proj = this.project();
+    const value = this.isOwner() ? this.statusNoteInput() : (proj?.statusNote ?? '');
+    if (!value) return;
+    this.writeToClipboard('statusNote', value);
+  }
+
   copyHazard(): void {
     const proj = this.project();
     const value = this.isOwner() ? this.hazardInput() : (proj?.hazard ?? '');
@@ -249,14 +375,14 @@ export class Project implements OnInit {
     const select = event.target as HTMLSelectElement;
     const tagId = Number(select.value);
     if (tagId && !this.selectedTagIds.includes(tagId)) {
-      this.selectedTagIds.push(tagId);
+      this.selectedTagIds = [...this.selectedTagIds, tagId];
       select.value = '';
     }
   }
 
-  removeTag(tagId: number): void {
+  removeTag(tagIdToRemove: number): void {
     if (!this.isOwner()) return;
-    this.selectedTagIds = this.selectedTagIds.filter((id) => id !== tagId);
+    this.selectedTagIds = this.selectedTagIds.filter((id) => id !== tagIdToRemove);
   }
 
   clearTags(): void {
@@ -265,8 +391,8 @@ export class Project implements OnInit {
   }
 
   saveChanges(): void {
-    const current = this.project();
-    if (!current || !this.isOwner() || this.isSaving()) return;
+    const currentProj = this.project();
+    if (!currentProj || !this.isOwner() || this.isSaving()) return;
 
     const trimmedName = this.nameInput().trim();
     if (!trimmedName) {
@@ -281,124 +407,124 @@ export class Project implements OnInit {
 
     const payload = {
       name: trimmedName,
-      description: this.descriptionInput().trim(),
+      description: this.descriptionInput(),
       status: this.statusInput(),
-      visibility: current.visibility,
-      hazard: this.hazardInput().trim(),
+      statusNote: this.statusNoteInput(),
+      visibility: currentProj.visibility ?? ProjectVisibility.Public,
+      hazard: this.hazardInput(),
       tagIds: this.selectedTagIds
     };
 
-    this.projectService.updateProject(current.id, payload).subscribe({
-      next: (updated) => {
-        const resolvedTagNames = this.selectedTagIds
-          .map((id) => this.allTags().find((t) => t.id === id)?.name)
-          .filter((n): n is string => Boolean(n));
-
-        const merged: ProjectModel = {
-          ...current,
-          ...updated,
-          name: trimmedName,
-          description: payload.description,
-          status: payload.status,
-          hazard: payload.hazard,
-          tags: updated.tags ?? resolvedTagNames
-        };
-
-        this.project.set(merged);
-        this.isSaving.set(false);
-        this.saveSuccess.set('Project changes saved.');
-      },
-      error: (err) => {
-        console.error('Failed to update project:', err);
-        this.isSaving.set(false);
-        this.saveError.set(err?.error?.message ?? 'Failed to save changes.');
-      }
-    });
-  }
-
-  toggleVisibility(): void {
-    const current = this.project();
-    if (!current || !this.isOwner() || this.isUpdatingVisibility()) return;
-
-    const nextVisibility =
-      current.visibility === ProjectVisibility.Private
-        ? ProjectVisibility.Public
-        : ProjectVisibility.Private;
-
-    this.isUpdatingVisibility.set(true);
-
-    const tagIds =
-      this.selectedTagIds.length > 0
-        ? this.selectedTagIds
-        : (current.tags ?? [])
-          .map((t) =>
-            typeof t === 'string'
-              ? this.allTags().find((cat) => cat.name.toLowerCase() === t.toLowerCase())?.id
-              : t.id
-          )
-          .filter((id): id is number => typeof id === 'number');
-
-    this.projectService
-      .updateProject(current.id, {
-        name: current.name,
-        description: current.description ?? '',
-        status: current.status,
-        visibility: nextVisibility,
-        hazard: current.hazard ?? '',
-        tagIds
-      })
+    this.http
+      .put<ProjectModel>(`https://localhost:7036/api/Projects/${currentProj.id}`, payload)
       .subscribe({
-        next: () => {
-          this.project.set({ ...current, visibility: nextVisibility });
-          this.isUpdatingVisibility.set(false);
+        next: (updated) => {
+          const merged = {
+            ...currentProj,
+            ...updated,
+            statusNote: updated.statusNote ?? this.statusNoteInput(),
+            tickets: this.tickets()
+          };
+          this.project.set(merged);
+          this.populateFormFromProject(merged);
+          this.isSaving.set(false);
+          this.saveSuccess.set('Project changes saved.');
         },
         error: (err) => {
-          console.error('Failed to change visibility:', err);
-          this.isUpdatingVisibility.set(false);
+          console.error('Failed to update project:', err);
+          this.isSaving.set(false);
+          this.saveError.set(err?.error?.message ?? 'Failed to save changes.');
         }
       });
   }
 
-  deleteProject(): void {
-    const current = this.project();
-    if (!current || !this.isOwner() || this.isDeleting()) return;
-
-    this.isDeleting.set(true);
-    this.projectService.deleteProject(current.id).subscribe({
-      next: () => {
-        this.isDeleting.set(false);
-        this.router.navigate(['/profile']);
-      },
-      error: (err) => {
-        console.error('Failed to delete project:', err);
-        this.isDeleting.set(false);
-      }
-    });
-  }
-
   toggleLike(): void {
-    const current = this.project();
-    if (!current || this.isTogglingLike()) return;
-
-    const currentlyLiked = Boolean(current.likedByMe);
-    const request$ = currentlyLiked
-      ? this.projectService.unlikeProject(current.id)
-      : this.projectService.likeProject(current.id);
+    const currentProj = this.project();
+    if (!currentProj || this.isTogglingLike()) return;
 
     this.isTogglingLike.set(true);
+    const request$ = currentProj.likedByMe
+      ? this.http.delete<void>(`https://localhost:7036/api/Projects/${currentProj.id}/like`)
+      : this.http.put<void>(`https://localhost:7036/api/Projects/${currentProj.id}/like`, {});
+
     request$.subscribe({
       next: () => {
-        const delta = currentlyLiked ? -1 : 1;
+        const likedByMe = !currentProj.likedByMe;
+        const delta = likedByMe ? 1 : -1;
         this.project.set({
-          ...current,
-          likedByMe: !currentlyLiked,
-          likesCount: Math.max(0, (current.likesCount ?? 0) + delta)
+          ...currentProj,
+          likedByMe,
+          likesCount: Math.max(0, (currentProj.likesCount ?? 0) + delta)
         });
         this.isTogglingLike.set(false);
       },
       error: (err) => {
         console.error('Failed to toggle like:', err);
         this.isTogglingLike.set(false);
+      }
+    });
+  }
+
+  toggleVisibility(): void {
+    const currentProj = this.project();
+    if (!currentProj || !this.isOwner() || this.isUpdatingVisibility()) return;
+
+    const nextVisibility =
+      currentProj.visibility === ProjectVisibility.Private
+        ? ProjectVisibility.Public
+        : ProjectVisibility.Private;
+
+    this.isUpdatingVisibility.set(true);
+
+    const tagIdsFromProject =
+      this.selectedTagIds.length > 0
+        ? this.selectedTagIds
+        : (currentProj.tags ?? [])
+            .map((t) => (typeof t === 'string' ? undefined : t.id))
+            .filter((id): id is number => typeof id === 'number');
+
+    const payload = {
+      name: currentProj.name,
+      description: currentProj.description ?? '',
+      status: currentProj.status ?? ProjectStatus.WIP,
+      statusNote: currentProj.statusNote ?? this.statusNoteInput(),
+      visibility: nextVisibility,
+      hazard: currentProj.hazard ?? '',
+      tagIds: tagIdsFromProject
+    };
+
+    this.http
+      .put<ProjectModel>(`https://localhost:7036/api/Projects/${currentProj.id}`, payload)
+      .subscribe({
+        next: (updated) => {
+          this.project.set({
+            ...currentProj,
+            ...updated,
+            visibility: updated.visibility ?? nextVisibility,
+            tickets: this.tickets()
+          });
+          this.isUpdatingVisibility.set(false);
+        },
+        error: (err) => {
+          console.error('Failed to update visibility:', err);
+          this.isUpdatingVisibility.set(false);
+        }
+      });
+  }
+
+  deleteProject(): void {
+    const currentProj = this.project();
+    if (!currentProj || !this.isOwner() || this.isDeleting()) return;
+
+    this.isDeleting.set(true);
+    this.http.delete<void>(`https://localhost:7036/api/Projects/${currentProj.id}`).subscribe({
+      next: () => {
+        this.isDeleting.set(false);
+        this.router.navigate(['/projects']);
+      },
+      error: (err) => {
+        console.error('Failed to delete project:', err);
+        this.isDeleting.set(false);
       }
     });
   }

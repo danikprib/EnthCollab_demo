@@ -27,3 +27,10 @@ public enum TicketDifficulty
     Hard,
     Advanced
 }
+
+public enum ApplicationStatus
+{
+    Pending,
+    Accepted,
+    Rejected
+}

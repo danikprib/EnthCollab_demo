@@ -1,0 +1,178 @@
+<div class="mx-auto max-w-3xl space-y-6 p-4 md:p-6">
+  @if (!projectId) {
+    <div class="flex flex-col gap-2">
+      <label class="text-sm text-[var(--text-secondary)]" for="project-id">Project ID</label>
+      <input
+        [(ngModel)]="projectId"
+        type="number"
+        min="1"
+        class="w-full rounded-md border border-[var(--border)] bg-[var(--surface)] p-2"
+        id="project-id"
+        placeholder="Enter project ID..."
+      />
+    </div>
+  }
+
+  <div class="flex flex-col gap-2">
+    <label class="text-sm text-[var(--text-secondary)]" for="ticket-name">Ticket Name</label>
+    <input
+      [(ngModel)]="ticketName"
+      maxlength="150"
+      class="w-full rounded-md border border-[var(--border)] bg-[var(--surface)] p-2"
+      id="ticket-name"
+      placeholder="Enter ticket name..."
+    />
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <label class="text-sm text-[var(--text-secondary)]" for="description">Description</label>
+    <textarea
+      [(ngModel)]="description"
+      rows="5"
+      maxlength="1000"
+      class="w-full min-h-[120px] resize-y rounded-md border border-[var(--border)] bg-[var(--surface)] p-2 text-sm"
+      id="description"
+      placeholder="Enter ticket description..."
+    ></textarea>
+  </div>
+
+  <!-- Status & Difficulty 2-Column Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="flex flex-col gap-2">
+      <label class="text-sm text-[var(--text-secondary)]" for="ticket-status">Status</label>
+      <select
+        [(ngModel)]="ticketStatus"
+        id="ticket-status"
+        class="w-full rounded-md border border-[var(--border)] bg-[var(--surface)] p-2 text-sm text-[var(--text)] outline-none cursor-pointer"
+      >
+        @for (option of statusOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label class="text-sm text-[var(--text-secondary)]" for="ticket-difficulty">Difficulty</label>
+      <select
+        [(ngModel)]="ticketDifficulty"
+        id="ticket-difficulty"
+        class="w-full rounded-md border border-[var(--border)] bg-[var(--surface)] p-2 text-sm text-[var(--text)] outline-none cursor-pointer"
+      >
+        @for (option of difficultyOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <!-- Optional Assignment, Deliverable & Feedback Fields -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="flex flex-col gap-2">
+      <label class="text-sm text-[var(--text-secondary)]" for="assigned-user-id">
+        Assigned User ID (optional)
+      </label>
+      <input
+        [(ngModel)]="assignedUserId"
+        type="number"
+        min="1"
+        class="w-full rounded-md border border-[var(--border)] bg-[var(--surface)] p-2 text-sm"
+        id="assigned-user-id"
+        placeholder="Leave empty for unassigned..."
+      />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label class="text-sm text-[var(--text-secondary)]" for="deliverable-url">
+        Deliverable URL (optional)
+      </label>
+      <input
+        [(ngModel)]="deliverableUrl"
+        maxlength="500"
+        class="w-full rounded-md border border-[var(--border)] bg-[var(--surface)] p-2 text-sm"
+        id="deliverable-url"
+        placeholder="https://..."
+      />
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <label class="text-sm text-[var(--text-secondary)]" for="deliverable-note">
+      Deliverable Note (optional)
+    </label>
+    <textarea
+      [(ngModel)]="deliverableNote"
+      rows="3"
+      maxlength="2000"
+      class="w-full min-h-[80px] resize-y rounded-md border border-[var(--border)] bg-[var(--surface)] p-2 text-sm"
+      id="deliverable-note"
+      placeholder="Notes about the deliverable..."
+    ></textarea>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <label class="text-sm text-[var(--text-secondary)]" for="owner-feedback">
+      Owner Feedback (optional)
+    </label>
+    <textarea
+      [(ngModel)]="ownerFeedback"
+      rows="3"
+      maxlength="2000"
+      class="w-full min-h-[80px] resize-y rounded-md border border-[var(--border)] bg-[var(--surface)] p-2 text-sm"
+      id="owner-feedback"
+      placeholder="Feedback from the project owner..."
+    ></textarea>
+  </div>
+
+  <!-- Tags Section -->
+  <div class="mb-4">
+    <div class="flex items-center justify-between mb-1">
+      <label class="block text-sm font-medium text-gray-700">Tags</label>
+      @if (selectedTagIds.length > 0) {
+        <button
+          type="button"
+          (click)="clearTags()"
+          class="text-sm font-medium text-red-600 hover:text-red-800 transition-colors"
+        >
+          Clear all
+        </button>
+      }
+    </div>
+
+    <div
+      class="flex flex-wrap items-center gap-2 p-2 border rounded-md bg-white min-h-[46px] shadow-sm"
+    >
+      @for (tag of selectedTagIds; track tag) {
+        <span
+          class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800 border border-gray-300"
+        >
+          {{ getTagName(tag) }}
+          <button
+            type="button"
+            (click)="removeTag(tag)"
+            class="ml-1.5 text-gray-400 hover:text-red-600 focus:outline-none font-bold"
+          >
+            &times;
+          </button>
+        </span>
+      }
+
+      <select
+        (change)="addTag($event)"
+        class="flex-grow border-0 focus:ring-0 text-sm outline-none bg-transparent py-1 cursor-pointer text-gray-600 min-w-[120px]"
+      >
+        <option value="" disabled selected>+ Add tag...</option>
+        @for (tag of availableTags; track tag.id) {
+          <option [value]="tag.id">{{ tag.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="w-full rounded-md bg-[var(--blue)] border border-[var(--blue)] py-3 text-lg text-white hover:cursor-pointer hover:opacity-90 transition-opacity"
+    (click)="onSubmit()"
+  >
+    Create Ticket
+  </button>
+</div>

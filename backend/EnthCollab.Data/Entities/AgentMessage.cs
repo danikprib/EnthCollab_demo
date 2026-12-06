@@ -1,9 +1,9 @@
-﻿using EnthCollab.Data.Constants;
+using EnthCollab.Data.Constants;
 using System.ComponentModel.DataAnnotations;
 
 namespace EnthCollab.Data.Entities;
 
-public class AgentMessage
+public sealed class AgentMessage
 {
     public int Id { get; set; }
 

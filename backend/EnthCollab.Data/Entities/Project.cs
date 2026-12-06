@@ -3,7 +3,7 @@ using EnthCollab.Data.Constants;
 
 namespace EnthCollab.Data.Entities;
 
-public class Project
+public sealed class Project
 {
     public int Id { get; set; }
     public int CreatedByUserId { get; set; }
@@ -17,6 +17,9 @@ public class Project
 
     [MaxLength(ProjectConstants.MaxDescriptionLength, ErrorMessage = "Project description must not be greater than 5000 characters")]
     public string Description { get; set; } = string.Empty;
+
+    [MaxLength(ProjectConstants.StatusNoteMaxLength, ErrorMessage = "Status note must not be greater than 5000 characters")]
+    public string? StatusNote { get; set; }
 
     [MaxLength(ProjectConstants.MaxHazardLength, ErrorMessage = "Hazard section must not be greater than 5000 characters")]
     public string Hazard { get; set; } = string.Empty;

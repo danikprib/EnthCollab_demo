@@ -1,6 +1,8 @@
 using EnthCollab.Api.Exceptions;
+using EnthCollab.Api.Hubs;
 using EnthCollab.Api.Services;
 using EnthCollab.Data;
+using EnthCollab.Data.Helpers;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -26,6 +28,7 @@ public class Program
         builder.Services.AddScoped<IAgentService, GeminiAgentService>();
         builder.Services.AddScoped<IUserService, UserService>();
         builder.Services.AddHttpClient();
+        builder.Services.AddSignalR();
 
 
         builder.Services.AddControllers()
@@ -76,6 +79,20 @@ public class Program
                     IssuerSigningKey = new SymmetricSecurityKey(
                         Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
                 };
+
+                options.Events = new JwtBearerEvents
+                {
+                  OnMessageReceived = context =>
+                  {
+                    var accessToken = context.Request.Query["access_token"];
+                    var path = context.HttpContext.Request.Path;
+                    if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/hubs/collab"))
+                    {
+                      context.Token = accessToken;
+                    }
+                    return Task.CompletedTask;
+                  }
+                };
             });
 
         builder.Services.AddAuthorization();
@@ -86,7 +103,8 @@ public class Program
             {
                 policy.WithOrigins("http://localhost:4200")
                       .AllowAnyHeader()
-                      .AllowAnyMethod();
+                      .AllowAnyMethod()
+                      .AllowCredentials();
             });
         });
 
@@ -116,9 +134,16 @@ public class Program
         });
 
         if (app.Environment.IsDevelopment())
-        {
+        {            
             app.UseSwagger();
             app.UseSwaggerUI();
+
+            if (app.Configuration.GetValue<bool>("DemoSeed:PrintHashes"))
+            {
+                var hashCount = app.Configuration.GetValue<int?>("DemoSeed:HashCount") ?? 30;
+                DemoDataGenerator.PrintDemoHashes(count: hashCount);
+            }
+
         }
 
         app.UseHttpsRedirection();
@@ -128,6 +153,7 @@ public class Program
         app.UseAuthorization();
          
         app.MapControllers();
+        app.MapHub<CollabHub>("/hubs/collab");
         app.Run();
     }
 }
