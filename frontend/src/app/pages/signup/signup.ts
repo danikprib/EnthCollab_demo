@@ -1,6 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { LucideEye, LucideEyeOff } from '@lucide/angular';
@@ -13,10 +19,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-signup',
-  imports: [ReactiveFormsModule, RouterLink,
-    LucideEye,
-    LucideEyeOff
-  ],
+  imports: [ReactiveFormsModule, RouterLink, LucideEye, LucideEyeOff],
   templateUrl: './signup.html',
 })
 export class Signup {
@@ -46,7 +49,7 @@ export class Signup {
       password: ['', [Validators.required, Validators.minLength(8)]],
       confirmPassword: ['', Validators.required],
     },
-    { validators: passwordsMatch }
+    { validators: passwordsMatch },
   );
 
   onSubmit() {
@@ -65,7 +68,7 @@ export class Signup {
         this.submitting.set(false);
         // The backend sends plain text for 409 ("Email already registered.")
         this.errorMessage.set(
-          typeof err.error === 'string' ? err.error : 'Something went wrong. Please try again.'
+          typeof err.error === 'string' ? err.error : 'Something went wrong. Please try again.',
         );
       },
     });

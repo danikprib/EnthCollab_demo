@@ -8,13 +8,13 @@ import {
   LucideArrowLeft,
   LucideDoorOpen,
   LucideDoorClosed,
-  LucideCircleCheckBig
+  LucideCircleCheckBig,
 } from '@lucide/angular';
 import {
   Ticket as TicketModel,
   TicketDifficulty,
   TicketStatus,
-  TicketTag
+  TicketTag,
 } from '../../shared/models/ticket';
 
 @Component({
@@ -27,7 +27,7 @@ import {
     LucideArrowLeft,
     LucideDoorOpen,
     LucideDoorClosed,
-    LucideCircleCheckBig
+    LucideCircleCheckBig,
   ],
   templateUrl: './ticket-application.html',
   styleUrl: './ticket-application.css',
@@ -87,10 +87,10 @@ export class TicketApplication implements OnInit {
       error: (err) => {
         console.error('Failed to load ticket details:', err);
         this.ticketError.set(
-          err?.status === 404 ? 'Ticket not found.' : 'Failed to load ticket details.'
+          err?.status === 404 ? 'Ticket not found.' : 'Failed to load ticket details.',
         );
         this.isLoadingTicket.set(false);
-      }
+      },
     });
   }
 
@@ -126,7 +126,9 @@ export class TicketApplication implements OnInit {
     }
 
     if (trimmedMessage.length > this.maxMessageLength) {
-      this.submitError.set(`Application message must not exceed ${this.maxMessageLength} characters.`);
+      this.submitError.set(
+        `Application message must not exceed ${this.maxMessageLength} characters.`,
+      );
       return;
     }
 
@@ -134,7 +136,7 @@ export class TicketApplication implements OnInit {
 
     const payload = {
       ticketId: targetTicketId,
-      message: trimmedMessage
+      message: trimmedMessage,
     };
 
     this.http
@@ -148,9 +150,9 @@ export class TicketApplication implements OnInit {
           console.error('Failed to submit application:', err);
           this.isSubmitting.set(false);
           this.submitError.set(
-            err?.error?.message ?? err?.error?.title ?? 'Failed to submit ticket application.'
+            err?.error?.message ?? err?.error?.title ?? 'Failed to submit ticket application.',
           );
-        }
+        },
       });
   }
 }

@@ -1,54 +1,63 @@
-<header class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--surface)]">
+<header
+  data-testid="app-header"
+  class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--surface)]"
+>
   <div class="mx-auto max-w-7xl px-4">
     <div class="flex min-h-16 items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <button
           type="button"
+          data-testid="mobile-menu-toggle"
           class="flex size-10 items-center justify-center rounded-md hover:bg-[var(--background)] md:hidden"
           (click)="toggleMobileMenu()"
           aria-label="Toggle navigation menu"
         >
           @if (mobileMenuOpened()) {
-            <svg lucideX class="size-5"></svg>
+          <svg lucideX class="size-5"></svg>
           } @else {
-            <svg lucideMenu class="size-5"></svg>
+          <svg lucideMenu class="size-5"></svg>
           }
         </button>
 
-        <a routerLink="/" class="font-bold"> EnthCollab </a>
+        <a routerLink="/" data-testid="app-logo" class="font-bold"> EnthCollab </a>
 
-        <nav class="hidden items-center gap-4 md:flex">
+        <nav data-testid="desktop-nav" class="hidden items-center gap-4 md:flex">
           <a
             routerLink="/"
+            data-testid="nav-home"
             class="hover:text-[var(--text-secondary)] rounded-md border border-transparent px-3 py-1.5 hover:border-b-[var(--blue)] transition-colors cursor-pointer"
           >
             Home
           </a>
           <a
             routerLink="/projects"
+            data-testid="nav-projects"
             class="hover:text-[var(--text-secondary)] rounded-md border border-transparent px-3 py-1.5 hover:border-b-[var(--blue)] transition-colors cursor-pointer"
           >
             Projects
           </a>
           <a
             routerLink="/users"
+            data-testid="nav-users"
             class="hover:text-[var(--text-secondary)] rounded-md border border-transparent px-3 py-1.5 hover:border-b-[var(--blue)] transition-colors cursor-pointer"
           >
             Users
           </a>
           <a
             routerLink="/agent"
+            data-testid="nav-agent"
             class="hover:text-[var(--text-secondary)] rounded-md border border-transparent px-3 py-1.5 hover:border-b-[var(--blue)] transition-colors cursor-pointer"
           >
             Agent
           </a>
           @if (auth.isLoggedIn()) {
-            <a
-              routerLink="/chats"
-              class="hover:text-[var(--text-secondary)] rounded-md border border-transparent px-3 py-1.5 hover:border-b-[var(--blue)] transition-colors cursor-pointer"
-            >
-              Chats
-            </a>
+          <a
+            routerLink="/chats"
+            data-testid="nav-chats"
+            class="hover:text-[var(--text-secondary)] rounded-md border border-transparent px-3 py-1.5 hover:border-b-[var(--blue)] transition-colors cursor-pointer"
+          >
+            Chats
+          </a>
           }
         </nav>
       </div>
@@ -56,121 +65,134 @@
       <div class="flex items-center gap-3">
         <button
           type="button"
+          data-testid="theme-toggle"
           class="flex size-10 items-center justify-center rounded-md hover:bg-[var(--background)] cursor-pointer"
           (click)="theme.toggle()"
           aria-label="Toggle theme"
         >
           @if (theme.darkMode()) {
-            <svg lucideMoon class="size-5"></svg>
+          <svg lucideMoon class="size-5"></svg>
           } @else {
-            <svg lucideSun class="size-5"></svg>
+          <svg lucideSun class="size-5"></svg>
           }
         </button>
 
         @if (auth.isLoggedIn()) {
-          <a
-            class="hover:text-[var(--text-secondary)] rounded-md border border-transparent px-3 py-1.5 hover:border-b-[var(--blue)] transition-colors cursor-pointer"
-            routerLink="/profile"
-          >
-            {{ auth.currentUser()?.username }}
-          </a>
-          <button
-            type="button"
-            class="rounded-md border border-transparent px-3 py-1.5 hover:border-[var(--safety-orange)] hover:text-[var(--safety-orange)] transition-colors cursor-pointer"
-            (click)="auth.logout()"
-          >
-            Log out
-          </button>
+        <a
+          data-testid="nav-profile"
+          class="hover:text-[var(--text-secondary)] rounded-md border border-transparent px-3 py-1.5 hover:border-b-[var(--blue)] transition-colors cursor-pointer"
+          routerLink="/profile"
+        >
+          {{ auth.currentUser()?.username }}
+        </a>
+        <button
+          type="button"
+          data-testid="logout-button"
+          class="rounded-md border border-transparent px-3 py-1.5 hover:border-[var(--safety-orange)] hover:text-[var(--safety-orange)] transition-colors cursor-pointer"
+          (click)="auth.logout()"
+        >
+          Log out
+        </button>
         } @else {
-          <a
-            routerLink="/login"
-            class="hover:text-[var(--text-secondary)] rounded-md border border-transparent px-3 py-1.5 hover:border-b-[var(--blue)] transition-colors cursor-pointer"
-          >
-            Log in
-          </a>
-          <a
-            routerLink="/signup"
-            class="hover:text-[var(--text-secondary)] rounded-md border border-transparent px-3 py-1.5 hover:border-b-[var(--blue)] transition-colors cursor-pointer"
-          >
-            Sign up
-          </a>
+        <a
+          routerLink="/login"
+          data-testid="nav-login"
+          class="hover:text-[var(--text-secondary)] rounded-md border border-transparent px-3 py-1.5 hover:border-b-[var(--blue)] transition-colors cursor-pointer"
+        >
+          Log in
+        </a>
+        <a
+          routerLink="/signup"
+          data-testid="nav-signup"
+          class="hover:text-[var(--text-secondary)] rounded-md border border-transparent px-3 py-1.5 hover:border-b-[var(--blue)] transition-colors cursor-pointer"
+        >
+          Sign up
+        </a>
         }
       </div>
     </div>
 
     @if (mobileMenuOpened()) {
-      <nav class="flex flex-col border-t border-[var(--border)] py-2 md:hidden">
-        <a
-          routerLink="/"
-          class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
-          (click)="mobileMenuOpened.set(false)"
-        >
-          Home
-        </a>
-
-        <a
-          routerLink="/projects"
-          class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
-          (click)="mobileMenuOpened.set(false)"
-        >
-          Projects
-        </a>
-
-        <a
-          routerLink="/users"
-          class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
-          (click)="mobileMenuOpened.set(false)"
-        >
-          Users
-        </a>
-
-        <a
-          routerLink="/agent"
-          class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
-          (click)="mobileMenuOpened.set(false)"
-        >
-          Agent
-        </a>
-
-        @if (auth.isLoggedIn()) {
-          <a
-            routerLink="/chats"
-            class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
-            (click)="mobileMenuOpened.set(false)"
-          >
-            Chats
-          </a>
-          <a
-            routerLink="/profile"
-            class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
-            (click)="mobileMenuOpened.set(false)"
-          >
-            Profile
-          </a>
-          <button
-            type="button"
-            class="rounded-md px-3 py-3 text-left text-[var(--safety-orange)] hover:bg-[var(--background)]"
-            (click)="mobileMenuOpened.set(false); auth.logout()"
-          >
-            Log out
-          </button>
-        } @else {
-          <a
-            routerLink="/login"
-            class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
-            (click)="mobileMenuOpened.set(false)"
-          >
-            Log In
-          </a>
-          <a
-            routerLink="/signup"
-            class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
-            (click)="mobileMenuOpened.set(false)"
-          >
-            Sign up
-          </a>
-        }
-      </nav>
+    <nav
+      data-testid="mobile-nav"
+      class="flex flex-col border-t border-[var(--border)] py-2 md:hidden"
+    >
+      <a
+        routerLink="/"
+        data-testid="mobile-nav-home"
+        class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
+        (click)="mobileMenuOpened.set(false)"
+      >
+        Home
+      </a>
+      <a
+        routerLink="/projects"
+        data-testid="mobile-nav-projects"
+        class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
+        (click)="mobileMenuOpened.set(false)"
+      >
+        Projects
+      </a>
+      <a
+        routerLink="/users"
+        data-testid="mobile-nav-users"
+        class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
+        (click)="mobileMenuOpened.set(false)"
+      >
+        Users
+      </a>
+      <a
+        routerLink="/agent"
+        data-testid="mobile-nav-agent"
+        class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
+        (click)="mobileMenuOpened.set(false)"
+      >
+        Agent
+      </a>
+      @if (auth.isLoggedIn()) {
+      <a
+        routerLink="/chats"
+        data-testid="mobile-nav-chats"
+        class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
+        (click)="mobileMenuOpened.set(false)"
+      >
+        Chats
+      </a>
+      <a
+        routerLink="/profile"
+        data-testid="mobile-nav-profile"
+        class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
+        (click)="mobileMenuOpened.set(false)"
+      >
+        Profile
+      </a>
+      <button
+        type="button"
+        data-testid="mobile-logout-button"
+        class="rounded-md px-3 py-3 text-left text-[var(--safety-orange)] hover:bg-[var(--background)]"
+        (click)="mobileMenuOpened.set(false); auth.logout()"
+      >
+        Log out
+      </button>
+      } @else {
+      <a
+        routerLink="/login"
+        data-testid="mobile-nav-login"
+        class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
+        (click)="mobileMenuOpened.set(false)"
+      >
+        Log In
+      </a>
+      <a
+        routerLink="/signup"
+        data-testid="mobile-nav-signup"
+        class="rounded-md px-3 py-3 hover:bg-[var(--background)]"
+        (click)="mobileMenuOpened.set(false)"
+      >
+        Sign up
+      </a>
+      }
+    </nav>
     }
   </div>
 </header>

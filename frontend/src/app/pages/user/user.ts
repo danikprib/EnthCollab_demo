@@ -15,7 +15,7 @@ import {
   LucideCalendar,
   LucideHammer,
   LucideCopy,
-  LucideCheck
+  LucideCheck,
 } from '@lucide/angular';
 import { Project, ProjectStatus } from '../../shared/models/project';
 import { Tag } from '../../shared/models/tag';
@@ -42,7 +42,7 @@ import { AuthService } from '../../core/services/auth.service';
     LucideCalendar,
     LucideHammer,
     LucideCopy,
-    LucideCheck
+    LucideCheck,
   ],
   templateUrl: './user.html',
   styleUrl: './user.css',
@@ -62,9 +62,7 @@ export class User implements OnInit {
       return all;
     }
 
-    return all.filter(
-      (project) => String(project.visibility ?? '').toLowerCase() === 'public'
-    );
+    return all.filter((project) => String(project.visibility ?? '').toLowerCase() === 'public');
   });
   readonly allTags = signal<Tag[]>([]);
   readonly isLoading = signal<boolean>(true);
@@ -103,14 +101,16 @@ export class User implements OnInit {
         },
         error: (err) => {
           console.error('Failed to load user:', err);
-          this.errorMessage.set(err?.status === 404 ? 'User not found.' : 'Failed to load user profile.');
+          this.errorMessage.set(
+            err?.status === 404 ? 'User not found.' : 'Failed to load user profile.',
+          );
           this.isLoading.set(false);
-        }
+        },
       });
 
       this.projectService.getProjectsByUser(targetUserId).subscribe({
         next: (projectsData) => this.projects.set(projectsData),
-        error: (err) => console.error('Failed to load user projects:', err)
+        error: (err) => console.error('Failed to load user projects:', err),
       });
     });
   }
@@ -118,7 +118,7 @@ export class User implements OnInit {
   private fetchTags(): void {
     this.http.get<Tag[]>('https://localhost:7036/api/Tags').subscribe({
       next: (tags) => this.allTags.set(tags),
-      error: (err) => console.error('Failed to load tags:', err)
+      error: (err) => console.error('Failed to load tags:', err),
     });
   }
 
@@ -155,25 +155,23 @@ export class User implements OnInit {
     const user = this.profile();
     if (!user) return;
 
-    const text = [
-      `ID: ${user.id}`,
-      `Username: ${user.username}`,
-      `Email: ${user.email}`
-    ].join('\n');
+    const text = [`ID: ${user.id}`, `Username: ${user.username}`, `Email: ${user.email}`].join(
+      '\n',
+    );
 
     this.writeToClipboard('identity', text);
   }
 
-  private writeToClipboard(
-    key: 'id' | 'username' | 'email' | 'identity',
-    text: string
-  ): void {
+  private writeToClipboard(key: 'id' | 'username' | 'email' | 'identity', text: string): void {
     if (!navigator.clipboard?.writeText) return;
 
-    navigator.clipboard.writeText(text).then(() => {
-      this.copiedKey.set(key);
-      if (this.copyTimeout) clearTimeout(this.copyTimeout);
-      this.copyTimeout = setTimeout(() => this.copiedKey.set(null), 1500);
-    }).catch((err) => console.error('Failed to copy:', err));
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        this.copiedKey.set(key);
+        if (this.copyTimeout) clearTimeout(this.copyTimeout);
+        this.copyTimeout = setTimeout(() => this.copiedKey.set(null), 1500);
+      })
+      .catch((err) => console.error('Failed to copy:', err));
   }
 }

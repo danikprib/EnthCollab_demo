@@ -15,7 +15,7 @@
           placeholder="john.doe@gmail.com"
         />
         @if (form.controls.email.touched && form.controls.email.invalid) {
-          <p class="text-sm text-red-500">Enter email address.</p>
+        <p class="text-sm text-red-500">Enter email address.</p>
         }
       </div>
 
@@ -36,21 +36,21 @@
             [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
           >
             @if (showPassword()) {
-              <svg lucideEyeOff class="size-4"></svg>
+            <svg lucideEyeOff class="size-4"></svg>
             } @else {
-              <svg lucideEye class="size-4"></svg>
+            <svg lucideEye class="size-4"></svg>
             }
           </button>
         </div>
         @if (form.controls.password.touched && form.controls.password.invalid) {
-          <p class="text-sm text-red-500">Enter password</p>
+        <p class="text-sm text-red-500">Enter password</p>
         }
       </div>
 
       @if (errorMessage()) {
-        <p class="rounded-md border border-red-500 px-3 py-2 text-sm text-red-500">
-          {{ errorMessage() }}
-        </p>
+      <p class="rounded-md border border-red-500 px-3 py-2 text-sm text-red-500">
+        {{ errorMessage() }}
+      </p>
       }
 
       <button

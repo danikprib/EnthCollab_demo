@@ -9,21 +9,17 @@ export interface FaqItem {
 
 @Component({
   selector: 'app-accordion',
-  imports: [
-    LucideChevronUp,
-     LucideChevronDown
-    ],
+  imports: [LucideChevronUp, LucideChevronDown],
   templateUrl: './accordion.html',
   styleUrl: './accordion.css',
 })
 export class Accordion {
-
   items = input.required<FaqItem[]>();
 
   expandedIds = signal<Set<number>>(new Set());
 
   toggleItem(id: number): void {
-    this.expandedIds.update(set => {
+    this.expandedIds.update((set) => {
       const updated = new Set(set);
       if (updated.has(id)) {
         updated.delete(id);

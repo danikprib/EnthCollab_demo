@@ -10,10 +10,9 @@ import {
   LucideUpload,
   LucideAlertTriangle,
   LucidePlus,
-  LucideX
+  LucideX,
 } from '@lucide/angular';
 import { HttpClient } from '@angular/common/http';
-
 
 @Component({
   selector: 'app-create-project',
@@ -25,7 +24,7 @@ import { HttpClient } from '@angular/common/http';
     LucideUpload,
     LucideAlertTriangle,
     LucidePlus,
-    LucideX
+    LucideX,
   ],
   templateUrl: './create-project.html',
   styleUrl: './create-project.css',
@@ -69,16 +68,16 @@ export class CreateProject implements OnInit {
       },
       error: (err) => {
         console.error('Failed to load tags from backend. Check CORS or backend URL.', err);
-      }
+      },
     });
   }
 
   get availableTags(): Tag[] {
-    return this.allTags().filter(tag => !this.selectedTagIds.includes(tag.id));
+    return this.allTags().filter((tag) => !this.selectedTagIds.includes(tag.id));
   }
 
   getTagName(id: number): string {
-    const tag = this.allTags().find(t => t.id === id);
+    const tag = this.allTags().find((t) => t.id === id);
     return tag ? tag.name : '';
   }
 
@@ -93,7 +92,7 @@ export class CreateProject implements OnInit {
   }
 
   removeTag(tagIdToRemove: number) {
-    this.selectedTagIds = this.selectedTagIds.filter(id => id !== tagIdToRemove);
+    this.selectedTagIds = this.selectedTagIds.filter((id) => id !== tagIdToRemove);
   }
 
   clearTags() {
@@ -108,7 +107,7 @@ export class CreateProject implements OnInit {
       description: this.description,
       statusNote: this.statusNote,
       hazard: this.hazard,
-      tagIds: this.selectedTagIds
+      tagIds: this.selectedTagIds,
     };
 
     this.http.post('https://localhost:7036/api/Projects', payload).subscribe({
@@ -119,7 +118,7 @@ export class CreateProject implements OnInit {
       error: (err) => {
         console.error('Error creating project:', err);
         alert(err.error?.title || 'Failed to create project.');
-      }
+      },
     });
   }
 }

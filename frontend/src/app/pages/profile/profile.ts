@@ -13,7 +13,7 @@ import {
   LucideHammer,
   LucideCirclePlus,
   LucideCopy,
-  LucideCheck
+  LucideCheck,
 } from '@lucide/angular';
 import { Project, ProjectStatus, ProjectVisibility } from '../../shared/models/project';
 import { Tag } from '../../shared/models/tag';
@@ -44,7 +44,7 @@ import { HttpClient } from '@angular/common/http';
     LucideHammer,
     LucideCirclePlus,
     LucideCopy,
-    LucideCheck
+    LucideCheck,
   ],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
@@ -89,13 +89,13 @@ export class Profile implements OnInit {
     { label: 'WIP', value: ProjectStatus.WIP },
     { label: 'Finished', value: ProjectStatus.Finished },
     { label: 'Frozen', value: ProjectStatus.Frozen },
-    { label: 'Cancelled', value: ProjectStatus.Cancelled }
+    { label: 'Cancelled', value: ProjectStatus.Cancelled },
   ];
 
   readonly projectVisibilityOptions = [
     { label: 'All Visibilities', value: 'ALL' },
     { label: 'Public', value: ProjectVisibility.Public },
-    { label: 'Private', value: ProjectVisibility.Private }
+    { label: 'Private', value: ProjectVisibility.Private },
   ];
 
   getProjectTagName(tag: Tag | string): string {
@@ -139,8 +139,7 @@ export class Profile implements OnInit {
         .filter(Boolean);
 
       const tagMatch =
-        activeTags.size === 0 ||
-        projectTagNames.some((tagName) => activeTags.has(tagName));
+        activeTags.size === 0 || projectTagNames.some((tagName) => activeTags.has(tagName));
 
       return nameMatch && statusMatch && visibilityMatch && tagMatch;
     });
@@ -179,35 +178,33 @@ export class Profile implements OnInit {
     const user = this.profile();
     if (!user) return;
 
-    const text = [
-      `ID: ${user.id}`,
-      `Username: ${user.username}`,
-      `Email: ${user.email}`
-    ].join('\n');
+    const text = [`ID: ${user.id}`, `Username: ${user.username}`, `Email: ${user.email}`].join(
+      '\n',
+    );
 
     this.writeToClipboard('identity', text);
   }
 
-  private writeToClipboard(
-    key: 'id' | 'username' | 'email' | 'identity',
-    text: string
-  ): void {
+  private writeToClipboard(key: 'id' | 'username' | 'email' | 'identity', text: string): void {
     if (!navigator.clipboard?.writeText) {
       console.warn('Clipboard API unavailable in this browser context.');
       return;
     }
 
-    navigator.clipboard.writeText(text).then(() => {
-      this.copiedKey.set(key);
-      if (this.copyTimeout) {
-        clearTimeout(this.copyTimeout);
-      }
-      this.copyTimeout = setTimeout(() => {
-        this.copiedKey.set(null);
-      }, 1500);
-    }).catch((err) => {
-      console.error('Failed to copy to clipboard:', err);
-    });
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        this.copiedKey.set(key);
+        if (this.copyTimeout) {
+          clearTimeout(this.copyTimeout);
+        }
+        this.copyTimeout = setTimeout(() => {
+          this.copiedKey.set(null);
+        }, 1500);
+      })
+      .catch((err) => {
+        console.error('Failed to copy to clipboard:', err);
+      });
   }
 
   ngOnInit(): void {
@@ -233,7 +230,7 @@ export class Profile implements OnInit {
         console.error('Failed to fetch user profile:', err);
         this.errorMessage.set('Failed to load user profile information.');
         this.isLoading.set(false);
-      }
+      },
     });
 
     this.projectService.getProjectsByUser(currentUserId).subscribe({
@@ -242,7 +239,7 @@ export class Profile implements OnInit {
       },
       error: (err) => {
         console.error('Failed to fetch user projects:', err);
-      }
+      },
     });
 
     this.projectService.getLikedProjects().subscribe({
@@ -251,7 +248,7 @@ export class Profile implements OnInit {
       },
       error: (err) => {
         console.error('Failed to fetch liked projects:', err);
-      }
+      },
     });
 
     this.fetchTags();
@@ -265,7 +262,7 @@ export class Profile implements OnInit {
       },
       error: (err) => {
         console.error('Failed to load tags from backend:', err);
-      }
+      },
     });
   }
 
@@ -285,9 +282,7 @@ export class Profile implements OnInit {
     }
 
     const userTags = currentProfile.tags ?? [];
-    const tagNameToId = new Map<string, number>(
-      catalog.map((t) => [t.name.toLowerCase(), t.id])
-    );
+    const tagNameToId = new Map<string, number>(catalog.map((t) => [t.name.toLowerCase(), t.id]));
 
     const resolvedIds = userTags
       .map((name) => tagNameToId.get(name.toLowerCase()))
@@ -297,11 +292,11 @@ export class Profile implements OnInit {
   }
 
   get availableTags(): Tag[] {
-    return this.allTags().filter(tag => !this.selectedTagIds.includes(tag.id));
+    return this.allTags().filter((tag) => !this.selectedTagIds.includes(tag.id));
   }
 
   getTagName(id: number): string {
-    const tag = this.allTags().find(t => t.id === id);
+    const tag = this.allTags().find((t) => t.id === id);
     return tag ? tag.name : '';
   }
 
@@ -316,7 +311,7 @@ export class Profile implements OnInit {
   }
 
   removeTag(tagIdToRemove: number) {
-    this.selectedTagIds = this.selectedTagIds.filter(id => id !== tagIdToRemove);
+    this.selectedTagIds = this.selectedTagIds.filter((id) => id !== tagIdToRemove);
   }
 
   clearTags() {
@@ -347,46 +342,48 @@ export class Profile implements OnInit {
       firstName: this.firstNameInput().trim(),
       lastName: this.lastNameInput().trim(),
       bio: this.bioInput(),
-      tagIds: numericTagIds
+      tagIds: numericTagIds,
     };
 
-    this.http.put<User & { tagIds?: number[] }>(
-      `https://localhost:7036/api/Users/${currentUser.id}`,
-      payload
-    ).subscribe({
-      next: (updatedUser) => {
-        const resolvedIds = Array.isArray(updatedUser.tagIds)
-          ? updatedUser.tagIds.map((id) => Number(id))
-          : numericTagIds;
+    this.http
+      .put<User & { tagIds?: number[] }>(
+        `https://localhost:7036/api/Users/${currentUser.id}`,
+        payload,
+      )
+      .subscribe({
+        next: (updatedUser) => {
+          const resolvedIds = Array.isArray(updatedUser.tagIds)
+            ? updatedUser.tagIds.map((id) => Number(id))
+            : numericTagIds;
 
-        const updatedTagNames = resolvedIds
-          .map((id) => this.allTags().find((t) => t.id === id)?.name)
-          .filter((name): name is string => Boolean(name));
+          const updatedTagNames = resolvedIds
+            .map((id) => this.allTags().find((t) => t.id === id)?.name)
+            .filter((name): name is string => Boolean(name));
 
-        const mergedUser: User & { tagIds?: number[] } = {
-          ...currentUser,
-          ...updatedUser,
-          tagIds: resolvedIds,
-          tags: updatedUser.tags ?? updatedTagNames
-        };
+          const mergedUser: User & { tagIds?: number[] } = {
+            ...currentUser,
+            ...updatedUser,
+            tagIds: resolvedIds,
+            tags: updatedUser.tags ?? updatedTagNames,
+          };
 
-        this.profile.set(mergedUser);
-        if (mergedUser.username) {
-          this.authService.updateCurrentUserUsername(mergedUser.username);
-        }
-        this.usernameInput.set(mergedUser.username ?? '');
-        this.firstNameInput.set(mergedUser.firstName ?? '');
-        this.lastNameInput.set(mergedUser.lastName ?? '');
-        this.bioInput.set(mergedUser.bio ?? '');
-        this.selectedTagIds = resolvedIds;
-        this.isSaving.set(false);
-        this.saveSuccess.set('Profile changes saved.');
-      },
-      error: (err) => {
-        console.error('Failed to update profile:', err);
-        this.isSaving.set(false);
-        this.saveError.set(err?.error?.message ?? 'Failed to save changes.');
-      }
-    });
+          this.profile.set(mergedUser);
+          if (mergedUser.username) {
+            this.authService.updateCurrentUserUsername(mergedUser.username);
+          }
+          this.usernameInput.set(mergedUser.username ?? '');
+          this.firstNameInput.set(mergedUser.firstName ?? '');
+          this.lastNameInput.set(mergedUser.lastName ?? '');
+          this.bioInput.set(mergedUser.bio ?? '');
+          this.selectedTagIds = resolvedIds;
+          this.isSaving.set(false);
+          this.saveSuccess.set('Profile changes saved.');
+        },
+        error: (err) => {
+          console.error('Failed to update profile:', err);
+          this.isSaving.set(false);
+          this.saveError.set(err?.error?.message ?? 'Failed to save changes.');
+        },
+      });
   }
 }

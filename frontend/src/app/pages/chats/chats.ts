@@ -10,7 +10,15 @@ import { ChatSignalrService } from '../../core/services/chat-signalr.service';
 
 @Component({
   selector: 'app-chats',
-  imports: [CommonModule, DatePipe, FormsModule, RouterLink, LucideMessageSquare, LucideTrash2, LucidePlus],
+  imports: [
+    CommonModule,
+    DatePipe,
+    FormsModule,
+    RouterLink,
+    LucideMessageSquare,
+    LucideTrash2,
+    LucidePlus,
+  ],
   templateUrl: './chats.html',
   styleUrl: './chats.css',
 })
@@ -51,7 +59,7 @@ export class Chats implements OnInit, OnDestroy {
         console.error('Failed to load chats:', err);
         this.errorMessage.set(err?.error?.message ?? 'Failed to load chats.');
         this.isLoading.set(false);
-      }
+      },
     });
   }
 
@@ -65,20 +73,18 @@ export class Chats implements OnInit, OnDestroy {
     this.isStarting.set(true);
     this.errorMessage.set(null);
 
-    this.http
-      .post<{ id: number }>('https://localhost:7036/api/chats', { targetUserId })
-      .subscribe({
-        next: (created) => {
-          this.isStarting.set(false);
-          this.targetUserIdInput = null;
-          this.router.navigate(['/chats', created.id]);
-        },
-        error: (err) => {
-          console.error('Failed to start chat:', err);
-          this.isStarting.set(false);
-          this.errorMessage.set(err?.error?.message ?? 'Failed to start chat.');
-        }
-      });
+    this.http.post<{ id: number }>('https://localhost:7036/api/chats', { targetUserId }).subscribe({
+      next: (created) => {
+        this.isStarting.set(false);
+        this.targetUserIdInput = null;
+        this.router.navigate(['/chats', created.id]);
+      },
+      error: (err) => {
+        console.error('Failed to start chat:', err);
+        this.isStarting.set(false);
+        this.errorMessage.set(err?.error?.message ?? 'Failed to start chat.');
+      },
+    });
   }
 
   deleteChat(chatId: number, event: Event): void {
@@ -92,7 +98,7 @@ export class Chats implements OnInit, OnDestroy {
       error: (err) => {
         console.error('Failed to delete chat:', err);
         this.errorMessage.set(err?.error?.message ?? 'Failed to delete chat.');
-      }
+      },
     });
   }
 

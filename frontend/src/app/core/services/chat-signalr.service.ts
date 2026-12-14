@@ -1,12 +1,14 @@
 import { inject, Injectable, OnDestroy, signal } from '@angular/core';
 import * as signalR from '@microsoft/signalr';
 import { Subject } from 'rxjs';
+import { HUB_URL } from '../../app.config';
 import { AuthService } from './auth.service';
 import { ChatMessage } from '../../shared/models/chat';
 
 @Injectable({ providedIn: 'root' })
 export class ChatSignalrService implements OnDestroy {
-  private authService = inject(AuthService);
+  private readonly authService = inject(AuthService);
+  private readonly hubUrl = inject(HUB_URL);
   private hubConnection: signalR.HubConnection | null = null;
 
   readonly isConnected = signal<boolean>(false);
@@ -28,8 +30,8 @@ export class ChatSignalrService implements OnDestroy {
 
     if (!this.hubConnection) {
       this.hubConnection = new signalR.HubConnectionBuilder()
-        .withUrl('https://localhost:7036/hubs/collab', {
-          accessTokenFactory: () => this.getToken()
+        .withUrl(this.hubUrl, {
+          accessTokenFactory: () => this.getToken(),
         })
         .withAutomaticReconnect()
         .build();
@@ -66,6 +68,6 @@ export class ChatSignalrService implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.hubConnection?.stop();
+    void this.hubConnection?.stop();
   }
 }

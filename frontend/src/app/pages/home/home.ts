@@ -41,15 +41,15 @@ export class Home {
       id: 1,
       title: 'Who owns the Intellectual Property (IP) created in projects?',
       content: [
-        'All Intellectual Property (IP) created during collaboration belongs to the project team members according to the open-source or custom license defined by the project creator.'
-      ]
+        'All Intellectual Property (IP) created during collaboration belongs to the project team members according to the open-source or custom license defined by the project creator.',
+      ],
     },
     {
       id: 2,
       title: 'Is EnthCollab completely free to use?',
       content: [
-        'Yes, EnthCollab is 100% free for individual developers, hardware hobbyists, and open-source project creators looking to build teams. There is no payment system.'
-      ]
+        'Yes, EnthCollab is 100% free for individual developers, hardware hobbyists, and open-source project creators looking to build teams. There is no payment system.',
+      ],
     },
   ];
 }

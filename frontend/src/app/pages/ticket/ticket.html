@@ -1,233 +1,226 @@
 @if (isLoading()) {
-  <div class="flex min-h-[50vh] items-center justify-center p-8">
-    <span class="text-lg text-[var(--text-secondary)]">Loading ticket...</span>
-  </div>
+<div class="flex min-h-[50vh] items-center justify-center p-8">
+  <span class="text-lg text-[var(--text-secondary)]">Loading ticket...</span>
+</div>
 } @else if (errorMessage()) {
-  <div class="mx-auto max-w-xl p-4">
-    <div class="rounded-md border border-[var(--red)] bg-[var(--surface)] p-4 text-[var(--red)]">
-      {{ errorMessage() }}
-    </div>
+<div class="mx-auto max-w-xl p-4">
+  <div class="rounded-md border border-[var(--red)] bg-[var(--surface)] p-4 text-[var(--red)]">
+    {{ errorMessage() }}
   </div>
+</div>
 } @else if (ticket(); as t) {
-  <div class="mx-auto flex max-w-5xl flex-col gap-4 p-4 md:flex-row">
-    <!-- LEFT SIDEBAR: TICKET METADATA -->
-    <div
-      class="w-full shrink-0 rounded-md border border-[var(--border)] bg-[var(--surface)] p-4 shadow-lg md:w-64"
-    >
-      <div class="flex items-center justify-between">
-        <h1 class="text-xs font-bold uppercase text-[var(--text-secondary)]">TICKET INFO</h1>
-        <a
-          [routerLink]="['/project', t.projectId]"
-          class="text-xs font-medium text-[var(--blue)] hover:underline"
-        >
-          Back to Project
-        </a>
+<div class="mx-auto flex max-w-5xl flex-col gap-4 p-4 md:flex-row">
+  <!-- LEFT SIDEBAR: TICKET METADATA -->
+  <div
+    class="w-full shrink-0 rounded-md border border-[var(--border)] bg-[var(--surface)] p-4 shadow-lg md:w-64"
+  >
+    <div class="flex items-center justify-between">
+      <h1 class="text-xs font-bold uppercase text-[var(--text-secondary)]">TICKET INFO</h1>
+      <a
+        [routerLink]="['/project', t.projectId]"
+        class="text-xs font-medium text-[var(--blue)] hover:underline"
+      >
+        Back to Project
+      </a>
+    </div>
+
+    <div class="my-3 border-t border-[var(--border)]"></div>
+
+    <div class="flex flex-col gap-3 text-sm">
+      <div class="flex flex-col gap-1">
+        <span class="text-xs font-semibold uppercase text-[var(--text-secondary)]">Status</span>
+        <div class="flex items-center gap-1.5">
+          @switch (t.status) { @case (TicketStatus.Open) {
+          <svg lucideDoorOpen class="size-4 shrink-0 text-[var(--cyan)]"></svg>
+          } @case (TicketStatus.Taken) {
+          <svg lucideDoorClosed class="size-4 shrink-0 text-[var(--amber)]"></svg>
+          } @case (TicketStatus.Done) {
+          <svg lucideCircleCheckBig class="size-4 shrink-0 text-[var(--green)]"></svg>
+          } }
+          <span class="font-medium">{{ t.status }}</span>
+        </div>
       </div>
 
-      <div class="my-3 border-t border-[var(--border)]"></div>
-
-      <div class="flex flex-col gap-3 text-sm">
-        <div class="flex flex-col gap-1">
-          <span class="text-xs font-semibold uppercase text-[var(--text-secondary)]">Status</span>
-          <div class="flex items-center gap-1.5">
-            @switch (t.status) {
-              @case (TicketStatus.Open) {
-                <svg lucideDoorOpen class="size-4 shrink-0 text-[var(--cyan)]"></svg>
-              }
-              @case (TicketStatus.Taken) {
-                <svg lucideDoorClosed class="size-4 shrink-0 text-[var(--amber)]"></svg>
-              }
-              @case (TicketStatus.Done) {
-                <svg lucideCircleCheckBig class="size-4 shrink-0 text-[var(--green)]"></svg>
-              }
-            }
-            <span class="font-medium">{{ t.status }}</span>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-1">
-          <span class="text-xs font-semibold uppercase text-[var(--text-secondary)]">Difficulty</span>
-          <div>
-            <span
-              class="inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium"
-              [style.border-color]="
+      <div class="flex flex-col gap-1">
+        <span class="text-xs font-semibold uppercase text-[var(--text-secondary)]">Difficulty</span>
+        <div>
+          <span
+            class="inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium"
+            [style.border-color]="
                 t.difficulty === TicketDifficulty.Easy
                   ? 'var(--green)'
                   : t.difficulty === TicketDifficulty.Medium
                     ? 'var(--amber)'
                     : 'var(--red)'
               "
-            >
-              {{ t.difficulty }}
-            </span>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-1">
-          <span class="text-xs font-semibold uppercase text-[var(--text-secondary)]">Assignee</span>
-          <div class="flex items-center gap-1.5">
-            <svg lucideUser class="size-4 shrink-0 text-[var(--text-secondary)]"></svg>
-            <span>
-              {{ t.assignedUser?.username ?? (t.assignedUserId ? 'User #' + t.assignedUserId : 'Unassigned') }}
-            </span>
-          </div>
+          >
+            {{ t.difficulty }}
+          </span>
         </div>
       </div>
 
-      <div class="my-4 border-t border-[var(--border)]"></div>
-
-      @if (canApply()) {
-        <a
-          [routerLink]="['/ticket-application']"
-          [queryParams]="{ ticketId: t.id, projectId: t.projectId }"
-          class="flex w-full items-center justify-center gap-2 rounded-md bg-[var(--blue)] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-        >
-          <svg lucideSend class="size-4"></svg>
-          <span>Apply for Ticket</span>
-        </a>
-      } @else if (alreadyApplied()) {
-        <div
-          class="rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-center text-xs font-medium text-[var(--text-secondary)]"
-        >
-          You have already applied for this ticket.
+      <div class="flex flex-col gap-1">
+        <span class="text-xs font-semibold uppercase text-[var(--text-secondary)]">Assignee</span>
+        <div class="flex items-center gap-1.5">
+          <svg lucideUser class="size-4 shrink-0 text-[var(--text-secondary)]"></svg>
+          <span>
+            {{ t.assignedUser?.username ?? (t.assignedUserId ? 'User #' + t.assignedUserId :
+            'Unassigned') }}
+          </span>
         </div>
-      } @else {
-        <div
-          class="rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-center text-xs text-[var(--text-secondary)]"
-        >
-          Ticket is not open for applications.
-        </div>
-      }
+      </div>
     </div>
 
-    <!-- RIGHT MAIN CONTENT: DETAILS, DELIVERABLE & APPLICATIONS -->
-    <div
-      class="min-w-0 w-full space-y-4 rounded-md border border-[var(--border)] bg-[var(--surface)] p-4 shadow-lg md:flex-1"
+    <div class="my-4 border-t border-[var(--border)]"></div>
+
+    @if (canApply()) {
+    <a
+      [routerLink]="['/ticket-application']"
+      [queryParams]="{ ticketId: t.id, projectId: t.projectId }"
+      class="flex w-full items-center justify-center gap-2 rounded-md bg-[var(--blue)] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
     >
-      <div>
-        <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-          Ticket #{{ t.id }}
-        </span>
-        <h2 class="mt-0.5 text-xl font-bold">{{ t.name }}</h2>
-      </div>
+      <svg lucideSend class="size-4"></svg>
+      <span>Apply for Ticket</span>
+    </a>
+    } @else if (alreadyApplied()) {
+    <div
+      class="rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-center text-xs font-medium text-[var(--text-secondary)]"
+    >
+      You have already applied for this ticket.
+    </div>
+    } @else {
+    <div
+      class="rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-center text-xs text-[var(--text-secondary)]"
+    >
+      Ticket is not open for applications.
+    </div>
+    }
+  </div>
 
-      <div class="flex flex-col gap-1.5">
-        <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-          Description
-        </span>
-        <div
-          class="min-h-[100px] whitespace-pre-wrap rounded-md border border-[var(--border)] bg-[var(--background)] p-3 text-sm"
+  <!-- RIGHT MAIN CONTENT: DETAILS, DELIVERABLE & APPLICATIONS -->
+  <div
+    class="min-w-0 w-full space-y-4 rounded-md border border-[var(--border)] bg-[var(--surface)] p-4 shadow-lg md:flex-1"
+  >
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+        Ticket #{{ t.id }}
+      </span>
+      <h2 class="mt-0.5 text-xl font-bold">{{ t.name }}</h2>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+        Description
+      </span>
+      <div
+        class="min-h-[100px] whitespace-pre-wrap rounded-md border border-[var(--border)] bg-[var(--background)] p-3 text-sm"
+      >
+        {{ t.description || 'No description provided.' }}
+      </div>
+    </div>
+
+    @if ((t.tags ?? []).length > 0) {
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+        Tags
+      </span>
+      <div class="flex flex-wrap gap-2">
+        @for (tag of t.tags; track $index) {
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-xs"
         >
-          {{ t.description || 'No description provided.' }}
-        </div>
+          {{ getTagName(tag) }}
+        </span>
+        }
       </div>
+    </div>
+    } @if (t.deliverableUrl || t.deliverableNote) {
+    <div class="space-y-2 rounded-md border border-[var(--border)] bg-[var(--background)] p-3">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+        Deliverable
+      </h3>
 
-      @if ((t.tags ?? []).length > 0) {
-        <div class="flex flex-col gap-1.5">
-          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-            Tags
-          </span>
-          <div class="flex flex-wrap gap-2">
-            @for (tag of t.tags; track $index) {
-              <span
-                class="rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-xs"
-              >
-                {{ getTagName(tag) }}
-              </span>
-            }
+      @if (t.deliverableUrl) {
+      <div class="flex items-center justify-between gap-2 text-sm">
+        <div class="flex min-w-0 items-center gap-1.5">
+          <svg lucideLink class="size-4 shrink-0 text-[var(--text-secondary)]"></svg>
+          <a
+            [href]="t.deliverableUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="truncate text-[var(--blue)] hover:underline"
+          >
+            {{ t.deliverableUrl }}
+          </a>
+        </div>
+        <button
+          type="button"
+          (click)="copyDeliverableUrl()"
+          class="inline-flex shrink-0 items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs text-[var(--text-secondary)] hover:border-[var(--blue)] hover:text-[var(--blue)] cursor-pointer"
+        >
+          @if (copied()) {
+          <svg lucideCheck class="size-3 text-[var(--green)]"></svg>
+          <span class="text-[var(--green)]">Copied</span>
+          } @else {
+          <svg lucideCopy class="size-3"></svg>
+          <span>Copy</span>
+          }
+        </button>
+      </div>
+      } @if (t.deliverableNote) {
+      <p class="whitespace-pre-wrap text-sm text-[var(--text)]">{{ t.deliverableNote }}</p>
+      }
+    </div>
+    } @if (t.ownerFeedback) {
+    <div class="space-y-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] p-3">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+        Owner Feedback
+      </h3>
+      <p class="whitespace-pre-wrap text-sm">{{ t.ownerFeedback }}</p>
+    </div>
+    }
+
+    <!-- Applications on this Ticket -->
+    <div class="space-y-2 pt-2">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+        Applications ({{ (t.applications ?? []).length }})
+      </h3>
+
+      <div class="flex flex-col gap-2">
+        @for (app of t.applications ?? []; track app.id) {
+        <div class="rounded-md border border-[var(--border)] bg-[var(--background)] p-3 text-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold">
+              {{ app.applicantUser?.username ?? ('User #' + app.applicantUserId) }}
+            </span>
+            <span
+              class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-medium"
+            >
+              {{ app.status }}
+            </span>
           </div>
-        </div>
-      }
 
-      @if (t.deliverableUrl || t.deliverableNote) {
-        <div class="space-y-2 rounded-md border border-[var(--border)] bg-[var(--background)] p-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-            Deliverable
-          </h3>
+          <p class="mt-1.5 whitespace-pre-wrap text-[var(--text)]">{{ app.message }}</p>
 
-          @if (t.deliverableUrl) {
-            <div class="flex items-center justify-between gap-2 text-sm">
-              <div class="flex min-w-0 items-center gap-1.5">
-                <svg lucideLink class="size-4 shrink-0 text-[var(--text-secondary)]"></svg>
-                <a
-                  [href]="t.deliverableUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="truncate text-[var(--blue)] hover:underline"
-                >
-                  {{ t.deliverableUrl }}
-                </a>
-              </div>
-              <button
-                type="button"
-                (click)="copyDeliverableUrl()"
-                class="inline-flex shrink-0 items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs text-[var(--text-secondary)] hover:border-[var(--blue)] hover:text-[var(--blue)] cursor-pointer"
-              >
-                @if (copied()) {
-                  <svg lucideCheck class="size-3 text-[var(--green)]"></svg>
-                  <span class="text-[var(--green)]">Copied</span>
-                } @else {
-                  <svg lucideCopy class="size-3"></svg>
-                  <span>Copy</span>
-                }
-              </button>
-            </div>
-          }
-
-          @if (t.deliverableNote) {
-            <p class="whitespace-pre-wrap text-sm text-[var(--text)]">{{ t.deliverableNote }}</p>
+          @if (app.decisionNote) {
+          <p class="mt-1.5 text-xs text-[var(--text-secondary)]">
+            Decision note: {{ app.decisionNote }}
+          </p>
+          } @if (app.createdAt) {
+          <p class="mt-1 text-[11px] text-[var(--text-secondary)]">
+            Applied {{ app.createdAt | date: 'd MMM yyyy, HH:mm' }}
+          </p>
           }
         </div>
-      }
-
-      @if (t.ownerFeedback) {
-        <div class="space-y-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] p-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-            Owner Feedback
-          </h3>
-          <p class="whitespace-pre-wrap text-sm">{{ t.ownerFeedback }}</p>
-        </div>
-      }
-
-      <!-- Applications on this Ticket -->
-      <div class="space-y-2 pt-2">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-          Applications ({{ (t.applications ?? []).length }})
-        </h3>
-
-        <div class="flex flex-col gap-2">
-          @for (app of t.applications ?? []; track app.id) {
-            <div class="rounded-md border border-[var(--border)] bg-[var(--background)] p-3 text-sm">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold">
-                  {{ app.applicantUser?.username ?? ('User #' + app.applicantUserId) }}
-                </span>
-                <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-medium">
-                  {{ app.status }}
-                </span>
-              </div>
-
-              <p class="mt-1.5 whitespace-pre-wrap text-[var(--text)]">{{ app.message }}</p>
-
-              @if (app.decisionNote) {
-                <p class="mt-1.5 text-xs text-[var(--text-secondary)]">
-                  Decision note: {{ app.decisionNote }}
-                </p>
-              }
-
-              @if (app.createdAt) {
-                <p class="mt-1 text-[11px] text-[var(--text-secondary)]">
-                  Applied {{ app.createdAt | date: 'd MMM yyyy, HH:mm' }}
-                </p>
-              }
-            </div>
-          } @empty {
-            <p class="rounded-md border border-[var(--border)] bg-[var(--background)] p-3 text-xs text-[var(--text-secondary)]">
-              No applications submitted for this ticket yet.
-            </p>
-          }
-        </div>
+        } @empty {
+        <p
+          class="rounded-md border border-[var(--border)] bg-[var(--background)] p-3 text-xs text-[var(--text-secondary)]"
+        >
+          No applications submitted for this ticket yet.
+        </p>
+        }
       </div>
     </div>
   </div>
+</div>
 }

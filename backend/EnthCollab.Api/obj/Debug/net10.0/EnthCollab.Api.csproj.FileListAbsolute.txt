@@ -142,7 +142,7 @@ C:\Users\danii\Desktop\EnthCollab\backend\EnthCollab.Api\obj\Debug\net10.0\jsmod
 C:\Users\danii\Desktop\EnthCollab\backend\EnthCollab.Api\obj\Debug\net10.0\scopedcss\scopedcss.cache
 C:\Users\danii\Desktop\EnthCollab\backend\EnthCollab.Api\obj\Debug\net10.0\scopedcss\bundle\EnthCollab.Api.styles.css
 C:\Users\danii\Desktop\EnthCollab\backend\EnthCollab.Api\obj\Debug\net10.0\compressed\o0celmlll1-{0}-tchfgznwy8-tchfgznwy8.gz
-C:\Users\danii\Desktop\EnthCollab\backend\EnthCollab.Api\obj\Debug\net10.0\compressed\k7pheazchh-{0}-y0vx0579tu-y0vx0579tu.gz
+C:\Users\danii\Desktop\EnthCollab\backend\EnthCollab.Api\obj\Debug\net10.0\compressed\k7pheazchh-{0}-mz33hg5cet-mz33hg5cet.gz
 C:\Users\danii\Desktop\EnthCollab\backend\EnthCollab.Api\obj\Debug\net10.0\compressed\3pl9dtmrqf-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\Users\danii\Desktop\EnthCollab\backend\EnthCollab.Api\obj\Debug\net10.0\compressed\50ovi3pbom-{0}-ysew0n4kjn-ysew0n4kjn.gz
 C:\Users\danii\Desktop\EnthCollab\backend\EnthCollab.Api\obj\Debug\net10.0\staticwebassets.build.json

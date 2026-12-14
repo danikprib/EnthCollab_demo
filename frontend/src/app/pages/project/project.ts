@@ -19,13 +19,13 @@ import {
   LucideCopy,
   LucideCheck,
   LucideCirclePlus,
-  LucideLink
+  LucideLink,
 } from '@lucide/angular';
 import {
   Project as ProjectModel,
   ProjectStatus,
   ProjectTag,
-  ProjectVisibility
+  ProjectVisibility,
 } from '../../shared/models/project';
 import { Tag } from '../../shared/models/tag';
 import { Ticket, TicketDifficulty, TicketStatus, TicketTag } from '../../shared/models/ticket';
@@ -55,7 +55,7 @@ type CopyKey = 'identity' | 'name' | 'description' | 'statusNote' | 'hazard';
     LucideCheck,
     LucideAlertTriangle,
     LucideCirclePlus,
-    LucideLink
+    LucideLink,
   ],
   templateUrl: './project.html',
   styleUrl: './project.css',
@@ -107,7 +107,7 @@ export class Project implements OnInit {
     { label: 'Work In Progress', value: ProjectStatus.WIP },
     { label: 'Finished', value: ProjectStatus.Finished },
     { label: 'Frozen', value: ProjectStatus.Frozen },
-    { label: 'Cancelled', value: ProjectStatus.Cancelled }
+    { label: 'Cancelled', value: ProjectStatus.Cancelled },
   ];
 
   // Tickets & Ticket Filters (reusing profile.ts filter + collapsible tag logic)
@@ -124,7 +124,7 @@ export class Project implements OnInit {
     { label: 'All Statuses', value: 'ALL' },
     { label: 'Open', value: TicketStatus.Open },
     { label: 'Taken', value: TicketStatus.Taken },
-    { label: 'Done', value: TicketStatus.Done }
+    { label: 'Done', value: TicketStatus.Done },
   ];
 
   readonly ticketDifficultyOptions = [
@@ -132,7 +132,7 @@ export class Project implements OnInit {
     { label: 'Easy', value: TicketDifficulty.Easy },
     { label: 'Medium', value: TicketDifficulty.Medium },
     { label: 'Hard', value: TicketDifficulty.Hard },
-    { label: 'Advanced', value: TicketDifficulty.Advanced }
+    { label: 'Advanced', value: TicketDifficulty.Advanced },
   ];
 
   getTicketTagName(tag: TicketTag): string {
@@ -187,8 +187,7 @@ export class Project implements OnInit {
         .filter(Boolean);
 
       const tagMatch =
-        activeTags.size === 0 ||
-        ticketTagNames.some((tagName) => activeTags.has(tagName));
+        activeTags.size === 0 || ticketTagNames.some((tagName) => activeTags.has(tagName));
 
       return nameMatch && statusMatch && difficultyMatch && tagMatch;
     });
@@ -257,10 +256,10 @@ export class Project implements OnInit {
         error: (err) => {
           console.error('Failed to load project:', err);
           this.errorMessage.set(
-            err?.status === 404 ? 'Project not found.' : 'Failed to load project.'
+            err?.status === 404 ? 'Project not found.' : 'Failed to load project.',
           );
           this.isLoading.set(false);
-        }
+        },
       });
     });
   }
@@ -274,7 +273,7 @@ export class Project implements OnInit {
           this.syncSelectedTagIds(current);
         }
       },
-      error: (err) => console.error('Failed to load tags:', err)
+      error: (err) => console.error('Failed to load tags:', err),
     });
   }
 
@@ -291,9 +290,7 @@ export class Project implements OnInit {
     const catalog = this.allTags();
     if (catalog.length === 0) return;
 
-    const nameToId = new Map<string, number>(
-      catalog.map((t) => [t.name.toLowerCase(), t.id])
-    );
+    const nameToId = new Map<string, number>(catalog.map((t) => [t.name.toLowerCase(), t.id]));
 
     const ids = (proj.tags ?? [])
       .map((t) => (typeof t === 'string' ? nameToId.get(t.toLowerCase()) : t.id))
@@ -318,10 +315,7 @@ export class Project implements OnInit {
     const proj = this.project();
     if (!proj) return;
 
-    const text = [
-      `ID: ${proj.id}`,
-      `Name: ${proj.name}`
-    ].join('\n');
+    const text = [`ID: ${proj.id}`, `Name: ${proj.name}`].join('\n');
 
     this.writeToClipboard('identity', text);
   }
@@ -357,17 +351,20 @@ export class Project implements OnInit {
   private writeToClipboard(key: CopyKey, text: string): void {
     if (!navigator.clipboard?.writeText) return;
 
-    navigator.clipboard.writeText(text).then(() => {
-      this.copiedKey.set(key);
-      if (this.copyTimeout) {
-        clearTimeout(this.copyTimeout);
-      }
-      this.copyTimeout = setTimeout(() => {
-        this.copiedKey.set(null);
-      }, 1500);
-    }).catch((err) => {
-      console.error('Failed to copy to clipboard:', err);
-    });
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        this.copiedKey.set(key);
+        if (this.copyTimeout) {
+          clearTimeout(this.copyTimeout);
+        }
+        this.copyTimeout = setTimeout(() => {
+          this.copiedKey.set(null);
+        }, 1500);
+      })
+      .catch((err) => {
+        console.error('Failed to copy to clipboard:', err);
+      });
   }
 
   addTag(event: Event): void {
@@ -412,7 +409,7 @@ export class Project implements OnInit {
       statusNote: this.statusNoteInput(),
       visibility: currentProj.visibility ?? ProjectVisibility.Public,
       hazard: this.hazardInput(),
-      tagIds: this.selectedTagIds
+      tagIds: this.selectedTagIds,
     };
 
     this.http
@@ -423,7 +420,7 @@ export class Project implements OnInit {
             ...currentProj,
             ...updated,
             statusNote: updated.statusNote ?? this.statusNoteInput(),
-            tickets: this.tickets()
+            tickets: this.tickets(),
           };
           this.project.set(merged);
           this.populateFormFromProject(merged);
@@ -434,7 +431,7 @@ export class Project implements OnInit {
           console.error('Failed to update project:', err);
           this.isSaving.set(false);
           this.saveError.set(err?.error?.message ?? 'Failed to save changes.');
-        }
+        },
       });
   }
 
@@ -454,14 +451,14 @@ export class Project implements OnInit {
         this.project.set({
           ...currentProj,
           likedByMe,
-          likesCount: Math.max(0, (currentProj.likesCount ?? 0) + delta)
+          likesCount: Math.max(0, (currentProj.likesCount ?? 0) + delta),
         });
         this.isTogglingLike.set(false);
       },
       error: (err) => {
         console.error('Failed to toggle like:', err);
         this.isTogglingLike.set(false);
-      }
+      },
     });
   }
 
@@ -490,7 +487,7 @@ export class Project implements OnInit {
       statusNote: currentProj.statusNote ?? this.statusNoteInput(),
       visibility: nextVisibility,
       hazard: currentProj.hazard ?? '',
-      tagIds: tagIdsFromProject
+      tagIds: tagIdsFromProject,
     };
 
     this.http
@@ -501,14 +498,14 @@ export class Project implements OnInit {
             ...currentProj,
             ...updated,
             visibility: updated.visibility ?? nextVisibility,
-            tickets: this.tickets()
+            tickets: this.tickets(),
           });
           this.isUpdatingVisibility.set(false);
         },
         error: (err) => {
           console.error('Failed to update visibility:', err);
           this.isUpdatingVisibility.set(false);
-        }
+        },
       });
   }
 
@@ -525,7 +522,7 @@ export class Project implements OnInit {
       error: (err) => {
         console.error('Failed to delete project:', err);
         this.isDeleting.set(false);
-      }
+      },
     });
   }
 }

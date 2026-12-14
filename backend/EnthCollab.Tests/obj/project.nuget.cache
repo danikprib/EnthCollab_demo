@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "LPJ5U3dvkoM=",
+  "dgSpecHash": "Iu6VeTeQ+gU=",
   "success": true,
   "projectFilePath": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Tests\\EnthCollab.Tests.csproj",
   "expectedPackageFiles": [
@@ -11,7 +11,9 @@
     "C:\\Users\\danii\\.nuget\\packages\\google.apis.core\\1.69.0\\google.apis.core.1.69.0.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\google.genai\\2.2.0\\google.genai.2.2.0.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\10.0.15\\microsoft.aspnetcore.authentication.jwtbearer.10.0.15.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.aspnetcore.mvc.testing\\10.0.16\\microsoft.aspnetcore.mvc.testing.10.0.16.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.15\\microsoft.aspnetcore.openapi.10.0.15.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.aspnetcore.testhost\\10.0.16\\microsoft.aspnetcore.testhost.10.0.16.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\microsoft.bcl.cryptography\\10.0.2\\microsoft.bcl.cryptography.10.0.2.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\microsoft.codecoverage\\18.10.1\\microsoft.codecoverage.18.10.1.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\microsoft.entityframeworkcore\\10.0.15\\microsoft.entityframeworkcore.10.0.15.nupkg.sha512",
@@ -23,14 +25,34 @@
     "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.apidescription.server\\10.0.0\\microsoft.extensions.apidescription.server.10.0.0.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\10.0.15\\microsoft.extensions.caching.abstractions.10.0.15.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.caching.memory\\10.0.15\\microsoft.extensions.caching.memory.10.0.15.nupkg.sha512",
-    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.configuration\\10.0.15\\microsoft.extensions.configuration.10.0.15.nupkg.sha512",
-    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\10.0.15\\microsoft.extensions.configuration.abstractions.10.0.15.nupkg.sha512",
-    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.15\\microsoft.extensions.dependencyinjection.10.0.15.nupkg.sha512",
-    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.15\\microsoft.extensions.dependencyinjection.abstractions.10.0.15.nupkg.sha512",
-    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.logging\\10.0.15\\microsoft.extensions.logging.10.0.15.nupkg.sha512",
-    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.15\\microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512",
-    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.options\\10.0.15\\microsoft.extensions.options.10.0.15.nupkg.sha512",
-    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.primitives\\10.0.15\\microsoft.extensions.primitives.10.0.15.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.configuration\\10.0.16\\microsoft.extensions.configuration.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\10.0.16\\microsoft.extensions.configuration.abstractions.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.configuration.binder\\10.0.16\\microsoft.extensions.configuration.binder.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.configuration.commandline\\10.0.16\\microsoft.extensions.configuration.commandline.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.configuration.environmentvariables\\10.0.16\\microsoft.extensions.configuration.environmentvariables.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.configuration.fileextensions\\10.0.16\\microsoft.extensions.configuration.fileextensions.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.configuration.json\\10.0.16\\microsoft.extensions.configuration.json.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.configuration.usersecrets\\10.0.16\\microsoft.extensions.configuration.usersecrets.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.16\\microsoft.extensions.dependencyinjection.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.16\\microsoft.extensions.dependencyinjection.abstractions.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.dependencymodel\\10.0.16\\microsoft.extensions.dependencymodel.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.diagnostics\\10.0.16\\microsoft.extensions.diagnostics.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.diagnostics.abstractions\\10.0.16\\microsoft.extensions.diagnostics.abstractions.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.fileproviders.abstractions\\10.0.16\\microsoft.extensions.fileproviders.abstractions.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.fileproviders.physical\\10.0.16\\microsoft.extensions.fileproviders.physical.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.filesystemglobbing\\10.0.16\\microsoft.extensions.filesystemglobbing.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.hosting\\10.0.16\\microsoft.extensions.hosting.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.hosting.abstractions\\10.0.16\\microsoft.extensions.hosting.abstractions.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.logging\\10.0.16\\microsoft.extensions.logging.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.16\\microsoft.extensions.logging.abstractions.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.logging.configuration\\10.0.16\\microsoft.extensions.logging.configuration.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.logging.console\\10.0.16\\microsoft.extensions.logging.console.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.logging.debug\\10.0.16\\microsoft.extensions.logging.debug.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.logging.eventlog\\10.0.16\\microsoft.extensions.logging.eventlog.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.logging.eventsource\\10.0.16\\microsoft.extensions.logging.eventsource.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.options\\10.0.16\\microsoft.extensions.options.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.options.configurationextensions\\10.0.16\\microsoft.extensions.options.configurationextensions.10.0.16.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\microsoft.extensions.primitives\\10.0.16\\microsoft.extensions.primitives.10.0.16.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\microsoft.identitymodel.abstractions\\8.23.0\\microsoft.identitymodel.abstractions.8.23.0.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\microsoft.identitymodel.jsonwebtokens\\8.23.0\\microsoft.identitymodel.jsonwebtokens.8.23.0.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\microsoft.identitymodel.logging\\8.23.0\\microsoft.identitymodel.logging.8.23.0.nupkg.sha512",
@@ -50,6 +72,7 @@
     "C:\\Users\\danii\\.nuget\\packages\\swashbuckle.aspnetcore.swaggergen\\10.3.1\\swashbuckle.aspnetcore.swaggergen.10.3.1.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\swashbuckle.aspnetcore.swaggerui\\10.3.1\\swashbuckle.aspnetcore.swaggerui.10.3.1.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\system.codedom\\7.0.0\\system.codedom.7.0.0.nupkg.sha512",
+    "C:\\Users\\danii\\.nuget\\packages\\system.diagnostics.eventlog\\10.0.16\\system.diagnostics.eventlog.10.0.16.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\system.identitymodel.tokens.jwt\\8.23.0\\system.identitymodel.tokens.jwt.8.23.0.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\system.management\\7.0.2\\system.management.7.0.2.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\xunit\\2.9.3\\xunit.2.9.3.nupkg.sha512",
@@ -61,5 +84,18 @@
     "C:\\Users\\danii\\.nuget\\packages\\xunit.extensibility.execution\\2.9.3\\xunit.extensibility.execution.2.9.3.nupkg.sha512",
     "C:\\Users\\danii\\.nuget\\packages\\xunit.runner.visualstudio\\4.0.0\\xunit.runner.visualstudio.4.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "projectPath": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Tests\\EnthCollab.Tests.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Tests\\EnthCollab.Tests.csproj",
+      "libraryId": "Microsoft.Bcl.Cryptography",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

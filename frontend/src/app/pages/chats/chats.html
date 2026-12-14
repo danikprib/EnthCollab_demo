@@ -28,56 +28,60 @@
   </div>
 
   @if (errorMessage()) {
-    <div class="rounded-md border border-[var(--red)] bg-[var(--surface)] p-3 text-sm text-[var(--red)]">
-      {{ errorMessage() }}
-    </div>
-  }
-
-  @if (isLoading()) {
-    <div class="rounded-md border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--text-secondary)]">
-      Loading chats...
-    </div>
+  <div
+    class="rounded-md border border-[var(--red)] bg-[var(--surface)] p-3 text-sm text-[var(--red)]"
+  >
+    {{ errorMessage() }}
+  </div>
+  } @if (isLoading()) {
+  <div
+    class="rounded-md border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--text-secondary)]"
+  >
+    Loading chats...
+  </div>
   } @else {
-    <div class="flex flex-col gap-2">
-      @for (chat of chats(); track chat.id) {
-        <a
-          [routerLink]="['/chats', chat.id]"
-          class="flex items-center justify-between gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--blue)]"
-        >
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2">
-              <svg lucideMessageSquare class="size-4 shrink-0 text-[var(--blue)]"></svg>
-              <span class="font-semibold">{{ chat.otherUser.username }}</span>
-              <span class="text-xs text-[var(--text-secondary)]">#{{ chat.otherUser.id }}</span>
-            </div>
-
-            <p class="mt-1 truncate text-sm text-[var(--text-secondary)]">
-              {{ chat.lastMessage || 'No messages yet.' }}
-            </p>
-          </div>
-
-          <div class="flex shrink-0 items-center gap-3">
-            @if (chat.lastMessageAt) {
-              <span class="text-xs text-[var(--text-secondary)]">
-                {{ chat.lastMessageAt | date: 'd MMM, HH:mm' }}
-              </span>
-            }
-
-            <button
-              type="button"
-              (click)="deleteChat(chat.id, $event)"
-              title="Delete chat"
-              class="rounded-md border border-[var(--border)] bg-[var(--background)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--red)] hover:text-[var(--red)] cursor-pointer"
-            >
-              <svg lucideTrash2 class="size-4"></svg>
-            </button>
-          </div>
-        </a>
-      } @empty {
-        <div class="rounded-md border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--text-secondary)]">
-          No active chats yet. Enter a User ID above to start a conversation.
+  <div class="flex flex-col gap-2">
+    @for (chat of chats(); track chat.id) {
+    <a
+      [routerLink]="['/chats', chat.id]"
+      class="flex items-center justify-between gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--blue)]"
+    >
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2">
+          <svg lucideMessageSquare class="size-4 shrink-0 text-[var(--blue)]"></svg>
+          <span class="font-semibold">{{ chat.otherUser.username }}</span>
+          <span class="text-xs text-[var(--text-secondary)]">#{{ chat.otherUser.id }}</span>
         </div>
-      }
+
+        <p class="mt-1 truncate text-sm text-[var(--text-secondary)]">
+          {{ chat.lastMessage || 'No messages yet.' }}
+        </p>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-3">
+        @if (chat.lastMessageAt) {
+        <span class="text-xs text-[var(--text-secondary)]">
+          {{ chat.lastMessageAt | date: 'd MMM, HH:mm' }}
+        </span>
+        }
+
+        <button
+          type="button"
+          (click)="deleteChat(chat.id, $event)"
+          title="Delete chat"
+          class="rounded-md border border-[var(--border)] bg-[var(--background)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--red)] hover:text-[var(--red)] cursor-pointer"
+        >
+          <svg lucideTrash2 class="size-4"></svg>
+        </button>
+      </div>
+    </a>
+    } @empty {
+    <div
+      class="rounded-md border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--text-secondary)]"
+    >
+      No active chats yet. Enter a User ID above to start a conversation.
     </div>
+    }
+  </div>
   }
 </div>

@@ -581,7 +581,7 @@
           "buildMultiTargeting/Microsoft.Extensions.ApiDescription.Server.targets": {}
         }
       },
-      "Microsoft.Extensions.Configuration/10.0.15": {
+      "Microsoft.Extensions.Configuration/10.0.16": {
         "type": "package",
         "compile": {
           "lib/net10.0/_._": {
@@ -2690,10 +2690,10 @@
         "tools/net462/netstandard.dll"
       ]
     },
-    "Microsoft.Extensions.Configuration/10.0.15": {
-      "sha512": "XwGgzRlryUvICZbY/oNlR1MbFDYg6gePDoW38RyUis8vEAVKIHvMy9di5dujK6dObbUOQJpHtrjUZ2rU0V7RvQ==",
+    "Microsoft.Extensions.Configuration/10.0.16": {
+      "sha512": "JzWFv0nL69Mh1qlW5CxUjxpRvCmLzAorXPfcbcBvtx5QThicCZFWjNAqrGYad5h6C906lfL/7zc/WWtT7Na3LQ==",
       "type": "package",
-      "path": "microsoft.extensions.configuration/10.0.15",
+      "path": "microsoft.extensions.configuration/10.0.16",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -2714,7 +2714,7 @@
         "lib/net9.0/Microsoft.Extensions.Configuration.xml",
         "lib/netstandard2.0/Microsoft.Extensions.Configuration.dll",
         "lib/netstandard2.0/Microsoft.Extensions.Configuration.xml",
-        "microsoft.extensions.configuration.10.0.15.nupkg.sha512",
+        "microsoft.extensions.configuration.10.0.16.nupkg.sha512",
         "microsoft.extensions.configuration.nuspec",
         "useSharedDesignerContext.txt"
       ]
@@ -3375,7 +3375,7 @@
       "Microsoft.AspNetCore.OpenApi >= 10.0.15",
       "Microsoft.EntityFrameworkCore >= 10.0.15",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.15",
-      "Microsoft.Extensions.Configuration >= 10.0.15",
+      "Microsoft.Extensions.Configuration >= 10.0.16",
       "Microsoft.IdentityModel.Tokens >= 8.23.0",
       "Microsoft.OpenApi >= 2.13.1",
       "Npgsql.EntityFrameworkCore.PostgreSQL >= 10.0.3",
@@ -3468,7 +3468,7 @@
           },
           "Microsoft.Extensions.Configuration": {
             "target": "Package",
-            "version": "[10.0.15, )"
+            "version": "[10.0.16, )"
           },
           "Microsoft.IdentityModel.Tokens": {
             "target": "Package",
@@ -3935,6 +3935,16 @@
       "warningLevel": 1,
       "message": "PackageReference Microsoft.Extensions.Configuration will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.",
       "libraryId": "Microsoft.Extensions.Configuration",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "libraryId": "Microsoft.Bcl.Cryptography",
       "targetGraphs": [
         "net10.0"
       ]

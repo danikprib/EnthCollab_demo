@@ -50,7 +50,7 @@ export class Projects implements OnInit {
   readonly togglingLikeIds = signal<Set<number>>(new Set());
 
   readonly activeFilterCount = computed(
-    () => this.selectedStatuses().size + this.selectedTagNames().size
+    () => this.selectedStatuses().size + this.selectedTagNames().size,
   );
 
   readonly statusOptions = [
@@ -97,13 +97,11 @@ export class Projects implements OnInit {
         project.name.toLowerCase().includes(query) ||
         project.description.toLowerCase().includes(query);
 
-      const matchesStatus =
-        activeStatuses.size === 0 || activeStatuses.has(project.status);
+      const matchesStatus = activeStatuses.size === 0 || activeStatuses.has(project.status);
 
       const projectTagNames = (project.tags ?? []).map((t) => this.getTagName(t));
       const matchesTag =
-        activeTags.size === 0 ||
-        projectTagNames.some((tagName) => activeTags.has(tagName));
+        activeTags.size === 0 || projectTagNames.some((tagName) => activeTags.has(tagName));
 
       return matchesSearch && matchesStatus && matchesTag;
     });
@@ -133,8 +131,8 @@ export class Projects implements OnInit {
                   likedByMe: !currentlyLiked,
                   likesCount: Math.max(0, (p.likesCount ?? 0) + delta),
                 }
-              : p
-          )
+              : p,
+          ),
         );
         const updatedBusy = new Set(this.togglingLikeIds());
         updatedBusy.delete(project.id);

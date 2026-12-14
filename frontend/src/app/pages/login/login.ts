@@ -7,17 +7,14 @@ import { LucideEye, LucideEyeOff } from '@lucide/angular';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink,
-    LucideEye,
-    LucideEyeOff
-  ],
+  imports: [ReactiveFormsModule, RouterLink, LucideEye, LucideEyeOff],
   templateUrl: './login.html',
 })
 export class Login {
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
   private router = inject(Router);
-  
+
   readonly showPassword = signal<boolean>(false);
 
   togglePasswordVisibility(): void {
@@ -46,9 +43,7 @@ export class Login {
       next: () => this.router.navigate(['/']),
       error: (err: HttpErrorResponse) => {
         this.submitting.set(false);
-        this.errorMessage.set(
-          err.error?.title ?? 'Something went wrong.'
-        );
+        this.errorMessage.set(err.error?.title ?? 'Something went wrong.');
       },
     });
   }

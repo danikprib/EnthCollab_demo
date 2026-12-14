@@ -19,80 +19,80 @@ export const routes: Routes = [
   {
     path: '',
     component: Home,
-    title: 'Home Page'
+    title: 'Home Page',
   },
   {
     path: 'login',
     component: Login,
-    title: 'Log In'
+    title: 'Log In',
   },
   {
     path: 'signup',
     component: Signup,
-    title: 'Sign Up'
+    title: 'Sign Up',
   },
   {
     path: 'users',
     component: Users,
-    title: 'Users'
+    title: 'Users',
   },
   {
     path: 'users/:userId',
     component: User,
-    title: 'User Page'
+    title: 'User Page',
   },
   {
     path: 'profile',
     component: Profile,
-    title: 'My Profile'
+    title: 'My Profile',
   },
   {
     path: 'projects',
     component: Projects,
-    title: 'Projects'
+    title: 'Projects',
   },
   {
     path: 'project/:projectId',
     component: Project,
-    title: 'Project Page'
+    title: 'Project Page',
   },
   {
     path: 'create-project',
     component: CreateProject,
-    title: 'Create Project'
+    title: 'Create Project',
   },
   {
     path: 'create-ticket',
     component: CreateTicket,
-    title: 'Create Ticket'
+    title: 'Create Ticket',
   },
   {
     path: 'ticket/:ticketId',
     component: Ticket,
-    title: 'Ticket Page'
+    title: 'Ticket Page',
   },
   {
     path: 'ticket-application',
     component: TicketApplication,
-    title: 'Apply for Ticket'
+    title: 'Apply for Ticket',
   },
   {
     path: 'agent',
     component: Agent,
-    title: 'Agent'
+    title: 'Agent',
   },
   {
     path: 'chats',
     component: Chats,
-    title: 'Chats'
+    title: 'Chats',
   },
   {
     path: 'chats/:id',
     component: Chat,
-    title: 'Chat'
+    title: 'Chat',
   },
   {
     path: '**',
-    redirectTo: ''
-  }
+    redirectTo: '',
+  },
 ];

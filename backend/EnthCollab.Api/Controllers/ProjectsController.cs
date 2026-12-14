@@ -1,10 +1,12 @@
 using EnthCollab.Api.Dtos;
 using EnthCollab.Api.Extensions;
+using EnthCollab.Api.Hubs;
 using EnthCollab.Api.Services;
 using EnthCollab.Data;
 using EnthCollab.Data.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
@@ -12,7 +14,11 @@ namespace EnthCollab.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ProjectsController(EnthCollabDbContext context, IProjectService projects, ILikeService likes) : ControllerBase
+public class ProjectsController(
+    EnthCollabDbContext context,
+    IProjectService projects,
+    ILikeService likes,
+    IHubContext<CollabHub> hubContext) : ControllerBase
 {
   [HttpGet]
   public async Task<ActionResult<List<ProjectSummaryDto>>> GetProjects([FromQuery] string? tag) =>
@@ -42,6 +48,9 @@ public class ProjectsController(EnthCollabDbContext context, IProjectService pro
             .ThenInclude(t => t.Tags)
         .Include(p => p.Tickets)
             .ThenInclude(t => t.AssignedUser)
+        .Include(p => p.Tickets)
+            .ThenInclude(t => t.Applications)
+                .ThenInclude(a => a.ApplicantUser)
         .FirstOrDefaultAsync(p => p.Id == id);
 
     if (project == null)
@@ -84,7 +93,22 @@ public class ProjectsController(EnthCollabDbContext context, IProjectService pro
                     : new { t.AssignedUser.Id, t.AssignedUser.Username },
               t.DeliverableUrl,
               t.ProjectId,
-              Tags = t.Tags.Select(tag => tag.Name).ToList()
+              Tags = t.Tags.Select(tag => tag.Name).ToList(),
+              Applications = t.Applications
+                    .OrderByDescending(a => a.CreatedAt)
+                    .Select(a => new
+                    {
+                      a.Id,
+                      a.TicketId,
+                      a.ApplicantUserId,
+                      ApplicantUser = new { a.ApplicantUser.Id, a.ApplicantUser.Username },
+                      a.Message,
+                      a.Status,
+                      a.DecisionNote,
+                      a.CreatedAt,
+                      a.ReviewedAt
+                    })
+                    .ToList()
             })
             .ToList()
     });
@@ -190,6 +214,15 @@ public class ProjectsController(EnthCollabDbContext context, IProjectService pro
     project.Tags = selectedTags;
 
     await context.SaveChangesAsync();
+
+    await hubContext.Clients
+        .Group($"project_{project.Id}")
+        .SendAsync("ProjectStatusUpdated", new
+        {
+          projectId = project.Id,
+          status = project.Status.ToString(),
+          statusNote = project.StatusNote
+        });
 
     return Ok(new
     {

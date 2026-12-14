@@ -1,16 +1,16 @@
 <div class="mx-auto max-w-3xl space-y-6 p-4 md:p-6">
   @if (!projectId) {
-    <div class="flex flex-col gap-2">
-      <label class="text-sm text-[var(--text-secondary)]" for="project-id">Project ID</label>
-      <input
-        [(ngModel)]="projectId"
-        type="number"
-        min="1"
-        class="w-full rounded-md border border-[var(--border)] bg-[var(--surface)] p-2"
-        id="project-id"
-        placeholder="Enter project ID..."
-      />
-    </div>
+  <div class="flex flex-col gap-2">
+    <label class="text-sm text-[var(--text-secondary)]" for="project-id">Project ID</label>
+    <input
+      [(ngModel)]="projectId"
+      type="number"
+      min="1"
+      class="w-full rounded-md border border-[var(--border)] bg-[var(--surface)] p-2"
+      id="project-id"
+      placeholder="Enter project ID..."
+    />
+  </div>
   }
 
   <div class="flex flex-col gap-2">
@@ -46,7 +46,7 @@
         class="w-full rounded-md border border-[var(--border)] bg-[var(--surface)] p-2 text-sm text-[var(--text)] outline-none cursor-pointer"
       >
         @for (option of statusOptions; track option.value) {
-          <option [value]="option.value">{{ option.label }}</option>
+        <option [value]="option.value">{{ option.label }}</option>
         }
       </select>
     </div>
@@ -59,7 +59,7 @@
         class="w-full rounded-md border border-[var(--border)] bg-[var(--surface)] p-2 text-sm text-[var(--text)] outline-none cursor-pointer"
       >
         @for (option of difficultyOptions; track option.value) {
-          <option [value]="option.value">{{ option.label }}</option>
+        <option [value]="option.value">{{ option.label }}</option>
         }
       </select>
     </div>
@@ -128,13 +128,13 @@
     <div class="flex items-center justify-between mb-1">
       <label class="block text-sm font-medium text-gray-700">Tags</label>
       @if (selectedTagIds.length > 0) {
-        <button
-          type="button"
-          (click)="clearTags()"
-          class="text-sm font-medium text-red-600 hover:text-red-800 transition-colors"
-        >
-          Clear all
-        </button>
+      <button
+        type="button"
+        (click)="clearTags()"
+        class="text-sm font-medium text-red-600 hover:text-red-800 transition-colors"
+      >
+        Clear all
+      </button>
       }
     </div>
 
@@ -142,18 +142,18 @@
       class="flex flex-wrap items-center gap-2 p-2 border rounded-md bg-white min-h-[46px] shadow-sm"
     >
       @for (tag of selectedTagIds; track tag) {
-        <span
-          class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800 border border-gray-300"
+      <span
+        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800 border border-gray-300"
+      >
+        {{ getTagName(tag) }}
+        <button
+          type="button"
+          (click)="removeTag(tag)"
+          class="ml-1.5 text-gray-400 hover:text-red-600 focus:outline-none font-bold"
         >
-          {{ getTagName(tag) }}
-          <button
-            type="button"
-            (click)="removeTag(tag)"
-            class="ml-1.5 text-gray-400 hover:text-red-600 focus:outline-none font-bold"
-          >
-            &times;
-          </button>
-        </span>
+          &times;
+        </button>
+      </span>
       }
 
       <select
@@ -162,7 +162,7 @@
       >
         <option value="" disabled selected>+ Add tag...</option>
         @for (tag of availableTags; track tag.id) {
-          <option [value]="tag.id">{{ tag.name }}</option>
+        <option [value]="tag.id">{{ tag.name }}</option>
         }
       </select>
     </div>

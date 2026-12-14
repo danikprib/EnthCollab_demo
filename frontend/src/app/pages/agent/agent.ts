@@ -46,7 +46,6 @@ export class Agent implements OnInit {
   private readonly agentService = inject(AgentService);
   private readonly router = inject(Router);
 
-
   @ViewChild('messagesContainer') private messagesContainer?: ElementRef<HTMLDivElement>;
 
   readonly maxPromptLength = 5000;
@@ -82,7 +81,6 @@ export class Agent implements OnInit {
     this.isClearConfirmOpen.set(false);
     this.clearChat();
   }
-
 
   ngOnInit(): void {
     this.loadHistory();
@@ -183,7 +181,7 @@ export class Agent implements OnInit {
       data.suggestedHazard ||
       data.estimatedDuration ||
       data.suggestedTags?.length ||
-      data.suggestedTickets?.length
+      data.suggestedTickets?.length,
     );
   }
 

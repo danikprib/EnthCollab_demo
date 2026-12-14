@@ -1,0 +1,8 @@
+frontend/
+node_modules/
+**/bin/
+**/obj/
+.git/
+.github/
+.vs/
+.vscode/

@@ -64,16 +64,16 @@ export class CreateTicket implements OnInit {
       },
       error: (err) => {
         console.error('Failed to load tags from backend. Check CORS or backend URL.', err);
-      }
+      },
     });
   }
 
   get availableTags(): Tag[] {
-    return this.allTags().filter(tag => !this.selectedTagIds.includes(tag.id));
+    return this.allTags().filter((tag) => !this.selectedTagIds.includes(tag.id));
   }
 
   getTagName(id: number): string {
-    const tag = this.allTags().find(t => t.id === id);
+    const tag = this.allTags().find((t) => t.id === id);
     return tag ? tag.name : '';
   }
 
@@ -88,7 +88,7 @@ export class CreateTicket implements OnInit {
   }
 
   removeTag(tagIdToRemove: number): void {
-    this.selectedTagIds = this.selectedTagIds.filter(id => id !== tagIdToRemove);
+    this.selectedTagIds = this.selectedTagIds.filter((id) => id !== tagIdToRemove);
   }
 
   clearTags(): void {
@@ -111,7 +111,7 @@ export class CreateTicket implements OnInit {
       deliverableUrl: this.deliverableUrl.trim() || null,
       deliverableNote: this.deliverableNote.trim() || null,
       ownerFeedback: this.ownerFeedback.trim() || null,
-      tagIds: this.selectedTagIds
+      tagIds: this.selectedTagIds,
     };
 
     this.http.post('https://localhost:7036/api/Tickets', payload).subscribe({
@@ -122,7 +122,7 @@ export class CreateTicket implements OnInit {
       error: (err) => {
         console.error('Error creating ticket:', err);
         alert(err.error?.title || err.error?.message || 'Failed to create ticket.');
-      }
+      },
     });
   }
 }

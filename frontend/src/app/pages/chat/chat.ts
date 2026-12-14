@@ -31,7 +31,7 @@ export class Chat implements OnInit, OnDestroy {
 
   readonly draftMessage = signal<string>('');
   readonly remainingChars = computed<number>(
-    () => this.maxMessageLength - this.draftMessage().length
+    () => this.maxMessageLength - this.draftMessage().length,
   );
 
   private routeSub?: Subscription;
@@ -39,7 +39,8 @@ export class Chat implements OnInit, OnDestroy {
   private activeJoinedChatId: number | null = null;
 
   readonly currentUserId = computed<number | undefined>(() => {
-    const user = this.authService.currentUser?.() as { userId?: number; id?: number } | null | undefined;
+    const user = this.authService.currentUser?.() as
+      { userId?: number; id?: number } | null | undefined;
     return user?.userId ?? user?.id;
   });
 
@@ -47,7 +48,7 @@ export class Chat implements OnInit, OnDestroy {
     this.msgSub = this.chatSignalr.messages$.subscribe((msg) => {
       if (msg.chatId === this.chatId()) {
         this.messages.update((current) =>
-          current.some((m) => m.id === msg.id) ? current : [...current, msg]
+          current.some((m) => m.id === msg.id) ? current : [...current, msg],
         );
       }
     });
@@ -97,7 +98,7 @@ export class Chat implements OnInit, OnDestroy {
           this.errorMessage.set(err?.error?.message ?? 'Failed to load chat.');
         }
         this.isLoading.set(false);
-      }
+      },
     });
   }
 
@@ -118,14 +119,14 @@ export class Chat implements OnInit, OnDestroy {
           this.draftMessage.set('');
           this.isSending.set(false);
           this.messages.update((current) =>
-            current.some((m) => m.id === saved.id) ? current : [...current, saved]
+            current.some((m) => m.id === saved.id) ? current : [...current, saved],
           );
         },
         error: (err) => {
           console.error('Failed to send message:', err);
           this.isSending.set(false);
           this.errorMessage.set(err?.error?.message ?? 'Failed to send message.');
-        }
+        },
       });
   }
 

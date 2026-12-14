@@ -10,7 +10,7 @@ import {
   LucideUser,
   LucideSend,
   LucideCopy,
-  LucideCheck
+  LucideCheck,
 } from '@lucide/angular';
 import {
   ApplicationStatus,
@@ -18,7 +18,7 @@ import {
   TicketApplication,
   TicketDifficulty,
   TicketStatus,
-  TicketTag
+  TicketTag,
 } from '../../shared/models/ticket';
 import { AuthService } from '../../core/services/auth.service';
 
@@ -35,7 +35,7 @@ import { AuthService } from '../../core/services/auth.service';
     LucideUser,
     LucideSend,
     LucideCopy,
-    LucideCheck
+    LucideCheck,
   ],
   templateUrl: './ticket.html',
   styleUrl: './ticket.css',
@@ -55,8 +55,8 @@ export class Ticket implements OnInit {
   readonly copied = signal<boolean>(false);
   private copyTimeout: ReturnType<typeof setTimeout> | null = null;
 
-  readonly currentUserId = computed<number | undefined>(() =>
-    this.authService.currentUser()?.userId
+  readonly currentUserId = computed<number | undefined>(
+    () => this.authService.currentUser()?.userId,
   );
 
   readonly alreadyApplied = computed<boolean>(() => {
@@ -85,21 +85,19 @@ export class Ticket implements OnInit {
       this.isLoading.set(true);
       this.errorMessage.set(null);
 
-      this.http
-        .get<TicketModel>(`https://localhost:7036/api/Tickets/${ticketId}`)
-        .subscribe({
-          next: (data) => {
-            this.ticket.set(data);
-            this.isLoading.set(false);
-          },
-          error: (err) => {
-            console.error('Failed to load ticket:', err);
-            this.errorMessage.set(
-              err?.status === 404 ? 'Ticket not found.' : 'Failed to load ticket.'
-            );
-            this.isLoading.set(false);
-          }
-        });
+      this.http.get<TicketModel>(`https://localhost:7036/api/Tickets/${ticketId}`).subscribe({
+        next: (data) => {
+          this.ticket.set(data);
+          this.isLoading.set(false);
+        },
+        error: (err) => {
+          console.error('Failed to load ticket:', err);
+          this.errorMessage.set(
+            err?.status === 404 ? 'Ticket not found.' : 'Failed to load ticket.',
+          );
+          this.isLoading.set(false);
+        },
+      });
     });
   }
 

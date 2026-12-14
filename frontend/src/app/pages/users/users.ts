@@ -3,10 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import {
-  LucideSlidersHorizontal,
-  LucideX
-} from '@lucide/angular';
+import { LucideSlidersHorizontal, LucideX } from '@lucide/angular';
 import { Tag } from '../../shared/models/tag';
 import { User } from '../../shared/models/user';
 
@@ -38,14 +35,14 @@ export class Users implements OnInit {
   fetchTags(): void {
     this.http.get<Tag[]>('https://localhost:7036/api/Tags').subscribe({
       next: (tags) => this.tagOptions.set(tags),
-      error: (err) => console.error('Failed to load tags:', err)
+      error: (err) => console.error('Failed to load tags:', err),
     });
   }
 
   fetchUsers(): void {
     this.http.get<UserWithTagIds[]>('https://localhost:7036/api/Users').subscribe({
       next: (data) => this.users.set(data),
-      error: (err) => console.error('Failed to load users:', err)
+      error: (err) => console.error('Failed to load users:', err),
     });
   }
 
@@ -85,8 +82,7 @@ export class Users implements OnInit {
         bioText.includes(query);
 
       const matchesTag =
-        activeTags.size === 0 ||
-        userTags.some((tagName) => activeTags.has(tagName));
+        activeTags.size === 0 || userTags.some((tagName) => activeTags.has(tagName));
 
       return matchesSearch && matchesTag;
     });
