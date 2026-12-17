@@ -15,6 +15,34 @@
       "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\enthcollab.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\enthcollab.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\services\\geminiagentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\services\\geminiagentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\dtos\\agentdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\dtos\\agentdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.data\\entities\\agentmessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|solutionrelative:enthcollab.data\\entities\\agentmessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.data\\entities\\agentconversation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|solutionrelative:enthcollab.data\\entities\\agentconversation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6027D835-9C65-4474-AC95-E6EA52721A3C}|EnthCollab.Tests\\EnthCollab.Tests.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.tests\\enthcollab.tests.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{6027D835-9C65-4474-AC95-E6EA52721A3C}|EnthCollab.Tests\\EnthCollab.Tests.csproj|solutionrelative:enthcollab.tests\\enthcollab.tests.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\middleware\\globalexceptionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\middleware\\globalexceptionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -55,20 +83,12 @@
       "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\dtos\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\dtos\\agentdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\dtos\\agentdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\services\\tokenservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\services\\tokenservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -107,10 +127,6 @@
       "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\controllers\\projectscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6027D835-9C65-4474-AC95-E6EA52721A3C}|EnthCollab.Tests\\EnthCollab.Tests.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.tests\\enthcollab.tests.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{6027D835-9C65-4474-AC95-E6EA52721A3C}|EnthCollab.Tests\\EnthCollab.Tests.csproj|solutionrelative:enthcollab.tests\\enthcollab.tests.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\services\\projectservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\services\\projectservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -147,10 +163,6 @@
       "RelativeMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|solutionrelative:enthcollab.data\\enthcollabdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\services\\geminiagentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\services\\geminiagentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\dtos\\tagdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\dtos\\tagdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -165,10 +177,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\adminseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\adminseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.data\\entities\\agentmessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|solutionrelative:enthcollab.data\\entities\\agentmessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.data\\entities\\chat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -215,10 +223,6 @@
       "RelativeMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|solutionrelative:enthcollab.data\\constants\\ticketconstants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.data\\entities\\agentconversation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|solutionrelative:enthcollab.data\\entities\\agentconversation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.data\\entities\\projectlike.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|solutionrelative:enthcollab.data\\entities\\projectlike.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -245,10 +249,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.data\\constants\\tagconstants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4BD1DE10-5329-443B-957A-3FF145986987}|EnthCollab.Data\\EnthCollab.Data.csproj|solutionrelative:enthcollab.data\\constants\\tagconstants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\enthcollab.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
-      "RelativeMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|solutionrelative:enthcollab.api\\enthcollab.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F4C797AF-F142-4A79-A799-8BFAFCE1299A}|EnthCollab.Api\\EnthCollab.Api.csproj|c:\\users\\danii\\desktop\\enthcollab\\backend\\enthcollab.api\\dtos\\projectsummarydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -328,61 +328,27 @@
         },
         {
           "DockedHeight": 323,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 2,
           "Children": [
             {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "ClaimsPrincipalExtensions.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Extensions\\ClaimsPrincipalExtensions.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\Extensions\\ClaimsPrincipalExtensions.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Extensions\\ClaimsPrincipalExtensions.cs",
-              "RelativeToolTip": "EnthCollab.Api\\Extensions\\ClaimsPrincipalExtensions.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-16T01:14:43.346Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "GlobalExceptionHandler.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Middleware\\GlobalExceptionHandler.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\Middleware\\GlobalExceptionHandler.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Middleware\\GlobalExceptionHandler.cs",
-              "RelativeToolTip": "EnthCollab.Api\\Middleware\\GlobalExceptionHandler.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAAwA0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-16T00:58:59.293Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "EnthCollab.Api.csproj",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\EnthCollab.Api.csproj",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\EnthCollab.Api.csproj",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\EnthCollab.Api.csproj",
-              "RelativeToolTip": "EnthCollab.Api\\EnthCollab.Api.csproj",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAABcAAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-10-02T18:50:05.993Z",
-              "EditorCaption": "",
-              "OwnerCaption": "EnthCollab.Api.csproj"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Program.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\Program.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Program.cs",
-              "RelativeToolTip": "EnthCollab.Api\\Program.cs",
-              "ViewState": "AgIAAKYAAAAAAAAAAAAswM8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-02T18:25:02.824Z",
+              "DocumentIndex": 0,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\appsettings.Development.json",
+              "RelativeToolTip": "EnthCollab.Api\\appsettings.Development.json",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAB4AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-12T17:32:43.568Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
@@ -394,7 +360,7 @@
               "RelativeDocumentMoniker": "EnthCollab.Api\\appsettings.json",
               "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\appsettings.json",
               "RelativeToolTip": "EnthCollab.Api\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAQAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2026-10-02T18:25:02.735Z",
               "EditorCaption": "",
@@ -402,155 +368,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "appsettings.Development.json",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\appsettings.Development.json",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\appsettings.Development.json",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\appsettings.Development.json",
-              "RelativeToolTip": "EnthCollab.Api\\appsettings.Development.json",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAIwCAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-10-12T17:32:43.568Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "AppExceptions.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Exceptions\\AppExceptions.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\Exceptions\\AppExceptions.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Exceptions\\AppExceptions.cs",
-              "RelativeToolTip": "EnthCollab.Api\\Exceptions\\AppExceptions.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-16T00:58:28.654Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "AgentController.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\AgentController.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\Controllers\\AgentController.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\AgentController.cs",
-              "RelativeToolTip": "EnthCollab.Api\\Controllers\\AgentController.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAwwD4AAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-20T13:31:45.069Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "UserService.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\UserService.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\Services\\UserService.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\UserService.cs",
-              "RelativeToolTip": "EnthCollab.Api\\Services\\UserService.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAA4wBMAAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T07:56:56.22Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "AuthConstants.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\AuthConstants.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Data\\Constants\\AuthConstants.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\AuthConstants.cs",
-              "RelativeToolTip": "EnthCollab.Data\\Constants\\AuthConstants.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-15T21:25:22.414Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "AgentMessageRoles.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\AgentMessageRoles.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Data\\Constants\\AgentMessageRoles.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\AgentMessageRoles.cs",
-              "RelativeToolTip": "EnthCollab.Data\\Constants\\AgentMessageRoles.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-20T14:33:00.796Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "RefreshToken.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\RefreshToken.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\RefreshToken.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\RefreshToken.cs",
-              "RelativeToolTip": "EnthCollab.Data\\Entities\\RefreshToken.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-15T21:28:38.077Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
               "Title": "AgentDtos.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Dtos\\AgentDtos.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Dtos\\AgentDtos.cs",
               "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Dtos\\AgentDtos.cs",
               "RelativeToolTip": "EnthCollab.Api\\Dtos\\AgentDtos.cs",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAMwA4AAAAaAAAAAAAAAA==",
+              "ViewState": "AgIAACQAAAAAAAAAAAA8wCsAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-22T14:47:54.651Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "AuthDtos.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Dtos\\AuthDtos.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\Dtos\\AuthDtos.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Dtos\\AuthDtos.cs",
-              "RelativeToolTip": "EnthCollab.Api\\Dtos\\AuthDtos.cs",
-              "ViewState": "AgIAACQAAAAAAAAAAAAIwCkAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-03T14:08:38.051Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\Controllers\\AuthController.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "EnthCollab.Api\\Controllers\\AuthController.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAADgvxgAAABOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-03T14:10:36.705Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "TokenService.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\TokenService.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\Services\\TokenService.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\TokenService.cs",
-              "RelativeToolTip": "EnthCollab.Api\\Services\\TokenService.cs",
-              "ViewState": "AgIAAB8AAAAAAAAAAAAqwCcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-16T01:01:47.802Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 5,
               "Title": "AuthService.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\AuthService.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Services\\AuthService.cs",
@@ -563,7 +394,243 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Program.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\Program.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Program.cs",
+              "RelativeToolTip": "EnthCollab.Api\\Program.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAgwHYAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-02T18:25:02.824Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "EnthCollab.Api.http",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\EnthCollab.Api.http",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\EnthCollab.Api.http",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\EnthCollab.Api.http",
+              "RelativeToolTip": "EnthCollab.Api\\EnthCollab.Api.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2026-10-02T18:25:02.811Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "GeminiAgentService.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\GeminiAgentService.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\Services\\GeminiAgentService.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\GeminiAgentService.cs",
+              "RelativeToolTip": "EnthCollab.Api\\Services\\GeminiAgentService.cs",
+              "ViewState": "AgIAALoAAAAAAAAAAAAAAMMAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T13:32:14.738Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AgentMessage.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\AgentMessage.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\AgentMessage.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\AgentMessage.cs",
+              "RelativeToolTip": "EnthCollab.Data\\Entities\\AgentMessage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T14:31:52.832Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AgentConversation.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\AgentConversation.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\AgentConversation.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\AgentConversation.cs",
+              "RelativeToolTip": "EnthCollab.Data\\Entities\\AgentConversation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T14:30:49.264Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "EnthCollab.Tests",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Tests\\EnthCollab.Tests.csproj",
+              "RelativeDocumentMoniker": "EnthCollab.Tests\\EnthCollab.Tests.csproj",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Tests\\EnthCollab.Tests.csproj",
+              "RelativeToolTip": "EnthCollab.Tests\\EnthCollab.Tests.csproj",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA8AAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-24T08:22:24.507Z",
+              "OwnerCaption": "EnthCollab.Tests"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "EnthCollab.Api.csproj",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\EnthCollab.Api.csproj",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\EnthCollab.Api.csproj",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\EnthCollab.Api.csproj",
+              "RelativeToolTip": "EnthCollab.Api\\EnthCollab.Api.csproj",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABcAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-10-02T18:50:05.993Z",
+              "OwnerCaption": "EnthCollab.Api.csproj"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "GlobalExceptionHandler.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Middleware\\GlobalExceptionHandler.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\Middleware\\GlobalExceptionHandler.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Middleware\\GlobalExceptionHandler.cs",
+              "RelativeToolTip": "EnthCollab.Api\\Middleware\\GlobalExceptionHandler.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T00:58:59.293Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ClaimsPrincipalExtensions.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Extensions\\ClaimsPrincipalExtensions.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\Extensions\\ClaimsPrincipalExtensions.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Extensions\\ClaimsPrincipalExtensions.cs",
+              "RelativeToolTip": "EnthCollab.Api\\Extensions\\ClaimsPrincipalExtensions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T01:14:43.346Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AppExceptions.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Exceptions\\AppExceptions.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\Exceptions\\AppExceptions.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Exceptions\\AppExceptions.cs",
+              "RelativeToolTip": "EnthCollab.Api\\Exceptions\\AppExceptions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T00:58:28.654Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AgentController.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\AgentController.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\Controllers\\AgentController.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\AgentController.cs",
+              "RelativeToolTip": "EnthCollab.Api\\Controllers\\AgentController.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAwwD4AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T13:31:45.069Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\UserService.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\Services\\UserService.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\UserService.cs",
+              "RelativeToolTip": "EnthCollab.Api\\Services\\UserService.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAA4wBMAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T07:56:56.22Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AuthConstants.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\AuthConstants.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Data\\Constants\\AuthConstants.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\AuthConstants.cs",
+              "RelativeToolTip": "EnthCollab.Data\\Constants\\AuthConstants.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-15T21:25:22.414Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 17,
+              "Title": "AgentMessageRoles.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\AgentMessageRoles.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Data\\Constants\\AgentMessageRoles.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\AgentMessageRoles.cs",
+              "RelativeToolTip": "EnthCollab.Data\\Constants\\AgentMessageRoles.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T14:33:00.796Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "RefreshToken.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\RefreshToken.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\RefreshToken.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\RefreshToken.cs",
+              "RelativeToolTip": "EnthCollab.Data\\Entities\\RefreshToken.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-15T21:28:38.077Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AuthDtos.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Dtos\\AuthDtos.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\Dtos\\AuthDtos.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Dtos\\AuthDtos.cs",
+              "RelativeToolTip": "EnthCollab.Api\\Dtos\\AuthDtos.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAIwCkAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-03T14:08:38.051Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "EnthCollab.Api\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAADgvxgAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-03T14:10:36.705Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "TokenService.cs",
+              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\TokenService.cs",
+              "RelativeDocumentMoniker": "EnthCollab.Api\\Services\\TokenService.cs",
+              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\TokenService.cs",
+              "RelativeToolTip": "EnthCollab.Api\\Services\\TokenService.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAqwCcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T01:01:47.802Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
               "Title": "UsersController.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\UsersController.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Controllers\\UsersController.cs",
@@ -576,7 +643,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 23,
               "Title": "CollabHub.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Hubs\\CollabHub.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Hubs\\CollabHub.cs",
@@ -589,7 +656,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 24,
               "Title": "launchSettings.json",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Properties\\launchSettings.json",
@@ -602,7 +669,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 25,
               "Title": "UsersControllerIntegrationTests.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Tests\\Integration\\UsersControllerIntegrationTests.cs",
               "RelativeDocumentMoniker": "EnthCollab.Tests\\Integration\\UsersControllerIntegrationTests.cs",
@@ -615,7 +682,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 26,
               "Title": "AuthControllerIntegrationTests.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Tests\\Integration\\AuthControllerIntegrationTests.cs",
               "RelativeDocumentMoniker": "EnthCollab.Tests\\Integration\\AuthControllerIntegrationTests.cs",
@@ -628,7 +695,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 27,
               "Title": "UserServiceUnitTests.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Tests\\Unit\\UserServiceUnitTests.cs",
               "RelativeDocumentMoniker": "EnthCollab.Tests\\Unit\\UserServiceUnitTests.cs",
@@ -641,7 +708,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 29,
               "Title": "AuthServiceUnitTests.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Tests\\Unit\\AuthServiceUnitTests.cs",
               "RelativeDocumentMoniker": "EnthCollab.Tests\\Unit\\AuthServiceUnitTests.cs",
@@ -654,7 +721,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 28,
               "Title": "Project.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\Project.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\Project.cs",
@@ -667,21 +734,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "EnthCollab.Tests",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Tests\\EnthCollab.Tests.csproj",
-              "RelativeDocumentMoniker": "EnthCollab.Tests\\EnthCollab.Tests.csproj",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Tests\\EnthCollab.Tests.csproj",
-              "RelativeToolTip": "EnthCollab.Tests\\EnthCollab.Tests.csproj",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA8AAAA7AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-11-24T08:22:24.507Z",
-              "EditorCaption": "",
-              "OwnerCaption": "EnthCollab.Tests"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 30,
               "Title": "ProjectsController.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\ProjectsController.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Controllers\\ProjectsController.cs",
@@ -694,7 +747,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 31,
               "Title": "ProjectService.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\ProjectService.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Services\\ProjectService.cs",
@@ -707,7 +760,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 32,
               "Title": "ChatsController.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\ChatsController.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Controllers\\ChatsController.cs",
@@ -720,7 +773,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 33,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\User.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\User.cs",
@@ -733,7 +786,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 34,
               "Title": "EnthCollab.Data.csproj",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\EnthCollab.Data.csproj",
               "RelativeDocumentMoniker": "EnthCollab.Data\\EnthCollab.Data.csproj",
@@ -742,12 +795,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-10-02T18:54:03.425Z",
-              "EditorCaption": "",
               "OwnerCaption": "EnthCollab.Data.csproj"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 35,
               "Title": "PasswordHasher.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Helpers\\PasswordHasher.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Helpers\\PasswordHasher.cs",
@@ -760,7 +812,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 37,
               "Title": "EnthCollab.Api",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\EnthCollab.Api.csproj",
               "RelativeDocumentMoniker": "EnthCollab.Api\\EnthCollab.Api.csproj",
@@ -768,12 +820,11 @@
               "RelativeToolTip": "EnthCollab.Api\\EnthCollab.Api.csproj",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-10-18T12:09:50.155Z",
-              "EditorCaption": "",
               "OwnerCaption": "EnthCollab.Api"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 36,
               "Title": "DemoDataGenerator.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Helpers\\DemoDataGenerator.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Helpers\\DemoDataGenerator.cs",
@@ -786,7 +837,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 39,
               "Title": "EnthCollabDbContext.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\EnthCollabDbContext.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\EnthCollabDbContext.cs",
@@ -799,7 +850,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 38,
               "Title": "CreateProjectDto.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Dtos\\CreateProjectDto.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Dtos\\CreateProjectDto.cs",
@@ -812,20 +863,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
-              "Title": "GeminiAgentService.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\GeminiAgentService.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\Services\\GeminiAgentService.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\GeminiAgentService.cs",
-              "RelativeToolTip": "EnthCollab.Api\\Services\\GeminiAgentService.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAkwMwBAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-20T13:32:14.738Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 40,
               "Title": "TagDto.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Dtos\\TagDto.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Dtos\\TagDto.cs",
@@ -838,7 +876,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 41,
               "Title": "LikeService.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\LikeService.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Services\\LikeService.cs",
@@ -851,7 +889,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 42,
               "Title": "ProjectProjections.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Services\\ProjectProjections.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Services\\ProjectProjections.cs",
@@ -864,7 +902,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 43,
               "Title": "AdminSeeder.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\AdminSeeder.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\AdminSeeder.cs",
@@ -877,20 +915,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
-              "Title": "AgentMessage.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\AgentMessage.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\AgentMessage.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\AgentMessage.cs",
-              "RelativeToolTip": "EnthCollab.Data\\Entities\\AgentMessage.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAA1wAUAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-20T14:31:52.832Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 44,
               "Title": "Chat.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\Chat.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\Chat.cs",
@@ -903,7 +928,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 45,
               "Title": "TicketsController.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\TicketsController.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Controllers\\TicketsController.cs",
@@ -916,7 +941,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 46,
               "Title": "ChatMessage.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\ChatMessage.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\ChatMessage.cs",
@@ -929,7 +954,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 47,
               "Title": "TicketApplication.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\TicketApplication.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\TicketApplication.cs",
@@ -942,7 +967,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 51,
               "Title": "MeController.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Controllers\\MeController.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Controllers\\MeController.cs",
@@ -955,7 +980,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 48,
               "Title": "Ticket.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\Ticket.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\Ticket.cs",
@@ -968,7 +993,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 50,
               "Title": "CreateTicketDto.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Dtos\\CreateTicketDto.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Dtos\\CreateTicketDto.cs",
@@ -981,7 +1006,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 49,
               "Title": "UpdateTicketDto.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Dtos\\UpdateTicketDto.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Dtos\\UpdateTicketDto.cs",
@@ -994,7 +1019,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 53,
               "Title": "CreateTagDto.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\Dtos\\CreateTagDto.cs",
               "RelativeDocumentMoniker": "EnthCollab.Api\\Dtos\\CreateTagDto.cs",
@@ -1007,7 +1032,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 52,
               "Title": "Enums.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\Enums.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\Enums.cs",
@@ -1020,7 +1045,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 54,
               "Title": "TicketConstants.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\TicketConstants.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Constants\\TicketConstants.cs",
@@ -1033,20 +1058,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
-              "Title": "AgentConversation.cs",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\AgentConversation.cs",
-              "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\AgentConversation.cs",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\AgentConversation.cs",
-              "RelativeToolTip": "EnthCollab.Data\\Entities\\AgentConversation.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-20T14:30:49.264Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 55,
               "Title": "ProjectLike.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\ProjectLike.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\ProjectLike.cs",
@@ -1059,7 +1071,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 56,
               "Title": "Tag.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Entities\\Tag.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Entities\\Tag.cs",
@@ -1072,7 +1084,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 56,
+              "DocumentIndex": 57,
               "Title": "UserConstants.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\UserConstants.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Constants\\UserConstants.cs",
@@ -1085,7 +1097,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 57,
+              "DocumentIndex": 58,
               "Title": "UserRoles.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\UserRoles.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Constants\\UserRoles.cs",
@@ -1098,7 +1110,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 58,
+              "DocumentIndex": 59,
               "Title": "ProjectConstants.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\ProjectConstants.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Constants\\ProjectConstants.cs",
@@ -1111,7 +1123,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 59,
+              "DocumentIndex": 60,
               "Title": "PasswordConstants.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\PasswordConstants.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Constants\\PasswordConstants.cs",
@@ -1124,7 +1136,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 60,
+              "DocumentIndex": 61,
               "Title": "TagConstants.cs",
               "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Data\\Constants\\TagConstants.cs",
               "RelativeDocumentMoniker": "EnthCollab.Data\\Constants\\TagConstants.cs",
@@ -1133,19 +1145,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-15T21:25:55.424Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 61,
-              "Title": "EnthCollab.Api.http",
-              "DocumentMoniker": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\EnthCollab.Api.http",
-              "RelativeDocumentMoniker": "EnthCollab.Api\\EnthCollab.Api.http",
-              "ToolTip": "C:\\Users\\danii\\Desktop\\EnthCollab\\backend\\EnthCollab.Api\\EnthCollab.Api.http",
-              "RelativeToolTip": "EnthCollab.Api\\EnthCollab.Api.http",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
-              "WhenOpened": "2026-10-02T18:25:02.811Z",
               "OwnerCaption": "%2"
             },
             {
@@ -1329,16 +1328,6 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-02T19:08:12.108Z",
               "OwnerCaption": "%2"
-            }
-          ]
-        },
-        {
-          "DockedHeight": 90,
-          "SelectedChildIndex": -1,
-          "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
             }
           ]
         },

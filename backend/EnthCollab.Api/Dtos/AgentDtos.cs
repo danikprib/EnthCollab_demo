@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using EnthCollab.Data.Constants;
 
 namespace EnthCollab.Api.Dtos;
@@ -12,7 +12,7 @@ public class AgentChatRequestDto
     public int? ProjectId { get; set; }
 
     [MaxLength(200)]
-    public string? CurrentTitle { get; set; }
+    public string? CurrentName { get; set; }
 
     [MaxLength(4000)]
     public string? CurrentDescription { get; set; }
