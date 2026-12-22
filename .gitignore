@@ -53,3 +53,9 @@ Thumbs.db
 # Angular build & cache outputs
 frontend/dist/
 frontend/.angular/cache/
+
+
+node_modules/
+.angular/
+dist/
+**/appsettings.Development.json

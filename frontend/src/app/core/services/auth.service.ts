@@ -210,7 +210,7 @@ export class AuthService {
   private writeStorage(key: string, value: string): void {
     try {
       localStorage.setItem(key, value);
-    } catch { 
+    } catch {
       // handled upstream
     }
   }
