@@ -16,6 +16,8 @@ import {
   TicketStatus,
   TicketTag,
 } from '../../shared/models/ticket';
+import { environment } from '../../../environments/environment';
+
 
 @Component({
   selector: 'app-ticket-application',
@@ -33,6 +35,8 @@ import {
   styleUrl: './ticket-application.css',
 })
 export class TicketApplication implements OnInit {
+
+  private readonly apiBaseUrl = environment.apiUrl.replace(/\/+$/, '');
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private http = inject(HttpClient);
@@ -76,7 +80,7 @@ export class TicketApplication implements OnInit {
     this.isLoadingTicket.set(true);
     this.ticketError.set(null);
 
-    this.http.get<TicketModel>(`https://localhost:7036/api/Tickets/${id}`).subscribe({
+    this.http.get<TicketModel>(`${this.apiBaseUrl}/api/Tickets/${id}`).subscribe({
       next: (data) => {
         this.ticket.set(data);
         if (!this.projectId() && data.projectId) {
@@ -140,7 +144,7 @@ export class TicketApplication implements OnInit {
     };
 
     this.http
-      .post(`https://localhost:7036/api/Tickets/${targetTicketId}/applications`, payload)
+      .post(`${this.apiBaseUrl}/api/Tickets/${targetTicketId}/applications`, payload)
       .subscribe({
         next: () => {
           this.isSubmitting.set(false);

@@ -7,6 +7,8 @@ import { Subscription } from 'rxjs';
 import { LucideMessageSquare, LucideTrash2, LucidePlus } from '@lucide/angular';
 import { ChatSummary } from '../../shared/models/chat';
 import { ChatSignalrService } from '../../core/services/chat-signalr.service';
+import { environment } from '../../../environments/environment';
+
 
 @Component({
   selector: 'app-chats',
@@ -23,6 +25,7 @@ import { ChatSignalrService } from '../../core/services/chat-signalr.service';
   styleUrl: './chats.css',
 })
 export class Chats implements OnInit, OnDestroy {
+  private readonly apiBaseUrl = environment.apiUrl.replace(/\/+$/, '');
   private http = inject(HttpClient);
   private router = inject(Router);
   private chatSignalr = inject(ChatSignalrService);
@@ -50,7 +53,7 @@ export class Chats implements OnInit, OnDestroy {
     }
     this.errorMessage.set(null);
 
-    this.http.get<ChatSummary[]>('https://localhost:7036/api/chats').subscribe({
+    this.http.get<ChatSummary[]>(`${this.apiBaseUrl}/api/chats`).subscribe({
       next: (list) => {
         this.chats.set(list ?? []);
         this.isLoading.set(false);
@@ -73,7 +76,7 @@ export class Chats implements OnInit, OnDestroy {
     this.isStarting.set(true);
     this.errorMessage.set(null);
 
-    this.http.post<{ id: number }>('https://localhost:7036/api/chats', { targetUserId }).subscribe({
+    this.http.post<{ id: number }>(`${this.apiBaseUrl}/api/chats`, { targetUserId }).subscribe({
       next: (created) => {
         this.isStarting.set(false);
         this.targetUserIdInput = null;
@@ -91,7 +94,7 @@ export class Chats implements OnInit, OnDestroy {
     event.preventDefault();
     event.stopPropagation();
 
-    this.http.delete(`https://localhost:7036/api/chats/${chatId}`).subscribe({
+    this.http.delete(`${this.apiBaseUrl})/api/chats/${chatId}`).subscribe({
       next: () => {
         this.chats.update((prev) => prev.filter((c) => c.id !== chatId));
       },

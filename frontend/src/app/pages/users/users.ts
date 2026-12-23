@@ -6,6 +6,8 @@ import { HttpClient } from '@angular/common/http';
 import { LucideSlidersHorizontal, LucideX } from '@lucide/angular';
 import { Tag } from '../../shared/models/tag';
 import { User } from '../../shared/models/user';
+import { environment } from '../../../environments/environment';
+
 
 type UserWithTagIds = User & { tagIds?: number[] };
 
@@ -16,6 +18,8 @@ type UserWithTagIds = User & { tagIds?: number[] };
   styleUrl: './users.css',
 })
 export class Users implements OnInit {
+
+  private readonly apiBaseUrl = environment.apiUrl.replace(/\/+$/, '');
   private http = inject(HttpClient);
 
   readonly isFilterMobileOpen = signal<boolean>(false);
@@ -33,14 +37,14 @@ export class Users implements OnInit {
   }
 
   fetchTags(): void {
-    this.http.get<Tag[]>('https://localhost:7036/api/Tags').subscribe({
+    this.http.get<Tag[]>(`${this.apiBaseUrl}/api/Tags`).subscribe({
       next: (tags) => this.tagOptions.set(tags),
       error: (err) => console.error('Failed to load tags:', err),
     });
   }
 
   fetchUsers(): void {
-    this.http.get<UserWithTagIds[]>('https://localhost:7036/api/Users').subscribe({
+    this.http.get<UserWithTagIds[]>(`${this.apiBaseUrl}/api/Users`).subscribe({
       next: (data) => this.users.set(data),
       error: (err) => console.error('Failed to load users:', err),
     });

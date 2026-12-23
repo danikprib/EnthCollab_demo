@@ -21,6 +21,8 @@ import {
   TicketTag,
 } from '../../shared/models/ticket';
 import { AuthService } from '../../core/services/auth.service';
+import { environment } from '../../../environments/environment';
+
 
 @Component({
   selector: 'app-ticket',
@@ -41,6 +43,7 @@ import { AuthService } from '../../core/services/auth.service';
   styleUrl: './ticket.css',
 })
 export class Ticket implements OnInit {
+  private readonly apiBaseUrl = environment.apiUrl.replace(/\/+$/, '');
   private route = inject(ActivatedRoute);
   private http = inject(HttpClient);
   private authService = inject(AuthService);
@@ -85,7 +88,7 @@ export class Ticket implements OnInit {
       this.isLoading.set(true);
       this.errorMessage.set(null);
 
-      this.http.get<TicketModel>(`https://localhost:7036/api/Tickets/${ticketId}`).subscribe({
+      this.http.get<TicketModel>(`${this.apiBaseUrl}/api/Tickets/${ticketId}`).subscribe({
         next: (data) => {
           this.ticket.set(data);
           this.isLoading.set(false);

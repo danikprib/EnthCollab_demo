@@ -17,6 +17,8 @@ import {
 import { Project, ProjectStatus } from '../../shared/models/project';
 import { Tag } from '../../shared/models/tag';
 import { ProjectService } from '../../core/services/project.service';
+import { environment } from '../../../environments/environment';
+
 
 @Component({
   selector: 'app-projects',
@@ -38,6 +40,7 @@ import { ProjectService } from '../../core/services/project.service';
   styleUrl: './projects.css',
 })
 export class Projects implements OnInit {
+  private readonly apiBaseUrl = environment.apiUrl.replace(/\/+$/, '');
   private http = inject(HttpClient);
   private projectService = inject(ProjectService);
 
@@ -69,7 +72,7 @@ export class Projects implements OnInit {
   }
 
   fetchTags(): void {
-    this.http.get<Tag[]>('https://localhost:7036/api/tags').subscribe({
+    this.http.get<Tag[]>(`${this.apiBaseUrl}/api/tags`).subscribe({
       next: (tags) => this.tagOptions.set(tags),
       error: (err) => console.error('Failed to load tags:', err),
     });

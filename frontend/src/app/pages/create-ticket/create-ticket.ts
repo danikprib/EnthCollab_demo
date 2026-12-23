@@ -5,6 +5,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Tag } from '../../shared/models/tag';
 import { TicketDifficulty, TicketStatus } from '../../shared/models/ticket';
+import { environment } from '../../../environments/environment';
+
 
 @Component({
   selector: 'app-create-ticket',
@@ -13,6 +15,7 @@ import { TicketDifficulty, TicketStatus } from '../../shared/models/ticket';
   styleUrl: './create-ticket.css',
 })
 export class CreateTicket implements OnInit {
+  private readonly apiBaseUrl = environment.apiUrl.replace(/\/+$/, '');
   private http = inject(HttpClient);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
@@ -57,7 +60,7 @@ export class CreateTicket implements OnInit {
   }
 
   fetchTags(): void {
-    this.http.get<Tag[]>('https://localhost:7036/api/Tags').subscribe({
+    this.http.get<Tag[]>(`${this.apiBaseUrl}/api/Tags`).subscribe({
       next: (tags) => {
         console.log('Tags fetched successfully:', tags);
         this.allTags.set(tags);
@@ -114,7 +117,7 @@ export class CreateTicket implements OnInit {
       tagIds: this.selectedTagIds,
     };
 
-    this.http.post('https://localhost:7036/api/Tickets', payload).subscribe({
+    this.http.post(`${this.apiBaseUrl}/api/Tickets`, payload).subscribe({
       next: (response) => {
         console.log('Ticket created successfully!', response);
         this.router.navigate(['/project', this.projectId]);

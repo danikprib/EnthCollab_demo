@@ -24,6 +24,8 @@ import { AuthService } from '../../core/services/auth.service';
 import { ProjectService } from '../../core/services/project.service';
 import { User } from '../../shared/models/user';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
+
 
 @Component({
   selector: 'app-profile',
@@ -50,6 +52,7 @@ import { HttpClient } from '@angular/common/http';
   styleUrl: './profile.css',
 })
 export class Profile implements OnInit {
+  private readonly apiBaseUrl = environment.apiUrl.replace(/\/+$/, '');
   private http = inject(HttpClient);
   private userService = inject(UserService);
   private authService = inject(AuthService);
@@ -255,7 +258,7 @@ export class Profile implements OnInit {
   }
 
   fetchTags() {
-    this.http.get<Tag[]>('https://localhost:7036/api/Tags').subscribe({
+    this.http.get<Tag[]>(`${this.apiBaseUrl}/api/Tags`).subscribe({
       next: (tags) => {
         this.allTags.set(tags);
         this.syncSelectedTagIdsFromProfile();
@@ -347,7 +350,7 @@ export class Profile implements OnInit {
 
     this.http
       .put<User & { tagIds?: number[] }>(
-        `https://localhost:7036/api/Users/${currentUser.id}`,
+        `${this.apiBaseUrl}/api/Users/${currentUser.id}`,
         payload,
       )
       .subscribe({

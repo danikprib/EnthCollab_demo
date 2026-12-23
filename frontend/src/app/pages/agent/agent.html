@@ -1,38 +1,45 @@
-<section class="mx-auto flex h-[calc(100vh-8.5rem)] max-w-5xl flex-col gap-3 p-4">
+<section
+  class="mx-auto flex h-[calc(100dvh-8.5rem)] min-h-[34rem] max-w-5xl flex-col gap-2 p-2 sm:gap-3 sm:p-4"
+>
   <!-- Header -->
   <header
-    class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-sm"
+    class="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 shadow-sm sm:px-4 sm:py-3"
   >
-    <div class="flex items-center gap-3">
+    <div class="flex min-w-0 items-center gap-3">
       <div
-        class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[var(--blue)]/30 bg-[var(--blue)]/10 text-[var(--blue)]"
+        class="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[var(--blue)]/30 bg-[var(--blue)]/10 text-[var(--blue)] sm:size-10"
       >
         <svg lucideBot class="size-5"></svg>
       </div>
-      <div>
-        <h1 class="text-base font-semibold leading-tight">EnthCollab AI Assistant</h1>
-      </div>
+      <h1 class="truncate text-sm font-semibold leading-tight sm:text-base">
+        EnthCollab AI Assistant
+      </h1>
     </div>
 
     <button
       type="button"
       (click)="openClearConfirm()"
       [disabled]="isClearing() || messages().length === 0"
-      class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs font-medium transition-colors hover:border-[var(--red)] hover:text-[var(--red)] disabled:cursor-not-allowed disabled:opacity-45"
+      aria-label="Start a new conversation"
+      class="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs font-medium transition-colors hover:border-[var(--red)] hover:text-[var(--red)] disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-0"
     >
       <svg lucideTrash2 class="size-3.5"></svg>
-      <span>{{ isClearing() ? 'Clearing...' : 'Clear Messages' }}</span>
+      <span class="hidden sm:inline">{{ isClearing() ? 'Clearing...' : 'New chat' }}</span>
     </button>
   </header>
 
-  <!-- Starter Prompt Chips -->
-  <div class="flex flex-wrap gap-2">
+  <!-- Starter prompts: one scrollable row -->
+  <div
+    class="-mx-2 flex gap-2 overflow-x-auto px-2 pb-1 sm:mx-0 sm:px-0"
+    role="group"
+    aria-label="Suggested prompts"
+  >
     @for (prompt of starterPrompts; track prompt) {
     <button
       type="button"
       (click)="useStarterPrompt(prompt)"
       [disabled]="isSending()"
-      class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-left text-xs transition-colors hover:border-[var(--blue)] hover:text-[var(--blue)] disabled:cursor-not-allowed disabled:opacity-50"
+      class="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-xs transition-colors hover:border-[var(--blue)] hover:text-[var(--blue)] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-9"
     >
       <svg lucideSparkles class="size-3.5 shrink-0 text-[var(--blue)]"></svg>
       <span>{{ prompt }}</span>
@@ -40,15 +47,16 @@
     }
   </div>
 
-  <!-- Chat Feed -->
+  <!-- Chat feed -->
   <div
     #messagesContainer
-    class="flex flex-1 flex-col gap-3 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm"
+    aria-live="polite"
+    class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm sm:p-4"
   >
     @if (isLoadingHistory()) {
     <div class="m-auto py-8 text-sm text-[var(--text-secondary)]">Loading conversation...</div>
     } @else if (messages().length === 0) {
-    <div class="m-auto flex max-w-md flex-col items-center gap-2 py-8 text-center">
+    <div class="m-auto flex max-w-md flex-col items-center gap-2 py-6 text-center">
       <div
         class="flex size-12 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--text-secondary)]"
       >
@@ -56,8 +64,12 @@
       </div>
       <h2 class="text-sm font-semibold">Start a session</h2>
       <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
-        Ask about idea feasibility, request a project breakdown with tickets and duration, or find
-        open projects and members matching your skills.
+        I can turn a rough idea into a project draft (description, hazards, tags, tickets, rough
+        duration) and suggest open projects or members that match your skills.
+      </p>
+      <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+        I cannot create projects, apply to tickets or contact people for you. My suggestions can be
+        wrong, so check them before you save anything.
       </p>
     </div>
     } @else { @for (msg of messages(); track $index) {
@@ -67,7 +79,7 @@
       [class.justify-start]="msg.role === 'Agent'"
     >
       <div
-        class="max-w-[85%] rounded-lg border px-3.5 py-2.5 text-sm shadow-xs"
+        class="max-w-[92%] break-words rounded-lg border px-3 py-2.5 text-sm shadow-xs sm:max-w-[85%] sm:px-3.5"
         [class.border-[var(--blue)]/40]="msg.role === 'User'"
         [class.bg-[var(--blue)]/10]="msg.role === 'User'"
         [class.border-[var(--border)]]="msg.role === 'Agent'"
@@ -81,25 +93,27 @@
 
         <p class="whitespace-pre-wrap leading-relaxed">{{ msg.content }}</p>
 
-        <!-- Structured Project Draft Card -->
-        @if ( msg.role === 'Agent' && msg.structuredData && hasProjectDraft(msg.structuredData) ) {
+        <!-- Structured project draft card -->
+        @if (msg.role === 'Agent' && msg.structuredData && hasProjectDraft(msg.structuredData)) {
         <div
           class="mt-3 flex flex-col gap-2.5 rounded-md border border-[var(--border)] bg-[var(--surface)] p-3"
         >
           <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
+            <div class="min-w-0">
               <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--blue)]">
                 Project Draft
               </span>
               @if (msg.structuredData.suggestedName) {
-              <h3 class="mt-0.5 text-sm font-semibold">{{ msg.structuredData.suggestedName }}</h3>
+              <h3 class="mt-0.5 break-words text-sm font-semibold">
+                {{ msg.structuredData.suggestedName }}
+              </h3>
               }
             </div>
 
             <button
               type="button"
               (click)="useInCreateProject(msg.structuredData)"
-              class="inline-flex items-center gap-1 rounded-md border border-[var(--blue)] bg-[var(--blue)] px-2.5 py-1 text-xs font-medium text-white transition-opacity hover:opacity-90"
+              class="inline-flex min-h-11 items-center gap-1 rounded-md border border-[var(--blue)] bg-[var(--blue)] px-2.5 py-1 text-xs font-medium text-white transition-opacity hover:opacity-90 sm:min-h-0"
             >
               <span>Use in Create Project</span>
               <svg lucideArrowUpRight class="size-3.5"></svg>
@@ -111,9 +125,9 @@
             <svg lucideClock class="size-3.5 shrink-0"></svg>
             <span>
               Estimated duration:
-              <strong class="font-medium text-inherit"
-                >{{ msg.structuredData.estimatedDuration }}</strong
-              >
+              <strong class="font-medium text-inherit">{{
+                msg.structuredData.estimatedDuration
+              }}</strong>
             </span>
           </div>
           } @if (msg.structuredData.suggestedDescription) {
@@ -148,7 +162,7 @@
               <li
                 class="flex items-center justify-between gap-2 rounded bg-[var(--background)] px-2 py-1"
               >
-                <span>{{ ticket.title }}</span>
+                <span class="min-w-0 break-words">{{ ticket.title }}</span>
                 <span
                   class="shrink-0 rounded border border-[var(--border)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)]"
                 >
@@ -162,7 +176,7 @@
         </div>
         }
 
-        <!-- Recommended Projects -->
+        <!-- Recommended projects -->
         @if (msg.role === 'Agent' && msg.structuredData?.recommendedProjects?.length) {
         <div class="mt-3 border-t border-[var(--border)] pt-2.5">
           <div
@@ -175,7 +189,7 @@
             @for (proj of msg.structuredData!.recommendedProjects; track proj.projectId) {
             <a
               [routerLink]="['/project', proj.projectId]"
-              class="flex flex-col rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs transition-colors hover:border-[var(--blue)]"
+              class="flex min-h-11 flex-col justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs transition-colors hover:border-[var(--blue)]"
             >
               <strong class="font-semibold text-[var(--blue)]">{{ proj.name }}</strong>
               <span class="mt-0.5 text-[var(--text-secondary)]">{{ proj.reason }}</span>
@@ -185,7 +199,7 @@
         </div>
         }
 
-        <!-- Recommended Users -->
+        <!-- Recommended users -->
         @if (msg.role === 'Agent' && msg.structuredData?.recommendedUsers?.length) {
         <div class="mt-3 border-t border-[var(--border)] pt-2.5">
           <div
@@ -199,7 +213,7 @@
             <a
               [routerLink]="['/users']"
               [queryParams]="{ userId: user.userId }"
-              class="flex flex-col rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs transition-colors hover:border-[var(--blue)]"
+              class="flex min-h-11 flex-col justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs transition-colors hover:border-[var(--blue)]"
             >
               <strong class="font-semibold text-[var(--blue)]">&#64;{{ user.username }}</strong>
               <span class="mt-0.5 text-[var(--text-secondary)]">{{ user.reason }}</span>
@@ -211,9 +225,9 @@
       </div>
     </div>
     } } @if (isSending()) {
-    <div class="flex justify-start">
+    <div class="flex justify-start" role="status">
       <div
-        class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3.5 py-2 text-xs text-[var(--text-secondary)]"
+        class="animate-pulse rounded-lg border border-[var(--border)] bg-[var(--background)] px-3.5 py-2 text-xs text-[var(--text-secondary)]"
       >
         Thinking...
       </div>
@@ -223,38 +237,47 @@
 
   @if (errorMessage()) {
   <div
+    role="alert"
     class="rounded-md border border-[var(--red)] bg-[var(--surface)] px-3.5 py-2 text-xs text-[var(--red)]"
   >
     {{ errorMessage() }}
   </div>
   }
 
-  <!-- Input Bar -->
+  <!-- Input bar -->
   <form
     (ngSubmit)="sendMessage()"
-    class="flex items-end gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2.5 shadow-sm"
+    class="flex items-end gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2 shadow-sm sm:p-2.5"
   >
     <textarea
       rows="2"
       [maxLength]="maxPromptLength"
-      placeholder="Ask about a project idea, request a ticket breakdown, or find matching projects/users..."
+      placeholder="Describe a project idea, ask for a ticket breakdown, or find matching projects or people..."
+      aria-label="Message to the AI assistant"
       [ngModel]="promptInput()"
       (ngModelChange)="promptInput.set($event)"
       (keydown)="onKeyDown($event)"
       [disabled]="isSending()"
       name="promptInput"
-      class="min-h-[44px] flex-1 resize-none rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:border-[var(--blue)] focus:outline-none disabled:opacity-50"
+      class="min-h-[44px] min-w-0 flex-1 resize-none rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:border-[var(--blue)] focus:outline-none disabled:opacity-50"
     ></textarea>
 
     <button
       type="submit"
       [disabled]="isSending() || !promptInput().trim()"
-      class="inline-flex h-[44px] shrink-0 items-center gap-1.5 rounded-md border border-[var(--blue)] bg-[var(--blue)] px-4 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+      aria-label="Send message"
+      class="inline-flex size-11 shrink-0 items-center justify-center gap-1.5 rounded-md border border-[var(--blue)] bg-[var(--blue)] text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4"
     >
       <svg lucideSend class="size-4"></svg>
-      <span>Send</span>
+      <span class="hidden sm:inline">Send</span>
     </button>
   </form>
+
+  <p class="px-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+    AI suggestions can be wrong; nothing is saved until you save it. ({{ promptInput().length }}/{{
+      maxPromptLength
+    }})
+  </p>
 
   @if (isClearConfirmOpen()) {
   <div
@@ -262,28 +285,31 @@
     (click)="cancelClearConfirm()"
   >
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="clear-title"
       class="w-full max-w-sm rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xl"
       (click)="$event.stopPropagation()"
     >
-      <h2 class="text-sm font-semibold">Clear conversation?</h2>
+      <h2 id="clear-title" class="text-sm font-semibold">Start a new conversation?</h2>
       <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-        This will permanently delete your current chat history with the EnthCollab AI Assistant.
+        This permanently deletes your current chat history with the EnthCollab AI Assistant.
       </p>
 
       <div class="mt-4 flex justify-end gap-2">
         <button
           type="button"
           (click)="cancelClearConfirm()"
-          class="rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs font-medium transition-colors hover:opacity-80"
+          class="min-h-11 rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs font-medium transition-colors hover:opacity-80 sm:min-h-0"
         >
           Cancel
         </button>
         <button
           type="button"
           (click)="confirmClearChat()"
-          class="rounded-md border border-[var(--red)] bg-[var(--red)] px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
+          class="min-h-11 rounded-md border border-[var(--red)] bg-[var(--red)] px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90 sm:min-h-0"
         >
-          Clear Messages
+          Start new chat
         </button>
       </div>
     </div>

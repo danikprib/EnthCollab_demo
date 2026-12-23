@@ -31,6 +31,8 @@ import { Tag } from '../../shared/models/tag';
 import { Ticket, TicketDifficulty, TicketStatus, TicketTag } from '../../shared/models/ticket';
 import { ProjectService } from '../../core/services/project.service';
 import { AuthService } from '../../core/services/auth.service';
+import { environment } from '../../../environments/environment';
+
 
 type CopyKey = 'identity' | 'name' | 'description' | 'statusNote' | 'hazard';
 
@@ -61,6 +63,7 @@ type CopyKey = 'identity' | 'name' | 'description' | 'statusNote' | 'hazard';
   styleUrl: './project.css',
 })
 export class Project implements OnInit {
+  private readonly apiBaseUrl = environment.apiUrl.replace(/\/+$/, '');
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private http = inject(HttpClient);
@@ -265,7 +268,7 @@ export class Project implements OnInit {
   }
 
   private fetchTags(): void {
-    this.http.get<Tag[]>('https://localhost:7036/api/Tags').subscribe({
+    this.http.get<Tag[]>(`${this.apiBaseUrl}/api/Tags`).subscribe({
       next: (tags) => {
         this.allTags.set(tags);
         const current = this.project();
@@ -413,7 +416,7 @@ export class Project implements OnInit {
     };
 
     this.http
-      .put<ProjectModel>(`https://localhost:7036/api/Projects/${currentProj.id}`, payload)
+      .put<ProjectModel>(`${this.apiBaseUrl}/api/Projects/${currentProj.id}`, payload)
       .subscribe({
         next: (updated) => {
           const merged = {
@@ -441,8 +444,8 @@ export class Project implements OnInit {
 
     this.isTogglingLike.set(true);
     const request$ = currentProj.likedByMe
-      ? this.http.delete<void>(`https://localhost:7036/api/Projects/${currentProj.id}/like`)
-      : this.http.put<void>(`https://localhost:7036/api/Projects/${currentProj.id}/like`, {});
+      ? this.http.delete<void>(`${this.apiBaseUrl}/api/Projects/${currentProj.id}/like`)
+      : this.http.put<void>(`${this.apiBaseUrl}/api/Projects/${currentProj.id}/like`, {});
 
     request$.subscribe({
       next: () => {
@@ -491,7 +494,7 @@ export class Project implements OnInit {
     };
 
     this.http
-      .put<ProjectModel>(`https://localhost:7036/api/Projects/${currentProj.id}`, payload)
+      .put<ProjectModel>(`${this.apiBaseUrl}/api/Projects/${currentProj.id}`, payload)
       .subscribe({
         next: (updated) => {
           this.project.set({
@@ -514,7 +517,7 @@ export class Project implements OnInit {
     if (!currentProj || !this.isOwner() || this.isDeleting()) return;
 
     this.isDeleting.set(true);
-    this.http.delete<void>(`https://localhost:7036/api/Projects/${currentProj.id}`).subscribe({
+    this.http.delete<void>(`${this.apiBaseUrl}/api/Projects/${currentProj.id}`).subscribe({
       next: () => {
         this.isDeleting.set(false);
         this.router.navigate(['/projects']);

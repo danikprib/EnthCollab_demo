@@ -8,6 +8,7 @@ import { LucideArrowLeft, LucideSend } from '@lucide/angular';
 import { ChatDetail, ChatMessage, ChatUser } from '../../shared/models/chat';
 import { ChatSignalrService } from '../../core/services/chat-signalr.service';
 import { AuthService } from '../../core/services/auth.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-chat',
@@ -16,6 +17,8 @@ import { AuthService } from '../../core/services/auth.service';
   styleUrl: './chat.css',
 })
 export class Chat implements OnInit, OnDestroy {
+
+  private readonly apiBaseUrl = environment.apiUrl.replace(/\/+$/, '');
   private route = inject(ActivatedRoute);
   private http = inject(HttpClient);
   private chatSignalr = inject(ChatSignalrService);
@@ -82,7 +85,7 @@ export class Chat implements OnInit, OnDestroy {
     this.isLoading.set(true);
     this.errorMessage.set(null);
 
-    this.http.get<ChatDetail>(`https://localhost:7036/api/chats/${id}`).subscribe({
+    this.http.get<ChatDetail>(`${this.apiBaseUrl}/api/chats/${id}`).subscribe({
       next: (detail) => {
         this.otherUser.set(detail.otherUser);
         this.messages.set(detail.messages ?? []);
@@ -113,7 +116,7 @@ export class Chat implements OnInit, OnDestroy {
     this.errorMessage.set(null);
 
     this.http
-      .post<ChatMessage>(`https://localhost:7036/api/chats/${id}/messages`, { content })
+      .post<ChatMessage>(`${this.apiBaseUrl}/api/chats/${id}/messages`, { content })
       .subscribe({
         next: (saved) => {
           this.draftMessage.set('');

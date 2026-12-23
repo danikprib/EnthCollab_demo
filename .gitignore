@@ -59,3 +59,7 @@ node_modules/
 .angular/
 dist/
 **/appsettings.Development.json
+
+bin/
+obj/
+.vs/

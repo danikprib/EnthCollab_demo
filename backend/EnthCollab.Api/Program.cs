@@ -1,20 +1,26 @@
-using EnthCollab.Api.Exceptions;
 using EnthCollab.Api.Hubs;
 using EnthCollab.Api.Middleware;
 using EnthCollab.Api.Services;
+using EnthCollab.Api.Services.Agent;
 using EnthCollab.Data;
 using EnthCollab.Data.Entities;
 using EnthCollab.Data.Helpers;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using System.Security.Claims;
 using System.Text;
+using System.Threading.RateLimiting;
 
 namespace EnthCollab.Api;
 
 public class Program
 {
+  private const int AgentChatPermitLimit = 15;
+  private static readonly TimeSpan AgentChatWindow = TimeSpan.FromMinutes(1);
+
   public static async Task Main(string[] args)
   {
     var builder = WebApplication.CreateBuilder(args);
@@ -32,13 +38,32 @@ public class Program
     builder.Services.AddScoped<ITokenService, TokenService>();
     builder.Services.AddScoped<IProjectService, ProjectService>();
     builder.Services.AddScoped<ILikeService, LikeService>();
-    builder.Services.AddScoped<IAgentService, GeminiAgentService>();
     builder.Services.AddScoped<IUserService, UserService>();
+
+    builder.Services.AddScoped<IAgentService, AgentService>();
+    builder.Services.AddSingleton<IPromptInputGuard, PromptInputGuard>();
+    builder.Services.AddSingleton<ILlmClient, GeminiClient>();
+
     builder.Services.AddHttpClient();
     builder.Services.AddSignalR();
 
     builder.Services.AddProblemDetails();
     builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+    builder.Services.AddRateLimiter(options =>
+    {
+      options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+      options.AddPolicy(RateLimitPolicies.AgentChat, httpContext => RateLimitPartition.GetFixedWindowLimiter(
+          httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier)
+              ?? httpContext.Connection.RemoteIpAddress?.ToString()
+              ?? "anonymous",
+          _ => new FixedWindowRateLimiterOptions
+          {
+            PermitLimit = AgentChatPermitLimit,
+            Window = AgentChatWindow,
+            QueueLimit = 0
+          }));
+    });
 
     builder.Services.AddControllers()
         .AddJsonOptions(options =>
@@ -111,7 +136,7 @@ public class Program
 
     builder.Services.AddCors(options =>
     {
-      options.AddPolicy("Angular", policy =>
+      options.AddPolicy(CorsPolicies.Angular, policy =>
       {
         policy.WithOrigins(allowedOrigins)
               .AllowAnyHeader()
@@ -119,8 +144,6 @@ public class Program
               .AllowCredentials();
       });
     });
-
-
 
     var app = builder.Build();
 
@@ -153,29 +176,6 @@ public class Program
       }
     }
 
-    app.Use(async (context, next) =>
-    {
-      try
-      {
-        await next();
-      }
-      catch (UnauthorizedException ex)
-      {
-        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
-        await context.Response.WriteAsJsonAsync(new { message = ex.Message });
-      }
-      catch (ConflictException ex)
-      {
-        context.Response.StatusCode = StatusCodes.Status409Conflict;
-        await context.Response.WriteAsJsonAsync(new { message = ex.Message });
-      }
-      catch (NotFoundException ex)
-      {
-        context.Response.StatusCode = StatusCodes.Status404NotFound;
-        await context.Response.WriteAsJsonAsync(new { message = ex.Message });
-      }
-    });
-
     app.UseExceptionHandler();
 
     if (app.Environment.IsDevelopment())
@@ -188,17 +188,15 @@ public class Program
         var hashCount = app.Configuration.GetValue<int?>("DemoSeed:HashCount") ?? 30;
         DemoDataGenerator.PrintDemoHashes(count: hashCount);
       }
-    }
 
-    if (app.Environment.IsDevelopment())
-    {
       app.UseHttpsRedirection();
     }
 
-    app.UseCors("Angular");
+    app.UseCors(CorsPolicies.Angular);
 
     app.UseAuthentication();
     app.UseAuthorization();
+    app.UseRateLimiter();
 
     app.MapControllers();
     app.MapHub<CollabHub>("/hubs/collab");

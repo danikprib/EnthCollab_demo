@@ -4,6 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Tag } from '../../shared/models/tag';
 import { ProjectStatus, ProjectVisibility } from '../../shared/models/project';
+import { ProjectDraftState } from '../../shared/models/agent';
+import { AgentService } from '../../core/services/agent.service';
+import { API_URL } from '../../app.config';
 import {
   LucideChevronLeft,
   LucideChevronRight,
@@ -32,6 +35,8 @@ import { HttpClient } from '@angular/common/http';
 export class CreateProject implements OnInit {
   private http = inject(HttpClient);
   private router = inject(Router);
+  private agentService = inject(AgentService);
+  private apiUrl = inject(API_URL);
 
   projectName = '';
   projectStatus = ProjectStatus.WIP;
@@ -52,19 +57,44 @@ export class CreateProject implements OnInit {
     { label: 'Private', value: ProjectVisibility.Private },
   ];
 
-  // Use a signal so the template reacts immediately when data arrives from the API
   readonly allTags = signal<Tag[]>([]);
   selectedTagIds: number[] = [];
 
+  private draftTagNames: string[] = [];
+
   ngOnInit() {
+    this.loadDraft();
     this.fetchTags();
   }
 
+  private loadDraft() {
+    const draft =
+      this.agentService.consumePendingDraft() ??
+      (history.state?.draft as ProjectDraftState | undefined) ??
+      null;
+    if (!draft) return;
+
+    this.projectName = draft.name ?? '';
+    this.description = draft.description ?? '';
+    this.hazard = draft.hazard ?? '';
+    this.draftTagNames = draft.tags ?? [];
+  }
+
+  private applyDraftTags() {
+    if (this.draftTagNames.length === 0) return;
+
+    const wanted = new Set(this.draftTagNames.map((n) => n.toLowerCase()));
+    this.selectedTagIds = this.allTags()
+      .filter((tag) => wanted.has(tag.name.toLowerCase()))
+      .map((tag) => tag.id);
+    this.draftTagNames = [];
+  }
+
   fetchTags() {
-    this.http.get<Tag[]>('https://localhost:7036/api/Tags').subscribe({
+    this.http.get<Tag[]>(`${this.apiUrl}/api/Tags`).subscribe({
       next: (tags) => {
-        console.log('Tags fetched successfully:', tags);
         this.allTags.set(tags);
+        this.applyDraftTags();
       },
       error: (err) => {
         console.error('Failed to load tags from backend. Check CORS or backend URL.', err);
@@ -110,7 +140,7 @@ export class CreateProject implements OnInit {
       tagIds: this.selectedTagIds,
     };
 
-    this.http.post('https://localhost:7036/api/Projects', payload).subscribe({
+    this.http.post(`${this.apiUrl}/api/Projects`, payload).subscribe({
       next: (response) => {
         console.log('Project created successfully!', response);
         this.router.navigate(['/projects']);

@@ -145,11 +145,9 @@ export class Agent implements OnInit {
         this.scrollToBottom();
       },
       error: (err) => {
-        const fallback =
-          err?.status === 429
-            ? 'AI rate limit reached. Please wait a moment and try again.'
-            : 'Failed to get a response from the AI assistant.';
-        this.errorMessage.set(fallback);
+        this.messages.update((prev) => prev.slice(0, -1));
+        this.promptInput.set(text);
+        this.errorMessage.set(this.errorTextFor(err));
         this.isSending.set(false);
       },
     });
@@ -197,6 +195,21 @@ export class Agent implements OnInit {
 
     this.agentService.setPendingDraft(draft);
     this.router.navigate(['/create-project'], { state: { draft } });
+  }
+
+  private errorTextFor(err: any): string {
+    switch (err?.status) {
+      case 400:
+        return err.error?.title ?? 'This message was rejected. Please rephrase it.';
+      case 429:
+        return 'Too many requests, or the AI is busy. Please wait a moment and try again.';
+      case 502:
+        return err.error?.title ?? 'The AI service is unavailable. Please try again later.';
+      case 504:
+        return 'The AI service took too long to answer. Please try again.';
+      default:
+        return 'Failed to get a response from the AI assistant.';
+    }
   }
 
   private scrollToBottom(): void {
