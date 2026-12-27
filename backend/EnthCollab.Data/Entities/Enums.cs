@@ -17,6 +17,7 @@ public enum TicketStatus
 {
     Open,
     Taken,
+    InReview,
     Done
 }
 

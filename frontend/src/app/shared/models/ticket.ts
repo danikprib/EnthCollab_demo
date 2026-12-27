@@ -3,6 +3,7 @@ import { Tag } from './tag';
 export enum TicketStatus {
   Open = 'Open',
   Taken = 'Taken',
+  InReview = 'InReview',
   Done = 'Done',
 }
 
@@ -40,6 +41,7 @@ export type TicketTag = Tag | string;
 
 export interface Ticket {
   id: number;
+  projectOwnerId?: number;
   name: string;
   status: TicketStatus;
   difficulty: TicketDifficulty;

@@ -171,6 +171,39 @@
       >
         Projects
       </button>
+
+      <button
+        type="button"
+        (click)="activeTab = 'liked'"
+        [class.border-b-2]="activeTab === 'liked'"
+        [class.border-[var(--blue)]]="activeTab === 'liked'"
+        [class.font-semibold]="activeTab === 'liked'"
+        class="shrink-0 px-4 py-2 cursor-pointer"
+      >
+        Liked
+      </button>
+
+      <button
+        type="button"
+        (click)="activeTab = 'tickets'"
+        [class.border-b-2]="activeTab === 'tickets'"
+        [class.border-[var(--blue)]]="activeTab === 'tickets'"
+        [class.font-semibold]="activeTab === 'tickets'"
+        class="shrink-0 px-4 py-2 cursor-pointer"
+      >
+        Tickets
+      </button>
+
+      <button
+        type="button"
+        (click)="activeTab = 'portfolio'"
+        [class.border-b-2]="activeTab === 'portfolio'"
+        [class.border-[var(--blue)]]="activeTab === 'portfolio'"
+        [class.font-semibold]="activeTab === 'portfolio'"
+        class="shrink-0 px-4 py-2 cursor-pointer"
+      >
+        Portfolio
+      </button>
     </nav>
 
     <div class="pt-4">
@@ -232,7 +265,9 @@
           </div>
         </div>
       </div>
-      } @if (activeTab === 'projects') {
+      }
+
+      @if (activeTab === 'projects') {
       <div
         class="flex flex-col gap-2 p-2 border border-[var(--border)] bg-[var(--background)] overflow-y-auto max-h-[30rem] w-full rounded-md"
       >
@@ -280,6 +315,239 @@
         </div>
         }
       </div>
+      }
+
+ @if (activeTab === 'liked') {
+      @if (isLoadingLiked()) {
+      <div
+        class="rounded-md border border-[var(--border)] bg-[var(--background)] p-4 text-center text-sm text-[var(--text-secondary)]"
+      >
+        Loading liked projects...
+      </div>
+      } @else {
+      <div
+        class="flex flex-col gap-2 p-2 border border-[var(--border)] bg-[var(--background)] overflow-y-auto max-h-[30rem] w-full rounded-md"
+      >
+        @for (project of likedProjects(); track project.id) {
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
+          <a
+            [routerLink]="['/project', project.id]"
+            class="font-semibold text-[var(--blue)] hover:underline"
+          >
+            {{ project.name }}
+          </a>
+          <p class="text-sm mt-1 text-[var(--text-secondary)]">{{ project.description }}</p>
+        </div>
+        } @empty {
+        <div class="p-4 text-center text-[var(--text-secondary)]">
+          No liked projects to display.
+        </div>
+        }
+      </div>
+      }
+      }
+
+@if (activeTab === 'tickets') {
+      @if (isLoadingTickets()) {
+      <div
+        class="rounded-md border border-[var(--border)] bg-[var(--background)] p-4 text-center text-sm text-[var(--text-secondary)]"
+      >
+        Loading tickets...
+      </div>
+      } @else {
+      <div
+        class="flex flex-col gap-2 rounded-md border border-[var(--border)] bg-[var(--background)] p-2 overflow-y-auto max-h-[30rem]"
+      >
+        @for (ticket of tickets(); track ticket.id) {
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
+          <div class="flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+            <span class="font-medium text-[var(--text)]">{{ ticket.status }}</span>
+            <span class="font-mono">#project ID:{{ ticket.projectId }}</span>
+          </div>
+          <a
+            [routerLink]="['/ticket', ticket.id]"
+            class="mt-1 block font-semibold text-[var(--blue)] hover:underline"
+          >
+            #{{ ticket.id }} — {{ ticket.name }}
+          </a>
+          <p class="mt-0.5 text-xs text-[var(--text-secondary)]">
+            Project: {{ ticket.projectName }}
+          </p>
+        </div>
+        } @empty {
+        <div class="p-4 text-center text-sm text-[var(--text-secondary)]">
+          No public tickets found for this user.
+        </div>
+        }
+      </div>
+      }
+      }
+
+      @if (activeTab === 'tickets') {
+      @if (!isOwnProfile()) {
+      <div
+        class="rounded-md border border-[var(--border)] bg-[var(--background)] p-4 text-center text-sm text-[var(--text-secondary)]"
+      >
+        Owned project tickets are only visible to the project owner. Check Portfolio for public contributions.
+      </div>
+      } @else if (isLoadingTickets()) {
+      <div
+        class="rounded-md border border-[var(--border)] bg-[var(--background)] p-4 text-center text-sm text-[var(--text-secondary)]"
+      >
+        Loading tickets...
+      </div>
+      } @else {
+      <div
+        class="flex flex-col gap-2 rounded-md border border-[var(--border)] bg-[var(--background)] p-2 overflow-y-auto max-h-[30rem]"
+      >
+        @for (ticket of tickets(); track ticket.id) {
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
+          <div class="flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+            <span class="font-medium text-[var(--text)]">{{ ticket.status }}</span>
+            <span class="font-mono">#project ID:{{ ticket.projectId }}</span>
+          </div>
+          <a
+            [routerLink]="['/ticket', ticket.id]"
+            class="mt-1 block font-semibold text-[var(--blue)] hover:underline"
+          >
+            #{{ ticket.id }} — {{ ticket.name }}
+          </a>
+          <p class="mt-0.5 text-xs text-[var(--text-secondary)]">
+            Project: {{ ticket.projectName }}
+          </p>
+        </div>
+        } @empty {
+        <div class="p-4 text-center text-sm text-[var(--text-secondary)]">
+          No tickets found on your projects yet.
+        </div>
+        }
+      </div>
+      }
+      }
+
+      @if (activeTab === 'portfolio') {
+      @if (isLoadingApplications()) {
+      <div
+        class="rounded-md border border-[var(--border)] bg-[var(--background)] p-4 text-center text-sm text-[var(--text-secondary)]"
+      >
+        Loading portfolio...
+      </div>
+      } @else {
+      <div class="space-y-5">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <section class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">Contributed Projects</h3>
+              @if (selectedPortfolioProjectId()) {
+              <button
+                type="button"
+                (click)="selectedPortfolioProjectId.set(null)"
+                class="text-xs font-medium text-[var(--blue)] hover:underline cursor-pointer"
+              >
+                Show all
+              </button>
+              }
+            </div>
+
+            <div class="flex flex-col gap-2">
+              @for (proj of portfolioProjects(); track proj.id) {
+              <div
+                (click)="selectedPortfolioProjectId.set(proj.id)"
+                [class.border-[var(--blue)]]="selectedPortfolioProjectId() === proj.id"
+                class="flex cursor-pointer items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-sm"
+              >
+                <a
+                  [routerLink]="['/project', proj.id]"
+                  (click)="$event.stopPropagation()"
+                  class="font-semibold text-[var(--blue)] hover:underline"
+                >
+                  {{ proj.name }}
+                </a>
+                <span class="text-xs text-[var(--text-secondary)]">{{ proj.count }} ticket(s)</span>
+              </div>
+              } @empty {
+              <p class="text-xs text-[var(--text-secondary)]">No accepted contributions yet.</p>
+              }
+            </div>
+          </section>
+
+          <section class="flex flex-col gap-2">
+            <h3 class="text-sm font-semibold">Accepted Tickets</h3>
+            <div class="flex flex-col gap-2">
+              @for (item of filteredPortfolioTickets(); track item.ticketId) {
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-sm">
+                <a
+                  [routerLink]="['/ticket', item.ticketId]"
+                  class="font-semibold text-[var(--blue)] hover:underline"
+                >
+                  #{{ item.ticketId }} — {{ item.ticketName }}
+                </a>
+                <p class="text-xs text-[var(--text-secondary)]">Project: {{ item.projectName }}</p>
+                @if (item.decisionNote) {
+                <p class="mt-1 text-xs text-[var(--text-secondary)]">
+                  Note: {{ item.decisionNote }}
+                </p>
+                }
+              </div>
+              } @empty {
+              <p class="text-xs text-[var(--text-secondary)]">No accepted tickets to display.</p>
+              }
+            </div>
+          </section>
+        </div>
+
+        @if (pendingApplications().length > 0) {
+        <section class="space-y-2 border-t border-[var(--border)] pt-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+            Pending Applications ({{ pendingApplications().length }})
+          </h3>
+          @for (app of pendingApplications(); track app.ticketId) {
+          <div class="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-sm">
+            <div>
+              <a
+                [routerLink]="['/ticket', app.ticketId]"
+                class="font-semibold text-[var(--blue)] hover:underline"
+              >
+                #{{ app.ticketId }} — {{ app.ticketName }}
+              </a>
+              <p class="text-xs text-[var(--text-secondary)]">Project: {{ app.projectName }}</p>
+            </div>
+            <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-xs">
+              {{ app.status }}
+            </span>
+          </div>
+          }
+        </section>
+        }
+
+        @if (rejectedApplications().length > 0) {
+        <section class="space-y-2 border-t border-[var(--border)] pt-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+            Rejected Applications ({{ rejectedApplications().length }})
+          </h3>
+          @for (app of rejectedApplications(); track app.ticketId) {
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-sm">
+            <div class="flex items-center justify-between">
+              <a
+                [routerLink]="['/ticket', app.ticketId]"
+                class="font-semibold text-[var(--blue)] hover:underline"
+              >
+                #{{ app.ticketId }} — {{ app.ticketName }}
+              </a>
+              <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-xs">
+                {{ app.status }}
+              </span>
+            </div>
+            <p class="text-xs text-[var(--text-secondary)]">Project: {{ app.projectName }}</p>
+            @if (app.decisionNote) {
+            <p class="mt-1 text-xs text-[var(--text-secondary)]">Note: {{ app.decisionNote }}</p>
+            }
+          </div>
+          }
+        </section>
+        }
+      </div>
+      }
       }
     </div>
   </div>

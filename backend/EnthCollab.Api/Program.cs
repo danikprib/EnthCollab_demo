@@ -39,6 +39,7 @@ public class Program
     builder.Services.AddScoped<IProjectService, ProjectService>();
     builder.Services.AddScoped<ILikeService, LikeService>();
     builder.Services.AddScoped<IUserService, UserService>();
+    builder.Services.AddScoped<ITicketService, TicketService>();
 
     builder.Services.AddScoped<IAgentService, AgentService>();
     builder.Services.AddSingleton<IPromptInputGuard, PromptInputGuard>();

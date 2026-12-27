@@ -120,7 +120,7 @@ public class EnthCollabDbContext : DbContext
       entity.ToTable(t =>
       {
         t.HasCheckConstraint("CK_Ticket_Status",
-            "\"Status\" IN ('Open','Taken','Done')");
+            "\"Status\" IN ('Open','Taken','InReview','Done')");
         t.HasCheckConstraint("CK_Ticket_Difficulty",
             "\"Difficulty\" IN ('Easy','Medium','Hard','Advanced')");
       });
@@ -163,7 +163,7 @@ public class EnthCollabDbContext : DbContext
       entity.HasOne(a => a.ApplicantUser)
             .WithMany()
             .HasForeignKey(a => a.ApplicantUserId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
     });
 
     modelBuilder.Entity<AgentConversation>(e =>

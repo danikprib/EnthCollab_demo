@@ -29,6 +29,33 @@ public class ProjectsController(
   public async Task<ActionResult<List<ProjectSummaryDto>>> GetLikedProjects() =>
       Ok(await likes.GetLikedProjectsAsync(User.GetUserId()));
 
+  [HttpGet("liked/user/{userId:int}")]
+  public async Task<ActionResult<IEnumerable<object>>> GetLikedProjectsByUser(int userId, CancellationToken ct)
+  {
+    var currentUserId = User.TryGetUserId();
+
+    var liked = await context.ProjectLikes
+        .AsNoTracking()
+        .Include(pl => pl.Project)
+            .ThenInclude(p => p.Tags)
+        .Where(pl => pl.UserId == userId &&
+                     (pl.Project.Visibility == ProjectVisibility.Public ||
+                      pl.Project.CreatedByUserId == currentUserId))
+        .Select(pl => new
+        {
+          pl.Project.Id,
+          pl.Project.Name,
+          pl.Project.Description,
+          pl.Project.Status,
+          pl.Project.Visibility,
+          pl.Project.CreatedByUserId,
+          Tags = pl.Project.Tags.Select(t => t.Name).ToList()
+        })
+        .ToListAsync(ct);
+
+    return Ok(liked);
+  }
+
   [Authorize]
   [HttpPut("{id:int}/like")]
   public async Task<IActionResult> Like(int id) { await likes.LikeAsync(User.GetUserId(), id); return NoContent(); }

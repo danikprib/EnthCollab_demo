@@ -1,4 +1,4 @@
-﻿using EnthCollab.Api.Dtos;
+using EnthCollab.Api.Dtos;
 using EnthCollab.Api.Exceptions;
 using EnthCollab.Data;
 using EnthCollab.Data.Entities;
@@ -11,6 +11,7 @@ public interface IUserService
     Task<List<UserProfileDto>> GetUsersAsync(CancellationToken ct = default);
     Task<UserProfileDto?> GetUserAsync(int id, CancellationToken ct = default);
     Task<UserProfileDto?> UpdateUserAsync(int id, UserProfileDto dto, CancellationToken ct = default);
+    Task<bool> DeleteUserAsync(int id, CancellationToken ct = default);
 }
 
 public class UserService(EnthCollabDbContext db) : IUserService
@@ -104,6 +105,7 @@ public class UserService(EnthCollabDbContext db) : IUserService
             }
         }
 
+
         await db.SaveChangesAsync(ct);
 
         var projectsCount = await db.Projects
@@ -111,6 +113,37 @@ public class UserService(EnthCollabDbContext db) : IUserService
             .CountAsync(p => p.CreatedByUserId == id, ct);
 
         return MapToDto(user, projectsCount);
+    }
+
+    public async Task<bool> DeleteUserAsync(int id, CancellationToken ct = default)
+    {
+        var user = await db.Users.FirstOrDefaultAsync(u => u.Id == id, ct);
+        if (user is null)
+        {
+          return false;
+        }
+
+        var applications = db.TicketApplications.Where(a => a.ApplicantUserId == id);
+        db.TicketApplications.RemoveRange(applications);
+
+        var chats = await db.Chats
+            .Where(c => c.User1Id == id || c.User2Id == id)
+            .ToListAsync(ct);
+
+        if (chats.Count > 0)
+        {
+          var chatIds = chats.Select(c => c.Id).ToList();
+          var messages = db.ChatMessages.Where(m => chatIds.Contains(m.ChatId));
+          db.ChatMessages.RemoveRange(messages);
+          db.Chats.RemoveRange(chats);
+        }
+
+        var projects = db.Projects.Where(p => p.CreatedByUserId == id);
+        db.Projects.RemoveRange(projects);
+
+        db.Users.Remove(user);
+        await db.SaveChangesAsync(ct);
+        return true;
     }
 
     private static UserProfileDto MapToDto(User user, int projectsCount) => new()

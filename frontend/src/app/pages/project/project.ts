@@ -101,6 +101,7 @@ export class Project implements OnInit {
 
   readonly isUpdatingVisibility = signal<boolean>(false);
   readonly isDeleting = signal<boolean>(false);
+  readonly confirmDelete = signal<boolean>(false)
   readonly isTogglingLike = signal<boolean>(false);
 
   readonly copiedKey = signal<CopyKey | null>(null);
@@ -480,8 +481,8 @@ export class Project implements OnInit {
       this.selectedTagIds.length > 0
         ? this.selectedTagIds
         : (currentProj.tags ?? [])
-            .map((t) => (typeof t === 'string' ? undefined : t.id))
-            .filter((id): id is number => typeof id === 'number');
+          .map((t) => (typeof t === 'string' ? undefined : t.id))
+          .filter((id): id is number => typeof id === 'number');
 
     const payload = {
       name: currentProj.name,
@@ -512,6 +513,16 @@ export class Project implements OnInit {
       });
   }
 
+  openDeleteConfirm(): void {
+    if (!this.project() || !this.isOwner() || this.isDeleting()) return;
+    this.confirmDelete.set(true);
+  }
+
+  closeDeleteConfirm(): void {
+    if (this.isDeleting()) return;
+    this.confirmDelete.set(false);
+  }
+
   deleteProject(): void {
     const currentProj = this.project();
     if (!currentProj || !this.isOwner() || this.isDeleting()) return;
@@ -520,6 +531,7 @@ export class Project implements OnInit {
     this.http.delete<void>(`${this.apiBaseUrl}/api/Projects/${currentProj.id}`).subscribe({
       next: () => {
         this.isDeleting.set(false);
+        this.confirmDelete.set(false);
         this.router.navigate(['/projects']);
       },
       error: (err) => {
@@ -528,4 +540,6 @@ export class Project implements OnInit {
       },
     });
   }
+
+
 }

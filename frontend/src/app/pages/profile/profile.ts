@@ -17,15 +17,46 @@ import {
 } from '@lucide/angular';
 import { Project, ProjectStatus, ProjectVisibility } from '../../shared/models/project';
 import { Tag } from '../../shared/models/tag';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CommonModule, DatePipe } from '@angular/common';
+import { catchError, forkJoin, of } from 'rxjs';
 import { UserService } from '../../core/services/user.service';
 import { AuthService } from '../../core/services/auth.service';
 import { ProjectService } from '../../core/services/project.service';
 import { User } from '../../shared/models/user';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
+import {
+  ApplicationStatus,
+  Ticket as TicketModel,
+  TicketApplication,
+  TicketDifficulty,
+  TicketStatus,
+  TicketTag,
+} from '../../shared/models/ticket';
 
+export interface OwnerTicketSummary {
+  id: number;
+  name: string;
+  status: string;
+  difficulty?: string;
+  projectId: number;
+  projectName: string;
+  assignedUserId?: number | null;
+}
+
+export interface UserApplicationSummary {
+  applicationId?: number;
+  id?: number;
+  ticketId: number;
+  ticketName: string;
+  projectId: number;
+  projectName: string;
+  status: string;
+  message?: string;
+  decisionNote?: string | null;
+  createdAt?: string;
+}
 
 @Component({
   selector: 'app-profile',
@@ -52,11 +83,104 @@ import { environment } from '../../../environments/environment';
   styleUrl: './profile.css',
 })
 export class Profile implements OnInit {
+  private router = inject(Router);
+
   private readonly apiBaseUrl = environment.apiUrl.replace(/\/+$/, '');
   private http = inject(HttpClient);
   private userService = inject(UserService);
   private authService = inject(AuthService);
   private projectService = inject(ProjectService);
+
+  readonly confirmDeleteAccount = signal<boolean>(false);
+  readonly isDeletingAccount = signal<boolean>(false);
+  readonly deleteAccountError = signal<string | null>(null);
+
+  openDeleteAccountConfirm(): void {
+    const currentUser = this.profile();
+    if (!currentUser || this.isDeletingAccount()) return;
+    this.deleteAccountError.set(null);
+    this.confirmDeleteAccount.set(true);
+  }
+
+  closeDeleteAccountConfirm(): void {
+    if (this.isDeletingAccount()) return;
+    this.confirmDeleteAccount.set(false);
+  }
+
+  deleteAccount(): void {
+    const currentUser = this.profile();
+    if (!currentUser || this.isDeletingAccount()) return;
+
+    this.isDeletingAccount.set(true);
+    this.deleteAccountError.set(null);
+
+    this.http
+      .delete<void>(`${this.apiBaseUrl}/api/Users/${currentUser.id}`)
+      .subscribe({
+        next: () => {
+          this.isDeletingAccount.set(false);
+          this.confirmDeleteAccount.set(false);
+          this.authService.logout?.();
+          localStorage.removeItem('accessToken');
+          localStorage.removeItem('refreshToken');
+          this.router.navigate(['/login']);
+        },
+        error: (err) => {
+          console.error('Failed to delete account:', err);
+          this.isDeletingAccount.set(false);
+          this.deleteAccountError.set(
+            err?.error?.message ?? 'Failed to delete account. Please try again.',
+          );
+        },
+      });
+  }
+
+  readonly portfolioProjects = signal<Project[]>([]);
+  readonly portfolioTickets = signal<TicketModel[]>([]);
+  readonly portfolioProjectQuery = signal<string>('');
+  readonly portfolioTicketQuery = signal<string>('');
+
+  // Tickets on projects owned by this user ("Tickets" tab)
+  readonly myTickets = signal<OwnerTicketSummary[]>([]);
+  readonly isLoadingMyTickets = signal<boolean>(false);
+
+  // Applications submitted by this user (Pending, Accepted, Rejected)
+  readonly myApplications = signal<UserApplicationSummary[]>([]);
+  readonly isLoadingApplications = signal<boolean>(false);
+
+  readonly pendingApplications = computed(() =>
+    this.myApplications().filter((a) => String(a.status).toLowerCase() === 'pending'),
+  );
+
+  readonly acceptedApplications = computed(() =>
+    this.myApplications().filter((a) => String(a.status).toLowerCase() === 'accepted'),
+  );
+
+  readonly rejectedApplications = computed(() =>
+    this.myApplications().filter((a) => String(a.status).toLowerCase() === 'rejected'),
+  );
+
+  readonly selectedPortfolioProjectId = signal<number | null>(null);
+
+  readonly filteredPortfolioProjects = computed(() => {
+    const q = this.portfolioProjectQuery().trim().toLowerCase();
+    return this.portfolioProjects().filter(
+      (p) => !q || p.name.toLowerCase().includes(q) || String(p.id).includes(q),
+    );
+  });
+
+  readonly filteredPortfolioTickets = computed(() => {
+    const selectedId = this.selectedPortfolioProjectId();
+    const q = this.portfolioTicketQuery().trim().toLowerCase();
+    return this.portfolioTickets().filter((t) => {
+      const matchesProject = selectedId === null || t.projectId === selectedId;
+      const matchesQuery =
+        !q ||
+        t.name.toLowerCase().includes(q) ||
+        String(t.projectId).includes(q.replace(/^#?project\s*id:\s*/i, ''));
+      return matchesProject && matchesQuery;
+    });
+  });
 
   readonly profile = signal<User | null>(null);
   readonly isLoading = signal<boolean>(true);
@@ -77,7 +201,11 @@ export class Profile implements OnInit {
   private copyTimeout: ReturnType<typeof setTimeout> | null = null;
 
   readonly ProjectStatus = ProjectStatus;
-  activeTab: 'account' | 'liked' | 'projects' = 'account';
+  readonly TicketStatus = TicketStatus;
+  readonly TicketDifficulty = TicketDifficulty;
+  readonly ApplicationStatus = ApplicationStatus;
+
+  activeTab: 'account' | 'liked' | 'projects' | 'tickets' | 'portfolio' = 'account';
   readonly projects = signal<Project[]>([]);
   readonly likedProjects = signal<Project[]>([]);
 
@@ -172,6 +300,10 @@ export class Profile implements OnInit {
     this.selectedProjectTagNames.set(new Set());
   }
 
+  selectPortfolioProject(projectId: number | null): void {
+    this.selectedPortfolioProjectId.set(projectId);
+  }
+
   copyField(key: 'id' | 'username' | 'email', value: string | number | undefined): void {
     if (value === undefined || value === null) return;
     this.writeToClipboard(key, String(value));
@@ -238,23 +370,115 @@ export class Profile implements OnInit {
 
     this.projectService.getProjectsByUser(currentUserId).subscribe({
       next: (projectsData) => {
-        this.projects.set(projectsData);
+        this.projects.set(projectsData ?? []);
+        this.loadMyTickets(currentUserId, projectsData ?? []);
       },
       error: (err) => {
         console.error('Failed to fetch user projects:', err);
+        this.myTickets.set([]);
       },
     });
 
     this.projectService.getLikedProjects().subscribe({
       next: (likedData) => {
-        this.likedProjects.set(likedData);
+        this.likedProjects.set(likedData ?? []);
       },
       error: (err) => {
         console.error('Failed to fetch liked projects:', err);
       },
     });
 
+    this.isLoadingApplications.set(true);
+    this.http
+      .get<UserApplicationSummary[]>(`${this.apiBaseUrl}/api/Tickets/applications/user/${currentUserId}`)
+      .pipe(catchError(() => of([] as UserApplicationSummary[])))
+      .subscribe({
+        next: (apps) => {
+          const safeApps = apps ?? [];
+          this.myApplications.set(safeApps);
+          this.syncPortfolioFromApplications(safeApps);
+          this.isLoadingApplications.set(false);
+        },
+      });
+
     this.fetchTags();
+  }
+
+  private syncPortfolioFromApplications(apps: UserApplicationSummary[]): void {
+    const accepted = apps.filter((a) => String(a.status).toLowerCase() === 'accepted');
+
+    const projectMap = new Map<number, Project>();
+    for (const app of accepted) {
+      if (!projectMap.has(app.projectId)) {
+        projectMap.set(app.projectId, {
+          id: app.projectId,
+          name: app.projectName,
+          description: '',
+          status: ProjectStatus.WIP,
+          visibility: ProjectVisibility.Public,
+          createdByUserId: 0,
+          tags: [],
+        } as unknown as Project);
+      }
+    }
+    this.portfolioProjects.set(Array.from(projectMap.values()));
+
+    const fallbackTickets = accepted.map(
+      (app) =>
+        ({
+          id: app.ticketId,
+          name: app.ticketName,
+          projectId: app.projectId,
+          status: TicketStatus.Taken,
+          difficulty: TicketDifficulty.Medium,
+          description: app.decisionNote ?? '',
+          tags: [] as TicketTag[],
+          applications: [] as TicketApplication[],
+        }) as unknown as TicketModel,
+    );
+    this.portfolioTickets.set(fallbackTickets);
+
+    if (accepted.length === 0) return;
+
+    const uniqueTicketIds = Array.from(new Set(accepted.map((a) => a.ticketId)));
+
+    forkJoin(
+      uniqueTicketIds.map((ticketId) =>
+        this.http
+          .get<TicketModel>(`${this.apiBaseUrl}/api/Tickets/${ticketId}`)
+          .pipe(catchError(() => of(null))),
+      ),
+    ).subscribe({
+      next: (fetchedTickets) => {
+        const byId = new Map<number, TicketModel>();
+        for (const t of fetchedTickets) {
+          if (t && typeof t.id === 'number') {
+            byId.set(t.id, {
+              ...t,
+              // status: this.normalizeTicketStatus(t.status),
+            });
+          }
+        }
+
+        const hydrated = fallbackTickets.map((stub) => byId.get(stub.id) ?? stub);
+        this.portfolioTickets.set(hydrated);
+      },
+    });
+  }
+
+
+  private loadMyTickets(_userId: number, _ownedProjects: Project[]): void {
+    this.isLoadingMyTickets.set(true);
+
+    this.http
+      .get<OwnerTicketSummary[]>(`${this.apiBaseUrl}/api/Tickets/mine`)
+      .pipe(catchError(() => of([] as OwnerTicketSummary[])))
+      .subscribe({
+        next: (list) => {
+          this.myTickets.set(list ?? []);
+          this.isLoadingMyTickets.set(false);
+        },
+      });
   }
 
   fetchTags() {
@@ -388,5 +612,13 @@ export class Profile implements OnInit {
           this.saveError.set(err?.error?.message ?? 'Failed to save changes.');
         },
       });
+  }
+
+  private normalizeTicketStatus(status: unknown): TicketStatus {
+    const s = String(status ?? '').toLowerCase();
+    if (s === 'done') return TicketStatus.Done;
+    if (s === 'inreview' || s === 'in_review' || s === 'in review') return TicketStatus.InReview;
+    if (s === 'open') return TicketStatus.Open;
+    return TicketStatus.Taken;
   }
 }

@@ -332,7 +332,7 @@ namespace EnthCollab.Data.Migrations
                         {
                             t.HasCheckConstraint("CK_Ticket_Difficulty", "\"Difficulty\" IN ('Easy','Medium','Hard','Advanced')");
 
-                            t.HasCheckConstraint("CK_Ticket_Status", "\"Status\" IN ('Open','Taken','Done')");
+                            t.HasCheckConstraint("CK_Ticket_Status", "\"Status\" IN ('Open','Taken','InReview','Done')");
                         });
                 });
 
@@ -611,7 +611,7 @@ namespace EnthCollab.Data.Migrations
                     b.HasOne("EnthCollab.Data.Entities.User", "ApplicantUser")
                         .WithMany()
                         .HasForeignKey("ApplicantUserId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("EnthCollab.Data.Entities.Ticket", "Ticket")

@@ -1,373 +1,180 @@
 using EnthCollab.Api.Dtos;
+using EnthCollab.Api.Exceptions;
 using EnthCollab.Api.Extensions;
-using EnthCollab.Api.Hubs;
-using EnthCollab.Data;
-using EnthCollab.Data.Constants;
+using EnthCollab.Api.Services;
 using EnthCollab.Data.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.SignalR;
-using Microsoft.EntityFrameworkCore;
 
 namespace EnthCollab.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class TicketsController(
-    EnthCollabDbContext context,
-    IHubContext<CollabHub> hubContext) : ControllerBase
+public class TicketsController(ITicketService tickets) : ControllerBase
 {
   public sealed record ApplyTicketRequest(string Message);
   public sealed record ReviewApplicationRequest(ApplicationStatus Status, string? DecisionNote);
 
   [HttpGet("{id:int}")]
-  public async Task<ActionResult<object>> GetTicket(int id)
+  public async Task<ActionResult<TicketDto>> GetTicket(int id, CancellationToken ct)
   {
-    var ticket = await context.Tickets
-        .AsNoTracking()
-        .Include(t => t.Tags)
-        .Include(t => t.AssignedUser)
-        .Include(t => t.Project)
-        .Include(t => t.Applications)
-            .ThenInclude(a => a.ApplicantUser)
-        .FirstOrDefaultAsync(t => t.Id == id);
-
-    if (ticket == null)
-    {
-      return NotFound();
-    }
-
-    return Ok(new
-    {
-      ticket.Id,
-      ticket.Name,
-      ticket.Status,
-      ticket.Difficulty,
-      ticket.Description,
-      ticket.ProjectId,
-      ProjectOwnerId = ticket.Project.CreatedByUserId,
-      ticket.AssignedUserId,
-      AssignedUser = ticket.AssignedUser == null
-            ? null
-            : new { ticket.AssignedUser.Id, ticket.AssignedUser.Username },
-      ticket.DeliverableUrl,
-      ticket.DeliverableNote,
-      ticket.OwnerFeedback,
-      Tags = ticket.Tags.Select(tag => tag.Name).ToList(),
-      Applications = ticket.Applications
-            .OrderByDescending(a => a.CreatedAt)
-            .Select(a => new
-            {
-              a.Id,
-              a.TicketId,
-              a.ApplicantUserId,
-              ApplicantUser = new { a.ApplicantUser.Id, a.ApplicantUser.Username },
-              a.Message,
-              a.Status,
-              a.DecisionNote,
-              a.CreatedAt,
-              a.ReviewedAt
-            })
-            .ToList()
-    });
+    var ticket = await tickets.GetTicketAsync(id, ct);
+    return ticket is null ? NotFound() : Ok(ticket);
   }
 
   [Authorize]
+  [HttpGet("mine")]
+  public async Task<ActionResult<IEnumerable<object>>> GetMyTickets(CancellationToken ct) =>
+    Ok(await tickets.GetMyTicketsAsync(User.GetUserId(), ct));
+
+  [HttpGet("owner/{userId:int}")]
+  public async Task<ActionResult<IEnumerable<object>>> GetTicketsByOwner(int userId, CancellationToken ct) =>
+    Ok(await tickets.GetTicketsByOwnerAsync(userId, User.TryGetUserId(), ct));
+
+  [Authorize]
   [HttpPost]
-  public async Task<ActionResult<object>> CreateTicket([FromBody] CreateTicketDto dto)
+  public async Task<ActionResult<object>> CreateTicket([FromBody] CreateTicketDto dto, CancellationToken ct)
   {
-    var project = await context.Projects
-        .FirstOrDefaultAsync(p => p.Id == dto.ProjectId);
-
-    if (project == null)
+    try
     {
-      return NotFound($"Project {dto.ProjectId} not found.");
+      var created = await tickets.CreateTicketAsync(User.GetUserId(), dto, ct);
+      var id = (int)created.GetType().GetProperty("Id")!.GetValue(created)!;
+      return CreatedAtAction(nameof(GetTicket), new { id }, created);
     }
-
-    var currentUserId = User.GetUserId();
-    if (project.CreatedByUserId != currentUserId)
+    catch (KeyNotFoundException ex)
+    {
+      return NotFound(new { message = ex.Message });
+    }
+    catch (UnauthorizedAccessException)
     {
       return Forbid();
     }
-
-    var selectedTags = await context.Tags
-        .Where(t => dto.TagIds.Contains(t.Id))
-        .ToListAsync();
-
-    var ticket = new Ticket
-    {
-      ProjectId = dto.ProjectId,
-      Name = dto.Name.Trim(),
-      Status = dto.Status,
-      Difficulty = dto.Difficulty,
-      Description = dto.Description,
-      AssignedUserId = dto.AssignedUserId,
-      DeliverableUrl = dto.DeliverableUrl,
-      DeliverableNote = dto.DeliverableNote,
-      OwnerFeedback = dto.OwnerFeedback,
-      Tags = selectedTags
-    };
-
-    context.Tickets.Add(ticket);
-    await context.SaveChangesAsync();
-
-    return CreatedAtAction(nameof(GetTicket), new { id = ticket.Id }, new
-    {
-      ticket.Id,
-      ticket.Name,
-      ticket.Status,
-      ticket.Difficulty,
-      ticket.Description,
-      ticket.ProjectId,
-      ticket.AssignedUserId,
-      ticket.DeliverableUrl,
-      ticket.DeliverableNote,
-      ticket.OwnerFeedback,
-      Tags = ticket.Tags.Select(tag => tag.Name).ToList()
-    });
   }
 
   [Authorize]
   [HttpPut("{id:int}")]
-  public async Task<ActionResult<object>> UpdateTicket(int id, [FromBody] UpdateTicketDto dto)
+  public async Task<ActionResult<object>> UpdateTicket(
+      int id,
+      [FromBody] UpdateTicketDto dto,
+      CancellationToken ct)
   {
-    var ticket = await context.Tickets
-        .Include(t => t.Tags)
-        .Include(t => t.Project)
-        .FirstOrDefaultAsync(t => t.Id == id);
-
-    if (ticket == null)
+    try
     {
-      return NotFound();
+      var updated = await tickets.UpdateTicketAsync(id, User.GetUserId(), dto, ct);
+      return updated is null ? NotFound() : Ok(updated);
     }
-
-    var currentUserId = User.GetUserId();
-    if (ticket.Project.CreatedByUserId != currentUserId && ticket.AssignedUserId != currentUserId)
+    catch (UnauthorizedAccessException)
     {
       return Forbid();
     }
-
-    var selectedTags = await context.Tags
-        .Where(t => dto.TagIds.Contains(t.Id))
-        .ToListAsync();
-
-    ticket.Name = dto.Name.Trim();
-    ticket.Status = dto.Status;
-    ticket.Difficulty = dto.Difficulty;
-    ticket.Description = dto.Description;
-    ticket.AssignedUserId = dto.AssignedUserId;
-    ticket.DeliverableUrl = dto.DeliverableUrl;
-    ticket.DeliverableNote = dto.DeliverableNote;
-    ticket.OwnerFeedback = dto.OwnerFeedback;
-    ticket.Tags = selectedTags;
-
-    await context.SaveChangesAsync();
-
-    return Ok(new
-    {
-      ticket.Id,
-      ticket.Name,
-      ticket.Status,
-      ticket.Difficulty,
-      ticket.Description,
-      ticket.ProjectId,
-      ticket.AssignedUserId,
-      ticket.DeliverableUrl,
-      ticket.DeliverableNote,
-      ticket.OwnerFeedback,
-      Tags = ticket.Tags.Select(tag => tag.Name).ToList()
-    });
   }
 
   [Authorize]
   [HttpDelete("{id:int}")]
-  public async Task<IActionResult> DeleteTicket(int id)
+  public async Task<IActionResult> DeleteTicket(int id, CancellationToken ct)
   {
-    var ticket = await context.Tickets
-        .Include(t => t.Project)
-        .FirstOrDefaultAsync(t => t.Id == id);
-
-    if (ticket == null)
+    try
     {
-      return NotFound();
+      var deleted = await tickets.DeleteTicketAsync(id, User.GetUserId(), ct);
+      return deleted ? NoContent() : NotFound();
     }
-
-    if (ticket.Project.CreatedByUserId != User.GetUserId())
+    catch (UnauthorizedAccessException)
     {
       return Forbid();
     }
-
-    context.Tickets.Remove(ticket);
-    await context.SaveChangesAsync();
-    return NoContent();
   }
 
   [Authorize]
   [HttpPost("{id:int}/applications")]
-  public async Task<ActionResult<object>> ApplyForTicket(int id, [FromBody] ApplyTicketRequest request)
+  public async Task<ActionResult<object>> ApplyForTicket(
+      int id,
+      [FromBody] ApplyTicketRequest request,
+      CancellationToken ct)
   {
-    var userId = User.GetUserId();
-    var message = request.Message?.Trim();
-
-    if (string.IsNullOrWhiteSpace(message))
+    try
     {
-      return BadRequest(new { message = "Application message is required." });
+      var payload = await tickets.ApplyForTicketAsync(id, User.GetUserId(), request.Message, ct);
+      return Ok(payload);
     }
-
-    if (message.Length > TicketConstants.MaxApplicationMessageLength)
+    catch (ArgumentException ex)
     {
-      return BadRequest(new { message = $"Application message must be less than {TicketConstants.MaxApplicationMessageLength} characters." });
+      return BadRequest(new { message = ex.Message });
     }
-
-    var ticket = await context.Tickets
-        .Include(t => t.Project)
-        .FirstOrDefaultAsync(t => t.Id == id);
-
-    if (ticket == null)
+    catch (KeyNotFoundException ex)
     {
-      return NotFound(new { message = "Ticket not found." });
+      return NotFound(new { message = ex.Message });
     }
-
-    if (ticket.Project.CreatedByUserId == userId)
+    catch (InvalidOperationException ex)
     {
-      return BadRequest(new { message = "You cannot apply to your own project's ticket." });
+      return BadRequest(new { message = ex.Message });
     }
-
-    if (ticket.Status != TicketStatus.Open)
+    catch (ConflictException ex)
     {
-      return BadRequest(new { message = "This ticket is no longer open for applications." });
+      return Conflict(new { message = ex.Message });
     }
-
-    var alreadyApplied = await context.TicketApplications
-        .AnyAsync(a => a.TicketId == id && a.ApplicantUserId == userId);
-    if (alreadyApplied)
-    {
-      return Conflict(new { message = "You have already applied to this ticket." });
-    }
-
-    var application = new TicketApplication
-    {
-      TicketId = id,
-      ApplicantUserId = userId,
-      Message = message,
-      Status = ApplicationStatus.Pending,
-      CreatedAt = DateTime.UtcNow
-    };
-
-    context.TicketApplications.Add(application);
-    await context.SaveChangesAsync();
-
-    var applicant = await context.Users.AsNoTracking().FirstAsync(u => u.Id == userId);
-
-    var payload = new
-    {
-      applicationId = application.Id,
-      ticketId = application.TicketId,
-      projectId = ticket.ProjectId,
-      applicantUserId = application.ApplicantUserId,
-      applicantUsername = applicant.Username,
-      message = application.Message,
-      status = application.Status.ToString(),
-      decisionNote = application.DecisionNote,
-      createdAt = application.CreatedAt,
-      reviewedAt = application.ReviewedAt
-    };
-
-    await hubContext.Clients
-        .Group($"project_{ticket.ProjectId}")
-        .SendAsync("ApplicationStatusUpdated", payload);
-
-    return Ok(payload);
   }
 
   [Authorize]
   [HttpPut("applications/{applicationId:int}/review")]
   public async Task<ActionResult<object>> ReviewApplication(
       int applicationId,
-      [FromBody] ReviewApplicationRequest request)
+      [FromBody] ReviewApplicationRequest request,
+      CancellationToken ct)
   {
-    var userId = User.GetUserId();
-
-    var application = await context.TicketApplications
-        .Include(a => a.Ticket)
-            .ThenInclude(t => t.Project)
-        .Include(a => a.ApplicantUser)
-        .FirstOrDefaultAsync(a => a.Id == applicationId);
-
-    if (application == null)
+    try
     {
-      return NotFound(new { message = "Application not found." });
+      var payload = await tickets.ReviewApplicationAsync(
+          applicationId,
+          User.GetUserId(),
+          request.Status,
+          request.DecisionNote,
+          ct);
+      return Ok(payload);
     }
-
-    if (application.Ticket.Project.CreatedByUserId != userId)
+    catch (KeyNotFoundException ex)
+    {
+      return NotFound(new { message = ex.Message });
+    }
+    catch (UnauthorizedAccessException)
     {
       return Forbid();
     }
-
-    application.Status = request.Status;
-    application.DecisionNote = request.DecisionNote?.Trim();
-    application.ReviewedAt = DateTime.UtcNow;
-
-    if (request.Status == ApplicationStatus.Accepted)
-    {
-      application.Ticket.AssignedUserId = application.ApplicantUserId;
-      application.Ticket.Status = TicketStatus.Taken;
-    }
-
-    await context.SaveChangesAsync();
-
-    var payload = new
-    {
-      applicationId = application.Id,
-      ticketId = application.TicketId,
-      projectId = application.Ticket.ProjectId,
-      applicantUserId = application.ApplicantUserId,
-      status = application.Status.ToString(),
-      decisionNote = application.DecisionNote,
-      reviewedAt = application.ReviewedAt
-    };
-
-    await hubContext.Clients
-        .Group($"project_{application.Ticket.ProjectId}")
-        .SendAsync("ApplicationStatusUpdated", payload);
-
-    await hubContext.Clients
-        .Group($"user_{application.ApplicantUserId}")
-        .SendAsync("ApplicationStatusUpdated", payload);
-
-    return Ok(payload);
   }
 
   [HttpGet("applications/user/{userId:int}")]
-  public async Task<ActionResult<IEnumerable<object>>> GetApplicationsByUser(int userId)
+  public async Task<ActionResult<IEnumerable<object>>> GetApplicationsByUser(int userId, CancellationToken ct) =>
+      Ok(await tickets.GetApplicationsByUserAsync(userId, User.TryGetUserId(), ct));
+
+  [Authorize]
+  [HttpPost("{id:int}/deliverable")]
+  public async Task<ActionResult<TicketDto>> SubmitDeliverable(
+      int id,
+      [FromBody] SubmitDeliverableRequest request,
+      CancellationToken ct)
   {
-    var currentUserId = User.TryGetUserId();
+    var updated = await tickets.SubmitDeliverableAsync(id, User.GetUserId(), request, ct);
+    return Ok(updated);
+  }
 
-    var apps = await context.TicketApplications
-        .AsNoTracking()
-        .Include(a => a.Ticket)
-            .ThenInclude(t => t.Project)
-        .Where(a => a.ApplicantUserId == userId &&
-                    (a.Ticket.Project.Visibility == ProjectVisibility.Public ||
-                     a.Ticket.Project.CreatedByUserId == currentUserId ||
-                     a.ApplicantUserId == currentUserId))
-        .OrderByDescending(a => a.CreatedAt)
-        .Select(a => new
-        {
-          a.Id,
-          a.TicketId,
-          TicketName = a.Ticket.Name,
-          ProjectId = a.Ticket.ProjectId,
-          ProjectName = a.Ticket.Project.Name,
-          a.ApplicantUserId,
-          a.Message,
-          a.Status,
-          a.DecisionNote,
-          a.CreatedAt,
-          a.ReviewedAt
-        })
-        .ToListAsync();
+  [Authorize]
+  [HttpPost("{id:int}/unassign")]
+  public async Task<ActionResult<TicketDto>> UnassignTicket(
+    int id,
+    [FromBody] UnassignTicketRequest? request,
+    CancellationToken ct)
+  {
+    var updated = await tickets.UnassignTicketAsync(id, User.GetUserId(), request, ct);
+    return Ok(updated);
+  }
 
-    return Ok(apps);
+  [Authorize]
+  [HttpPost("{id:int}/feedback")]
+  public async Task<ActionResult<TicketDto>> SubmitFeedback(
+    int id,
+    [FromBody] SubmitTicketFeedbackRequest request,
+    CancellationToken ct)
+  {
+    var updated = await tickets.SubmitFeedbackAsync(id, User.GetUserId(), request, ct);
+    return Ok(updated);
   }
 }

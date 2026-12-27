@@ -1,4 +1,4 @@
-﻿using EnthCollab.Api.Dtos;
+using EnthCollab.Api.Dtos;
 using EnthCollab.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -36,5 +36,13 @@ public class UsersController(IUserService users) : ControllerBase
         {
             return BadRequest(new { message = ex.Message });
         }
+    }
+
+    [Authorize]
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteUser(int id, CancellationToken ct)
+    {
+      var deleted = await users.DeleteUserAsync(id, ct);
+      return deleted ? NoContent() : NotFound();
     }
 }
