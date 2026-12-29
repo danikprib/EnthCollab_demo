@@ -3,7 +3,11 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { LucideSlidersHorizontal, LucideX } from '@lucide/angular';
+import {
+  LucideSlidersHorizontal,
+  LucideX,
+  LucideSearch
+} from '@lucide/angular';
 import { Tag } from '../../shared/models/tag';
 import { User } from '../../shared/models/user';
 import { environment } from '../../../environments/environment';
@@ -13,7 +17,14 @@ type UserWithTagIds = User & { tagIds?: number[] };
 
 @Component({
   selector: 'app-users',
-  imports: [CommonModule, RouterLink, FormsModule, LucideSlidersHorizontal, LucideX],
+  imports: [
+    CommonModule,
+    RouterLink,
+    FormsModule,
+    LucideSlidersHorizontal,
+    LucideX,
+    LucideSearch,
+  ],
   templateUrl: './users.html',
   styleUrl: './users.css',
 })
@@ -30,6 +41,19 @@ export class Users implements OnInit {
 
   readonly tagOptions = signal<Tag[]>([]);
   readonly users = signal<UserWithTagIds[]>([]);
+
+  readonly tagSearchQuery = signal<string>('');
+
+  readonly filteredTagOptions = computed(() => {
+    const query = this.tagSearchQuery().toLowerCase().trim();
+    const tags = this.tagOptions();
+    if (!query) return tags;
+    return tags.filter((tag) => tag.name.toLowerCase().includes(query));
+  });
+
+  clearTagSearch(): void {
+    this.tagSearchQuery.set('');
+  }
 
   ngOnInit(): void {
     this.fetchTags();
@@ -116,6 +140,7 @@ export class Users implements OnInit {
 
   clearAllFilters(): void {
     this.clearTagFilter();
+    this.clearTagSearch();
     this.clearSearch();
   }
 }

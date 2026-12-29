@@ -62,8 +62,32 @@
           }
         </div>
 
+        <div class="relative flex items-center">
+          <svg
+            lucideSearch
+            class="pointer-events-none absolute left-2.5 size-3.5 text-[var(--text-secondary)]"
+          ></svg>
+          <input
+            type="text"
+            placeholder="Search tags..."
+            [ngModel]="tagSearchQuery()"
+            (ngModelChange)="tagSearchQuery.set($event)"
+            class="w-full rounded border border-[var(--border)] bg-[var(--background)] py-1.5 pl-8 pr-7 text-xs text-[var(--text)] placeholder:text-[var(--text-secondary)] focus:border-[var(--blue)] focus:outline-none"
+          />
+          @if (tagSearchQuery()) {
+          <button
+            type="button"
+            (click)="clearTagSearch()"
+            aria-label="Clear tag search"
+            class="absolute right-2 text-[var(--text-secondary)] hover:text-[var(--text)]"
+          >
+            <svg lucideX class="size-3.5"></svg>
+          </button>
+          }
+        </div>
+
         <div class="flex max-h-52 flex-col gap-1.5 overflow-y-auto pr-1">
-          @for (tag of tagOptions(); track tag.id) {
+          @for (tag of filteredTagOptions(); track tag.id) {
           <label class="flex select-none items-center gap-2.5 py-0.5 text-xs hover:cursor-pointer">
             <input
               type="checkbox"
@@ -73,6 +97,8 @@
             />
             <span class="text-[var(--text)]"> {{ tag.name }} </span>
           </label>
+          } @empty {
+          <span class="py-1 text-xs text-[var(--text-secondary)]">No matching tags.</span>
           }
         </div>
       </div>

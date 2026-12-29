@@ -290,17 +290,112 @@
             </span>
             }
 
-            <select
-              (change)="addTag($event)"
-              class="flex-grow border-0 focus:ring-0 text-sm outline-none bg-transparent py-1 cursor-pointer text-gray-600 min-w-[120px]"
+            <button
+              type="button"
+              (click)="openProfileTagModal()"
+              class="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--blue)] hover:text-[var(--blue)] cursor-pointer"
             >
-              <option value="" disabled selected>+ Add tag...</option>
-              @for (tag of availableTags; track tag.id) {
-              <option [value]="tag.id">{{ tag.name }}</option>
-              }
-            </select>
+              <svg lucideTags class="size-4"></svg>
+              <span>Add tags</span>
+            </button>
           </div>
         </div>
+
+        <!-- Profile Tags Overlay Modal -->
+        @if (profileTagModalOpen()) {
+        <div
+          (click)="closeProfileTagModal()"
+          class="fixed inset-0 z-[60] flex items-center justify-center bg-black/65 p-4 backdrop-blur-[1px]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Select profile tags"
+        >
+          <div
+            (click)="$event.stopPropagation()"
+            class="flex max-h-[80vh] w-full max-w-2xl flex-col rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-2xl"
+          >
+            <div class="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
+              <div class="flex items-center gap-2">
+                <svg lucideTags class="size-4 text-[var(--blue)]"></svg>
+                <h3 class="text-sm font-semibold">Select profile tags</h3>
+                @if (draftProfileTagIds().size > 0) {
+                <span
+                  class="rounded-full bg-[var(--blue)]/15 px-2 py-0.5 text-[11px] font-semibold text-[var(--blue)]"
+                >
+                  {{ draftProfileTagIds().size }} selected
+                </span>
+                }
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  (click)="clearDraftProfileTags()"
+                  [disabled]="draftProfileTagIds().size === 0"
+                  class="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--blue)] cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  (click)="closeProfileTagModal()"
+                  aria-label="Close profile tags modal"
+                  class="rounded p-1 text-[var(--text-secondary)] hover:bg-[var(--background)] hover:text-[var(--text)] cursor-pointer"
+                >
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="border-b border-[var(--border)] px-4 py-2.5">
+              <input
+                type="text"
+                [value]="profileTagSearch()"
+                (input)="profileTagSearch.set($any($event.target).value)"
+                placeholder="Search tags..."
+                aria-label="Search profile tags"
+                class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm text-[var(--text)] outline-none focus:border-[var(--blue)]"
+              />
+            </div>
+
+            <div class="flex flex-wrap gap-2 overflow-y-auto p-4">
+              @for (tag of filteredProfileTags(); track tag.id) {
+              <button
+                type="button"
+                (click)="toggleDraftProfileTag(tag.id)"
+                [attr.aria-pressed]="draftProfileTagIds().has(tag.id)"
+                [class]="
+                  draftProfileTagIds().has(tag.id)
+                    ? 'rounded-full border border-[var(--blue)] bg-[var(--blue)]/20 px-3 py-1 text-xs font-medium text-[var(--blue)] cursor-pointer'
+                    : 'rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-xs text-[var(--text)] hover:border-[var(--blue)] cursor-pointer'
+                "
+              >
+                {{ tag.name }}
+              </button>
+              } @empty {
+              <p class="text-xs text-[var(--text-secondary)]">No matching tags.</p>
+              }
+            </div>
+
+            <div class="flex items-center justify-between border-t border-[var(--border)] px-4 py-3">
+              <button
+                type="button"
+                (click)="closeProfileTagModal()"
+                class="rounded-md border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                (click)="applyProfileTagModal()"
+                class="rounded-md bg-[var(--blue)] px-4 py-1.5 text-xs font-semibold text-white hover:opacity-90 cursor-pointer"
+              >
+                Apply
+              </button>
+            </div>
+          </div>
+        </div>
+        }
 
         @if (saveError()) {
         <p class="text-xs font-medium text-[var(--red)]">{{ saveError() }}</p>
@@ -521,19 +616,121 @@
             }
           </div>
 
-          <div class="flex flex-wrap gap-1.5">
-            @for (tagName of availableProjectTags(); track tagName) {
-            <button
-              type="button"
-              (click)="toggleProjectTag(tagName)"
-              [class.bg-[var(--blue)]]="selectedProjectTagNames().has(tagName)"
-              [class.text-white]="selectedProjectTagNames().has(tagName)"
-              [class.border-[var(--blue)]]="selectedProjectTagNames().has(tagName)"
-              class="rounded-full border border-[var(--border)] bg-[var(--background)] px-2.5 py-0.5 text-xs text-[var(--text)] transition-colors cursor-pointer"
+          <button
+            type="button"
+            (click)="openTagModal()"
+            class="group inline-flex w-fit items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--background)] px-3.5 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--blue)] hover:bg-[var(--blue)]/10 hover:text-[var(--blue)] cursor-pointer"
+          >
+            <svg
+              lucideTags
+              class="size-4 text-[var(--text-secondary)] transition-colors group-hover:text-[var(--blue)]"
+            ></svg>
+            <span>Tags</span>
+            @if (selectedProjectTagNames().size > 0) {
+            <span
+              class="rounded-full bg-[var(--blue)] px-2 py-0.5 text-[11px] font-semibold text-white"
             >
-              {{ tagName }}
-            </button>
+              {{ selectedProjectTagNames().size }}
+            </span>
             }
+          </button>
+        </div>
+        }
+
+        <!-- Tags Overlay Modal -->
+        @if (tagModalOpen()) {
+        <div
+          (click)="closeTagModal()"
+          class="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-[1px]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Filter projects by tags"
+        >
+          <div
+            (click)="$event.stopPropagation()"
+            class="flex max-h-[80vh] w-full max-w-2xl flex-col rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-2xl"
+          >
+            <div
+              class="flex items-center justify-between border-b border-[var(--border)] px-4 py-3"
+            >
+              <div class="flex items-center gap-2">
+                <svg lucideTags class="size-4 text-[var(--blue)]"></svg>
+                <h3 class="text-sm font-semibold">Tags</h3>
+                @if (draftProjectTagNames().size > 0) {
+                <span
+                  class="rounded-full bg-[var(--blue)]/15 px-2 py-0.5 text-[11px] font-semibold text-[var(--blue)]"
+                >
+                  {{ draftProjectTagNames().size }} selected
+                </span>
+                }
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  (click)="clearDraftProjectTags()"
+                  [disabled]="draftProjectTagNames().size === 0"
+                  class="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--blue)] cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  (click)="closeTagModal()"
+                  aria-label="Close tags modal"
+                  class="rounded p-1 text-[var(--text-secondary)] hover:bg-[var(--background)] hover:text-[var(--text)] cursor-pointer"
+                >
+                  &times;
+                </button>
+              </div>
+            </div>
+
+            <div class="border-b border-[var(--border)] px-4 py-2.5">
+              <input
+                type="text"
+                placeholder="Filter tags..."
+                [value]="tagModalSearch()"
+                (input)="tagModalSearch.set($any($event.target).value)"
+                class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm text-[var(--text)] outline-none focus:border-[var(--blue)]"
+              />
+            </div>
+
+            <div class="flex flex-wrap gap-2 overflow-y-auto p-4">
+              @for (tagName of filteredModalTags(); track tagName) {
+              <button
+                type="button"
+                (click)="toggleDraftProjectTag(tagName)"
+                [class]="
+          draftProjectTagNames().has(tagName)
+            ? 'rounded-full border border-[var(--blue)] bg-[var(--blue)]/20 px-3 py-1 text-xs font-medium text-[var(--blue)] cursor-pointer'
+            : 'rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-xs text-[var(--text)] hover:border-[var(--blue)] cursor-pointer'
+        "
+              >
+                {{ tagName }}
+              </button>
+              } @empty {
+              <p class="text-xs text-[var(--text-secondary)]">No matching tags.</p>
+              }
+            </div>
+
+            <div
+              class="flex items-center justify-between border-t border-[var(--border)] px-4 py-3"
+            >
+              <button
+                type="button"
+                (click)="closeTagModal()"
+                class="rounded-md border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                (click)="applyTagModal()"
+                class="rounded-md bg-[var(--blue)] px-4 py-1.5 text-xs font-semibold text-white hover:opacity-90 cursor-pointer"
+              >
+                Apply
+              </button>
+            </div>
           </div>
         </div>
         }
@@ -624,7 +821,9 @@
         >
           @for (ticket of myTickets(); track ticket.id) {
           <div class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
-            <div class="flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+            <div
+              class="flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]"
+            >
               <span class="font-medium text-[var(--text)]">{{ ticket.status }}</span>
               <span class="font-mono">#project ID:{{ ticket.projectId }}</span>
             </div>
@@ -744,7 +943,9 @@
                   {{ ticket.name }}
                 </a>
                 @if (ticket.deliverableNote) {
-                <p class="mt-1 text-xs text-[var(--text-secondary)]">{{ ticket.deliverableNote }}</p>
+                <p class="mt-1 text-xs text-[var(--text-secondary)]">
+                  {{ ticket.deliverableNote }}
+                </p>
                 }
               </div>
               } @empty {
@@ -797,7 +998,9 @@
 
           <div class="flex flex-col gap-2">
             @for (app of rejectedApplications(); track app.ticketId) {
-            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-sm">
+            <div
+              class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-sm"
+            >
               <div class="flex items-center justify-between gap-2">
                 <a
                   [routerLink]="['/ticket', app.ticketId]"

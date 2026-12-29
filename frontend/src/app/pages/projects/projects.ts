@@ -66,6 +66,19 @@ export class Projects implements OnInit {
   readonly tagOptions = signal<Tag[]>([]);
   readonly projects = signal<Project[]>([]);
 
+  readonly tagSearchQuery = signal<string>('');
+
+  readonly filteredTagOptions = computed(() => {
+    const query = this.tagSearchQuery().toLowerCase().trim();
+    const tags = this.tagOptions();
+    if (!query) return tags;
+    return tags.filter((tag) => tag.name.toLowerCase().includes(query));
+  });
+
+  clearTagSearch(): void {
+    this.tagSearchQuery.set('');
+  }
+
   ngOnInit(): void {
     this.fetchTags();
     this.fetchProjects();
@@ -130,10 +143,10 @@ export class Projects implements OnInit {
           list.map((p) =>
             p.id === project.id
               ? {
-                  ...p,
-                  likedByMe: !currentlyLiked,
-                  likesCount: Math.max(0, (p.likesCount ?? 0) + delta),
-                }
+                ...p,
+                likedByMe: !currentlyLiked,
+                likesCount: Math.max(0, (p.likesCount ?? 0) + delta),
+              }
               : p,
           ),
         );
@@ -189,6 +202,7 @@ export class Projects implements OnInit {
   clearAllFilters(): void {
     this.clearStatusFilter();
     this.clearTagFilter();
+    this.clearTagSearch();
     this.clearSearch();
   }
 }
